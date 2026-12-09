@@ -1,0 +1,17 @@
+{
+ "id": "motion-7427c442-35ee-408f-9c33-4280ad2d3465",
+ "name": "ChatGPT Images 2.6",
+ "summary": "用一组动态图展示范围，再聚焦同一主体的修改。卡片负责浏览节奏，卡片里的角色负责内容变化。",
+ "style": "Rounded asset cards on white, colorful animals and bright effects",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Animated media and iterative editing",
+  "summary": "Show a static request becoming an animated image first, then slide cards horizontally to expand the range of capabilities."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

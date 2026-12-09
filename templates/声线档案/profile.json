@@ -1,0 +1,23 @@
+{
+  "schema": "kvideo-voice-profile/1",
+  "name": "my-voice",
+  "title": "（一句话说明：谁的声音、什么语言、给什么题材用）",
+  "language": "cmn",
+  "dialect": "普通话",
+  "engine": "voxcpm2-mlx",
+  "voice": {
+    "mode": "clone",
+    "ref_wav": "local:my-voice",
+    "ref_text": "（参考音的逐字转写，一个字都不能差）"
+  },
+  "seed": 42,
+  "cfg": 2.0,
+  "steps": 20,
+  "gap_s": 0.35,
+  "subtitle": { "maxChars": 14 },
+  "lexicon": "lexicon.md",
+  "textRules": "text-rules.md",
+  "rights": "SOURCE-AND-LICENSE.md",
+  "rightsStatus": "unverified",
+  "notes": "从 templates/声线档案 复制。真人录音或只能在网页上生成的配音：engine 改成 import，删掉 voice 里的 ref_wav 和 ref_text，mode 写 none。"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-d9465c0d-9d09-43d3-a1e7-c5617022db9d",
+ "name": "大会预热｜Config 2026 loading",
+ "summary": "把加载状态做成一次字形聚合：碎片形成短标题，再散开；细进度线独立推进到终点。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Event promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Figma — CONFIG",
+  "summary": "Letter fragments begin scattered, then assemble into a title as the progress line grows independently; on exit, the letters dissolve before progress completes."
+ },
+ "width": 1276,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-d3b9d255-d01d-4f27-a62e-6b68189721a1",
+ "name": "标志聚合揭晓 · 8.0 秒",
+ "summary": "把旧图形拆成最小单元，再用同一组颜色重新组装标志与名称。",
+ "style": "Bold sans-serif wordmark beside colorful round-ended modules",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Slack — slack",
+  "summary": "Break the old graphic into its smallest units, then reassemble the mark and name using the same colors."
+ },
+ "width": 950,
+ "height": 468,
+ "editable": false
+}

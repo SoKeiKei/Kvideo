@@ -1,0 +1,17 @@
+{
+ "id": "motion-5bca88f2-2a31-43ec-bf86-e43d30f93217",
+ "name": "Deep Research — now native inside Computer",
+ "summary": "让一个研究请求展开为并行工作，再收束为报告、结论和来源。节奏从操作进入整理，再进入阅读。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Deep Research",
+  "summary": "Delegate the research request to subtasks, with the report following retrieval; present conclusions separately from sources."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

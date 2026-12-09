@@ -1,0 +1,8 @@
+{
+  "claudeMdExcludes": [
+    "**/engine/**/CLAUDE.md",
+    "**/engine/**/AGENTS.md",
+    "**/episodes/**/CLAUDE.md",
+    "**/episodes/**/AGENTS.md"
+  ]
+}

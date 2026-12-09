@@ -1,0 +1,17 @@
+{
+ "id": "motion-0fd96b86-9f36-4bdd-9dcb-d249e43ab164",
+ "name": "Framer 接入 Cursor",
+ "summary": "从键盘近景过渡到暗色输入框，输入完成后切到 CMS 表格。让蓝框顺着行列表出现，说明一条请求影响多条数据。",
+ "style": "Medium-weight white sans-serif on black; blue marks only the data rows being manipulated.",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "From prompt to bulk CMS updates",
+  "summary": "Move from a keyboard close-up to a dark input field, then cut to the CMS table after typing finishes. Reveal blue outlines along table rows to show one request affecting multiple records."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

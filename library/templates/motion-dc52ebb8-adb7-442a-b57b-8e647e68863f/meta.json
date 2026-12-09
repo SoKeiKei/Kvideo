@@ -1,0 +1,17 @@
+{
+ "id": "motion-dc52ebb8-adb7-442a-b57b-8e647e68863f",
+ "name": "Apple｜跨设备剪贴板",
+ "summary": "通过同一段文字在两台设备中的出现，说明跨端衔接。设备稳定，操作变化集中在选择、焦点与粘贴。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Apple — Across devices",
+  "summary": "Phone text is the input source and the computer document the destination; changes focus on text selection and pasting while device frames remain largely stable."
+ },
+ "width": 980,
+ "height": 580,
+ "editable": false
+}

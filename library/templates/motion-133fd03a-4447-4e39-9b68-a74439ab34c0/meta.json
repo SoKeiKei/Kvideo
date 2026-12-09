@@ -1,0 +1,17 @@
+{
+ "id": "motion-133fd03a-4447-4e39-9b68-a74439ab34c0",
+ "name": "Directory 免费招聘数据",
+ "summary": "头像依次围绕中央标题出现，头像大小接近并带简短身份标签。标题保留两行，品牌所在行用橙色。",
+ "style": "Open white space, small avatars surrounding a two-line black-orange heading and a light results table.",
+ "uses": "Product launch",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "A people search becomes a directory",
+  "summary": "Introduce avatars around the central heading in sequence, with similar sizes and short identity labels. Keep the heading on two lines and color the brand's line orange."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

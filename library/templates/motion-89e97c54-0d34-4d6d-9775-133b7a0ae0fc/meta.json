@@ -1,0 +1,17 @@
+{
+ "id": "motion-89e97c54-0d34-4d6d-9775-133b7a0ae0fc",
+ "name": "Cursor Builds — cloud agents start 3x faster",
+ "summary": "先用同时开始的前后对照说明速度，再用一次局部失败说明恢复方式。把“更快”和“容易处理问题”分开讲清楚。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Performance and recovery comparison",
+  "summary": "Start both groups simultaneously but advance them at different speeds, with the new workflow showing results first"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

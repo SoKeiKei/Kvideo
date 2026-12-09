@@ -1,0 +1,17 @@
+{
+ "id": "motion-4fdfd64a-8fb2-43ee-96f6-7755f8b7b11e",
+ "name": "用 MCP 迁移到 Framer",
+ "summary": "前窗固定在右上，后窗位于左下。两者保持相同透视方向，后窗收起时先缩为一点，再沿斜轴展开。",
+ "style": "Blue glowing glass graphics without body text, with broad negative space on black.",
+ "uses": "Partnership announcement",
+ "tags": [
+  "3D animation"
+ ],
+ "en": {
+  "name": "Two glowing windows",
+  "summary": "Fix the front window at the upper right and the rear window at the lower left, with matching perspective directions. Collapse the rear window to a point before expanding it along a diagonal axis."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}

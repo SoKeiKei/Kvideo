@@ -1,0 +1,17 @@
+{
+ "id": "motion-fb72e5e5-872c-4981-b137-4533a72567fe",
+ "name": "ElevenMusic — Today we are launching ElevenMusic, a…",
+ "summary": "从音乐库中的一首歌进入创作，再把视角拉回一整片作品。单首与集合之间来回切换，展示浏览、选择和扩展的关系。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Music library and creation",
+  "summary": "Focus on one song from an existing music library, then expand into more works through prompts and style tags"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

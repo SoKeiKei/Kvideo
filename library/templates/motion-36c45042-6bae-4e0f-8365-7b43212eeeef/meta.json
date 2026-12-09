@@ -1,0 +1,17 @@
+{
+ "id": "motion-36c45042-6bae-4e0f-8365-7b43212eeeef",
+ "name": "Sonnet 5.5 · 微距剪辑",
+ "summary": "围绕弧线、刻度和周期运动挑选微距素材。短镜头连续切换，结尾回到舷窗，用较长停留承载产品名。",
+ "style": "Low-light live-action macro footage, metal, paper and warm instruments, with sparse centered serif text",
+ "uses": "Product launch",
+ "tags": [
+  "Live-action editing"
+ ],
+ "en": {
+  "name": "Macro Match-cut Rhythm",
+  "summary": "Match similar geometry such as arcs, rings and pointers across shots; these are different assets, not a single object's trajectory."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,23 @@
+<template>
+<style>
+@font-face{font-family:"TP Sans";src:url("assets/cn-tagpop/fonts/SourceHanSansCN-Heavy.woff2") format("woff2");font-weight:900}
+#root{position:absolute;inset:0;overflow:hidden}
+</style>
+<div id="root" data-composition-id="caps" data-width="1080" data-height="1920">
+  <div id="c-box" class="tp-caps"></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+// 实际做片时用 window.KV_SUBS（tools/episode_tracks.py 生成）；花字已经写出的句子不要放进来
+const cues = [
+  {text:"今天聊聊通勤穿搭", start:.3, end:1.9, keywords:["通勤"]},
+  {text:"上班穿搭从来不乱买", start:4.1, end:5.85, keywords:["乱买"]},
+  {text:"就是这一款长袖打底", start:6.95, end:8.6, keywords:["长袖打底"]},
+  {text:"修饰肩颈线条", start:10.3, end:11.8, keywords:["肩颈线条"]},
+];
+TP.captions(tl, "#c-box", cues);
+window.__timelines["caps"] = tl;
+})();
+</script>
+</template>

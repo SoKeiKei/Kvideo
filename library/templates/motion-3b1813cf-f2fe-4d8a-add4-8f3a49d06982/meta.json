@@ -1,0 +1,17 @@
+{
+ "id": "motion-3b1813cf-f2fe-4d8a-add4-8f3a49d06982",
+ "name": "AI Labs｜界面元素",
+ "summary": "通过多个能操作的界面说明自定义能力，每个例子用一次明确反馈收尾。",
+ "style": "Small sans-serif interface text, with light and dark workspaces varying by app type",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Airtable — Custom interfaces",
+  "summary": "Demonstrate customization through multiple interactive interfaces, ending each example with clear feedback."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

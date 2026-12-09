@@ -1,0 +1,17 @@
+{
+ "id": "motion-f6663abf-b1a2-40b9-91f2-9d6efcc69f80",
+ "name": "在 Grok 里把草图变卡通",
+ "summary": "第一条请求把草图变成人物设定图，第二条再把该结果变为动画。聊天视图向上滚动，新结果从底部进入，保留上一条消息的联系。",
+ "style": "White chat interface, blue user bubbles and beige illustration previews.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Two requests turn a sketch into animation",
+  "summary": "The first request turns a sketch into a character sheet, and the second turns that result into animation. Scroll the chat upward as new results enter from below, retaining the connection to the previous message."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

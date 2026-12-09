@@ -1,0 +1,17 @@
+{
+ "id": "motion-e558c471-28db-4353-a1c8-9ce5089838b1",
+ "name": "Figma Specs",
+ "summary": "把需求、设计、规则与讨论整理成可交接的实现规格。内容从散布材料逐渐变得有结构，最后交给代理使用。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Specs",
+  "summary": "Bring business, design and code evidence together in a document, use comments to drive reorganization, and finally turn it into an actionable implementation handoff specification."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

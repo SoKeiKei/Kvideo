@@ -1,0 +1,35 @@
+# 上游和运行时数据，不进本仓库
+local/
+tools/.venv/
+tools/media/node_modules/
+成片/
+临时/
+# 生成物
+*.bak
+__pycache__/
+*.pyc
+.DS_Store
+# 每集产出（作者的内容，不随工具仓库走）
+episodes/*/
+!episodes/.gitkeep
+.workbuddy/
+.tmp-*/
+# 使用者自己的频道和风格包、开发笔记（不进仓库，也不进分发包）；只收空模板和默认风格包
+channels/*
+!channels/_档案模板/
+styles/*
+!styles/cn-*/
+dev/
+# 发布产物：更新包 zip 不进仓库（releases/manifest-*.json 要进）；.kvideo/ 在打完整安装包时生成
+releases/*.zip
+releases/*.zip.sha256
+.kvideo/
+tmp/
+engine/node_modules/
+# 这几张配方预览图用了第三方真人口播素材，暂不随仓库发布（本机保留，以后换 AI 素材重做）
+templates/配方/callout/preview.jpg
+templates/配方/scan-swap/preview.jpg
+templates/配方/side-tags/preview.jpg
+templates/配方/arc-title/preview.jpg
+templates/配方/pip-card/preview.jpg
+templates/配方/price-tag/preview.jpg

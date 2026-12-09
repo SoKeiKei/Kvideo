@@ -1,0 +1,17 @@
+{
+ "id": "motion-652fa397-9dcc-441d-80cb-3a806d132e96",
+ "name": "四手机并列：应用生成能力演示",
+ "summary": "四个等高手机并排展示四类应用。外部布局稳定，内部各自操作，用不同信息类型说明同一构建方式的适用范围。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Four-app parallel showcase",
+  "summary": "Place four equal-height phones side by side on a shared background, with each progressing independently"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

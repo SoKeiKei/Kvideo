@@ -1,0 +1,17 @@
+{
+ "id": "motion-b18272fd-07c8-4ab9-b7dc-26311fa5a29a",
+ "name": "Higgsfield — plugin now in the ChatGPT app",
+ "summary": "从插件的入口走到可批量使用的成果，再用表现数据决定下一步。让生成与筛选构成一个连续工作流。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Creative plugin workflow",
+  "summary": "Select the plugin and skill before entering a cross-tool task, then reveal execution steps in order"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

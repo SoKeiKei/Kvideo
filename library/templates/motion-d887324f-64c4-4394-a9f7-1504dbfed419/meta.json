@@ -1,0 +1,17 @@
+{
+ "id": "motion-d887324f-64c4-4394-a9f7-1504dbfed419",
+ "name": "界面按钮排列 · 10.7 秒",
+ "summary": "让三个带缺口的效果按钮像可拼合的模块一样拆散再归位；顺序从底项开始，保留紧密的竖向关系。",
+ "style": "Tiny sans-serif labels, thin white outlines and chamfered notch contours",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Outlined effect modules",
+  "summary": "Separate and reunite three notched effect buttons like interlocking modules, starting from the bottom item and preserving their tight vertical relationship."
+ },
+ "width": 1080,
+ "height": 1350,
+ "editable": false
+}

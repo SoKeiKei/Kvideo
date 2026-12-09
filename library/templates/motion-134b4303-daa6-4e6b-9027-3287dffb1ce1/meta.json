@@ -1,0 +1,17 @@
+{
+ "id": "motion-134b4303-daa6-4e6b-9027-3287dffb1ce1",
+ "name": "Grok Bot｜购物功能短片",
+ "summary": "让一个角色注视并介绍一张卡片。卡片的翻转先建立存在感，随后用一句话说明它代表的新能力。",
+ "style": "Black circular face and green bank card on white, with a brief statement",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A character presents a payment card",
+  "summary": "The character looks toward the card as it rotates continuously around its vertical axis."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

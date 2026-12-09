@@ -1,0 +1,17 @@
+{
+ "id": "motion-4bd122ac-c538-4fc6-a9b4-bfc1357a3f10",
+ "name": "Exa — Give Codex and ChatGPT access to 100B+ websites",
+ "summary": "先提出一个需要外部资料的具体问题，再展示搜索调用和结构化回答；结尾才概括集成能力。",
+ "style": "Sans-serif interface text, monospace tool calls and addresses, with blue keywords in introductory text",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Search integration demo",
+  "summary": "Pose a specific question requiring external information, then show a search call and structured answer; summarize integration capability only at the end."
+ },
+ "width": 960,
+ "height": 720,
+ "editable": false
+}

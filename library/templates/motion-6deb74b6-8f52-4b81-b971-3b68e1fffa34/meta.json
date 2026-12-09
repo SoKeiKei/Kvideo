@@ -1,0 +1,17 @@
+{
+ "id": "motion-6deb74b6-8f52-4b81-b971-3b68e1fffa34",
+ "name": "Grok Bot｜Android 发布",
+ "summary": "用锁屏上的两条通知完成一次问答：人类提出请求，助手带回结果。",
+ "style": "Light green background, phone lock screen and white notifications",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A request and answer on the lock screen",
+  "summary": "Show the human request first, followed by the assistant's prepared result, using timing to express a response."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

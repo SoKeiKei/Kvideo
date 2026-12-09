@@ -1,0 +1,33 @@
+{
+ "id": "motion-b31d078a-4e5e-461e-8b43-3101ee0a2f93",
+ "name": "A New Era of No-Code",
+ "summary": "以球体作为视觉向导，在分层网页、表单和流程空间中穿行。界面不只是截图，而是具有前后距离的可组合平面。",
+ "style": "Sparse brand wordmarks; primarily window wireframes, controls and spatial geometry",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "Layered interface journey",
+  "summary": "Use a sphere as a visual guide through layered webpages, forms and workflow spaces. Interfaces are composable planes with depth rather than mere screenshots."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/DEPENDENCIES.md",
+  "assets/THREE-LICENSE.txt",
+  "assets/fonts/Inter-400.woff2",
+  "assets/fonts/Inter-700.woff2",
+  "assets/fonts/OFL.txt",
+  "assets/gsap.min.js",
+  "assets/materials.js",
+  "assets/lfs/original-soundtrack.m4a",
+  "assets/story-scenes.js",
+  "assets/three.min.js",
+  "assets/world.js",
+  "compositions/webflow-endcard.html",
+  "compositions/webflow-world.html",
+  "index.html"
+ ]
+}

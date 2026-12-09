@@ -1,0 +1,200 @@
+/* cn-knowledge 知识科普口播默认风格包 · 样式和配色变量
+ * 用法见 elements/README.md。画布 1080×1920（竖屏），所有尺寸按这个画布写。
+ * 配色：在任一祖先元素上写 data-cnk-palette="note|board|print"，不写等于 note。
+ * 字体：CNK Serif（思源宋体 Heavy）、CNK Kai（霞鹜文楷 Medium）在 fonts/；
+ *       CNK Sans（思源黑体 Heavy）和 cn-promo 共用同一个文件，接入时从 styles/cn-promo/elements/fonts/ 复制到 fonts/。
+ */
+@font-face { font-family: "CNK Serif"; src: url("fonts/SourceHanSerifSC-Heavy.woff2") format("woff2"); font-weight: 900; font-style: normal; }
+@font-face { font-family: "CNK Kai"; src: url("fonts/LXGWWenKai-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "CNK Sans"; src: url("fonts/SourceHanSansCN-Heavy.woff2") format("woff2"); font-weight: 900; font-style: normal; }
+
+/* ---------- 配色 ----------
+ * bg/bg-ink/bg-grid：大底（笔记纸、黑板、蓝图）和直接写在大底上的字、格线
+ * card/ink/ink-2：卡片、字幕纸条的纸面和上面的字（三套都是浅纸深字，保证读得清）
+ * marker：荧光笔；pen：红笔（圈画、批注、印章）；blue：第二支笔（勾、反射、数据条；要在大底和白卡上都看得清，
+ *   所以 board 用亮蓝、print 用薄荷绿，不是蓝底上的蓝）
+ */
+:root, [data-cnk-palette="note"] {
+  --cnk-bg: #F6F3EA; --cnk-bg-ink: #172347; --cnk-bg-grid: rgba(23, 35, 71, .085); --cnk-bg-rule: rgba(229, 67, 45, .35);
+  --cnk-card: #FFFFFF; --cnk-ink: #172347; --cnk-ink-2: #56607C;
+  --cnk-marker: #FFE03A; --cnk-pen: #E5432D; --cnk-blue: #2C5BEA; --cnk-tape: rgba(255, 210, 60, .72);
+}
+[data-cnk-palette="board"] {
+  --cnk-bg: #1E3D35; --cnk-bg-ink: #F4F0E3; --cnk-bg-grid: rgba(244, 240, 227, .07); --cnk-bg-rule: rgba(255, 120, 90, .35);
+  --cnk-card: #FBF8EE; --cnk-ink: #15241F; --cnk-ink-2: #55635D;
+  --cnk-marker: #D6FF3D; --cnk-pen: #FF5A3C; --cnk-blue: #3FA9F5; --cnk-tape: rgba(214, 255, 61, .7);
+}
+[data-cnk-palette="print"] {
+  --cnk-bg: #1B4DB5; --cnk-bg-ink: #FFFFFF; --cnk-bg-grid: rgba(255, 255, 255, .13); --cnk-bg-rule: rgba(255, 212, 59, .5);
+  --cnk-card: #FFFFFF; --cnk-ink: #0F2252; --cnk-ink-2: #4E5C82;
+  --cnk-marker: #FFD43B; --cnk-pen: #F23B4E; --cnk-blue: #19C9A0; --cnk-tape: rgba(255, 212, 59, .75);
+}
+
+/* ---------- 通用 ---------- */
+.cnk-layer { position: absolute; inset: 0; pointer-events: none; }
+.cnk-serif { font-family: "CNK Serif", serif; font-weight: 900; }
+.cnk-kai { font-family: "CNK Kai", serif; font-weight: 500; }
+.cnk-sans { font-family: "CNK Sans", sans-serif; font-weight: 900; }
+/* 纸面投影：软、短、偏下，像纸放在桌上（和 cn-promo 的硬投影刻意不同） */
+.cnk-paperish { background: var(--cnk-card); box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 14px 30px rgba(10, 20, 40, .22); }
+
+/* 荧光笔高亮：<span class="cnk-hl">词</span>。色条是这个 span 自己的背景，宽度由 --cnk-hl（0%→100%）控制，CNK.hl 从左往右刷出来。
+ * 不用子元素 + 负 z-index（HyperFrames check 会把它当成“字被挡住”）。 */
+.cnk-hl { --cnk-hl: 100%; padding: 0 .1em; margin: 0 -.1em; border-radius: .12em;
+  background-image: linear-gradient(var(--cnk-marker), var(--cnk-marker)); background-repeat: no-repeat;
+  background-position: 0 92%; background-size: var(--cnk-hl) 50%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cnk-hl.pen { background-image: linear-gradient(rgba(229, 67, 45, .3), rgba(229, 67, 45, .3)); }
+.cnk-hl.full { background-size: var(--cnk-hl) 90%; background-position: 0 70%; }
+
+/* ---------- 大底：笔记纸 / 黑板 / 蓝图 ---------- */
+.cnk-desk { position: absolute; inset: 0; overflow: hidden; background: var(--cnk-bg); }
+.cnk-desk .cnk-grid { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px;
+  background-image: linear-gradient(var(--cnk-bg-grid) 2px, transparent 2px), linear-gradient(90deg, var(--cnk-bg-grid) 2px, transparent 2px);
+  background-size: 54px 54px; }
+.cnk-desk .cnk-rule { position: absolute; left: 112px; top: -40px; width: 3px; height: 2000px; background: var(--cnk-bg-rule); }
+/* 纸面颗粒：两层细点，避免大底死平 */
+.cnk-desk .cnk-grain { position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1.4px), radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px);
+  background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px; }
+/* 大底上直接写的字（图解标签、结论） */
+.cnk-on-bg { color: var(--cnk-bg-ink); }
+
+/* ---------- 主字幕：纸条 + 荧光笔关键词 ---------- */
+.cnk-caps { position: absolute; inset: 0; }
+.cnk-cap { position: absolute; left: 30px; right: 30px; top: var(--cnk-cap-top, 1210px);  /* 胸口以下；有人物时不要往上挪进 y 380–900 的脸部区 */ text-align: center; opacity: 0; }
+.cnk-cap .cnk-cap-strip { display: inline-block; position: relative; padding: 14px 30px 18px; background: var(--cnk-card);
+  box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 12px 26px rgba(10, 20, 40, .26); border-radius: 6px; transform: rotate(-.8deg); }
+.cnk-cap .cnk-cap-line { display: inline-block; font-family: "CNK Sans", sans-serif; font-weight: 900; font-size: 64px; line-height: 1.18;
+  color: var(--cnk-ink); white-space: nowrap; letter-spacing: 1px; }
+/* 纸条左上角一小段胶带 */
+.cnk-cap .cnk-cap-strip::before { content: ""; position: absolute; left: -18px; top: -14px; width: 74px; height: 30px;
+  background: var(--cnk-tape); transform: rotate(-24deg); }
+.cnk-cap .cnk-kw { color: var(--cnk-ink); }
+.cnk-cap .cnk-kw.pen { color: var(--cnk-pen); }
+/* 纸条不出现时的“无底”变体：白字深色描边，用在全屏图解上（图解本身就是纸） */
+.cnk-cap.bare .cnk-cap-strip { background: transparent; box-shadow: none; }
+.cnk-cap.bare .cnk-cap-strip::before { display: none; }
+
+/* ---------- 标题（钩子问题 / 本课题目） ---------- */
+.cnk-head { position: absolute; left: 0; width: 1080px; top: var(--cnk-head-top, 230px); text-align: center; transform-origin: 50% 0; }
+.cnk-head .cnk-head-card { display: inline-block; position: relative; padding: 40px 40px 32px; background: var(--cnk-card); border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 16px 34px rgba(10, 20, 40, .28); }
+.cnk-head .cnk-head-kicker { position: absolute; left: 34px; top: -36px; padding: 8px 20px 10px; background: var(--cnk-ink); color: var(--cnk-card);
+  font-family: "CNK Kai", serif; font-size: 50px; line-height: 1; border-radius: 4px; transform: rotate(-3deg); white-space: nowrap; }
+.cnk-head .cnk-head-main { display: block; font-family: "CNK Serif", serif; font-weight: 900; font-size: 92px; line-height: 1.12; color: var(--cnk-ink);
+  white-space: nowrap; letter-spacing: 2px; }
+.cnk-head .cnk-head-main .cnk-ch { display: inline-block; }
+.cnk-head .cnk-head-main em { font-style: normal; }
+.cnk-head .cnk-head-card::after { content: ""; position: absolute; right: -16px; top: -12px; width: 80px; height: 30px; background: var(--cnk-tape); transform: rotate(28deg); }
+
+/* ---------- 编号要点条（列表逐条出现，当前条高亮，前面的条变淡并打勾） ---------- */
+.cnk-points { position: absolute; left: 70px; right: 70px; top: var(--cnk-points-top, 640px); }
+.cnk-point { position: relative; display: flex; align-items: center; height: var(--cnk-point-h, 168px); margin-bottom: var(--cnk-point-gap, 26px); padding: 0 36px 0 0;
+  background: var(--cnk-card); border-radius: 6px; box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 12px 26px rgba(10, 20, 40, .2); }
+/* 左侧编号：书签式色块 + 宋体数字（数字是一列一列滚上来的） */
+.cnk-point .cnk-point-num { position: relative; flex: 0 0 var(--cnk-point-h, 168px); height: var(--cnk-point-h, 168px); display: flex; align-items: center; justify-content: center;
+  background: var(--cnk-ink); color: var(--cnk-card); border-radius: 6px 0 0 6px; font-family: "CNK Serif", serif; font-weight: 900; font-size: 92px; line-height: 1; }
+.cnk-point .cnk-point-num::after { content: ""; position: absolute; right: -22px; top: 50%; margin-top: -22px; border: 22px solid transparent; border-left-color: var(--cnk-ink); border-right: 0; }
+.cnk-point .cnk-point-body { flex: 1; padding-left: 52px; min-width: 0; }
+.cnk-point .cnk-point-title { font-family: "CNK Serif", serif; font-weight: 900; font-size: 76px; line-height: 1.05; color: var(--cnk-ink); white-space: nowrap; }
+.cnk-point .cnk-point-sub { margin-top: 10px; font-family: "CNK Kai", serif; font-size: 42px; line-height: 1.1; color: var(--cnk-ink-2); white-space: nowrap; }
+.cnk-point .cnk-point-tick { position: absolute; right: 26px; top: 34px; width: 100px; height: 100px; overflow: visible; }
+.cnk-point.active .cnk-point-num { background: var(--cnk-pen); }
+.cnk-point.active .cnk-point-num::after { border-left-color: var(--cnk-pen); }
+/* 滚动数字的列 */
+.cnk-roll { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: top; }
+.cnk-roll > span { display: block; }
+.cnk-roll > span > b { display: block; height: 1em; font-weight: inherit; }
+
+/* ---------- 手绘标注（圈、下划线、波浪线、框、划掉、箭头、勾、叉）：JS 往里画 SVG ---------- */
+.cnk-mark { position: absolute; pointer-events: none; }
+.cnk-mark svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.cnk-mark path, .cnk-end-arrow path { fill: none; stroke: var(--cnk-pen); stroke-linecap: round; stroke-linejoin: round; }
+.cnk-mark.blue path { stroke: var(--cnk-blue); }
+.cnk-mark.ink path { stroke: var(--cnk-ink); }
+.cnk-mark.chalk path { stroke: var(--cnk-bg-ink); }
+.cnk-mark.marker path { stroke: var(--cnk-marker); opacity: .85; }
+/* 手写批注：红笔楷体，跟着箭头 */
+.cnk-note-text { position: absolute; font-family: "CNK Kai", serif; font-size: 58px; line-height: 1.1; color: var(--cnk-pen); white-space: nowrap; }
+.cnk-note-text.blue { color: var(--cnk-blue); }
+.cnk-note-text .cnk-ch { display: inline-block; }
+
+/* ---------- 数据卡（滚动数字 + 比例条 + 来源） ---------- */
+.cnk-stat { position: absolute; width: 640px; padding: 30px 40px 30px; background: var(--cnk-card); border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 18px 36px rgba(10, 20, 40, .26); }
+.cnk-stat .cnk-stat-tag { display: inline-block; padding: 6px 16px 8px; background: var(--cnk-ink); color: var(--cnk-card);
+  font-family: "CNK Kai", serif; font-size: 34px; line-height: 1; border-radius: 4px; }
+.cnk-stat .cnk-stat-num { margin-top: 16px; font-family: "CNK Serif", serif; font-weight: 900; font-size: 190px; line-height: 1; color: var(--cnk-ink);
+  white-space: nowrap; letter-spacing: -2px; }
+.cnk-stat .cnk-stat-num small { font-size: 64px; margin-left: 10px; letter-spacing: 0; color: var(--cnk-ink); }
+.cnk-stat .cnk-stat-label { margin-top: 14px; font-family: "CNK Serif", serif; font-weight: 900; font-size: 56px; line-height: 1.15; color: var(--cnk-ink); white-space: nowrap; }
+.cnk-stat .cnk-stat-bar { position: relative; margin-top: 22px; height: 22px; border-radius: 11px; background: rgba(23, 35, 71, .1); overflow: hidden; }
+.cnk-stat .cnk-stat-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--cnk-bar, 70%); background: var(--cnk-blue); border-radius: 11px; transform-origin: 0 50%; }
+.cnk-stat .cnk-stat-src { margin-top: 16px; font-family: "CNK Kai", serif; font-size: 30px; line-height: 1.2; color: var(--cnk-ink-2); white-space: nowrap; }
+
+/* ---------- 概念图解卡：左右对比 ---------- */
+.cnk-compare { position: absolute; left: 60px; width: 960px; background: var(--cnk-card); border-radius: 6px; overflow: hidden;
+  box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 18px 36px rgba(10, 20, 40, .26); }
+.cnk-compare .cnk-cmp-head { display: flex; }
+.cnk-compare .cnk-cmp-head > div { flex: 1; padding: 22px 0 24px; text-align: center; font-family: "CNK Serif", serif; font-weight: 900; font-size: 60px; line-height: 1; }
+.cnk-compare .cnk-cmp-head > .a { background: rgba(23, 35, 71, .08); color: var(--cnk-ink-2); }
+.cnk-compare .cnk-cmp-head > .b { background: var(--cnk-ink); color: var(--cnk-card); }
+.cnk-compare .cnk-cmp-row { position: relative; display: flex; align-items: center; height: 128px; border-top: 2px dashed rgba(23, 35, 71, .16); }
+.cnk-compare .cnk-cmp-row > div { position: relative; flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; }
+.cnk-compare .cnk-cmp-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 6px 18px 10px; background: var(--cnk-card);
+  border: 3px solid var(--cnk-ink); border-radius: 40px; font-family: "CNK Serif", serif; font-weight: 900; font-size: 44px; line-height: 1; color: var(--cnk-ink); white-space: nowrap; z-index: 2; }
+.cnk-compare .cnk-cmp-row .cnk-mark { left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; }
+
+/* ---------- 画中画资料图（贴在笔记上的照片，带胶带和图注） ---------- */
+.cnk-photo { position: absolute; padding: 16px 16px 70px; background: #FFFFFF; border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 20px 40px rgba(10, 20, 40, .32); }
+.cnk-photo .cnk-photo-img { position: relative; width: 100%; height: 100%; overflow: hidden; background: #222; }
+.cnk-photo .cnk-photo-zoom { position: absolute; inset: 0; }
+.cnk-photo .cnk-photo-img img, .cnk-photo .cnk-photo-img video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.cnk-photo .cnk-photo-cap { position: absolute; left: 22px; right: 22px; bottom: 14px; font-family: "CNK Kai", serif; font-size: 36px; line-height: 1.1;
+  color: #333A4F; white-space: nowrap; overflow: hidden; }
+.cnk-photo .cnk-photo-src { position: absolute; right: 22px; bottom: 18px; font-family: "CNK Kai", serif; font-size: 28px; color: #8A8F9E; }
+.cnk-photo .cnk-tape { position: absolute; width: 150px; height: 44px; background: var(--cnk-tape); z-index: 3;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 6px, transparent 6px 14px); }
+.cnk-photo .cnk-tape.a { left: -36px; top: 10px; transform: rotate(-38deg); }
+.cnk-photo .cnk-tape.b { right: -36px; top: 10px; transform: rotate(38deg); }
+.cnk-photo.round { padding: 12px; border-radius: 50%; }
+.cnk-photo.round .cnk-photo-img { border-radius: 50%; }
+.cnk-photo.round .cnk-photo-cap, .cnk-photo.round .cnk-tape { display: none; }
+
+/* ---------- 提示章（冷知识 / 划重点 / 易错 / 结论）：红色双框印 ---------- */
+.cnk-stamp { position: absolute; padding: 14px 26px 18px; border: 7px solid var(--cnk-pen); border-radius: 10px; color: var(--cnk-pen);
+  font-family: "CNK Serif", serif; font-weight: 900; font-size: 64px; line-height: 1; white-space: nowrap; background: rgba(255,255,255,.0); }
+.cnk-stamp::before { content: ""; position: absolute; inset: 6px; border: 3px solid var(--cnk-pen); border-radius: 5px; }
+/* 印泥不匀：一层细孔遮罩 */
+.cnk-stamp { -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 0 60%, rgba(0,0,0,.82) 61%), repeating-radial-gradient(circle at 70% 30%, #000 0 3px, rgba(0,0,0,.7) 3px 4px);
+  -webkit-mask-composite: source-in; }
+.cnk-stamp.solid { background: var(--cnk-pen); color: #FFFFFF; }
+.cnk-stamp.solid::before { border-color: rgba(255,255,255,.75); }
+.cnk-stamp small { display: block; margin-top: 8px; font-family: "CNK Kai", serif; font-weight: 500; font-size: 32px; text-align: center; }
+
+/* ---------- 便利贴（冷知识正文 / 补充说明） ---------- */
+.cnk-sticky { position: absolute; width: 420px; padding: 34px 34px 40px; background: var(--cnk-marker); color: #2A2410;
+  font-family: "CNK Kai", serif; font-size: 44px; line-height: 1.32; box-shadow: 0 16px 28px rgba(10,20,40,.25); border-radius: 2px 2px 24px 2px; }
+.cnk-sticky b { font-family: "CNK Serif", serif; font-weight: 900; }
+
+/* ---------- 结尾：一句话结论 + 提问 ---------- */
+.cnk-end { position: absolute; left: 60px; right: 60px; top: var(--cnk-end-top, 860px); }  /* 默认在胸口：中景真人的下巴约在 y 760–800，结论卡不盖脸 */
+.cnk-end .cnk-end-tag { display: inline-block; padding: 8px 20px 10px; background: var(--cnk-pen); color: #FFFFFF; font-family: "CNK Kai", serif;
+  font-size: 40px; line-height: 1; border-radius: 4px; transform: rotate(-2deg); }
+.cnk-end .cnk-end-line { margin-top: 26px; font-family: "CNK Serif", serif; font-weight: 900; font-size: 84px; line-height: 1.22; color: var(--cnk-bg-ink); }
+.cnk-end .cnk-end-line .cnk-ch { display: inline-block; }
+.cnk-end .cnk-end-ask { position: relative; display: inline-block; margin-top: 40px; font-family: "CNK Kai", serif; font-size: 60px; line-height: 1.1; color: var(--cnk-pen); }
+.cnk-end .cnk-end-ask .cnk-ch { display: inline-block; }
+.cnk-end.card { padding: 40px 44px 44px; background: var(--cnk-card); border-radius: 6px; box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 18px 40px rgba(10, 20, 40, .3); }
+.cnk-end.card .cnk-end-line { color: var(--cnk-ink); }
+.cnk-end .cnk-end-arrow { position: absolute; width: 160px; height: 200px; }
+
+/* ---------- 转场用 ---------- */
+.cnk-wipe { position: absolute; inset: 0; pointer-events: none; }
+.cnk-wipe svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.cnk-wipe path { fill: none; stroke: var(--cnk-marker); stroke-linecap: round; stroke-linejoin: round; }
+.cnk-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+.cnk-ring path { fill: none; stroke: var(--cnk-pen); stroke-linecap: round; }
+/* 退后：把下面的画面蒙一层纸色，让上面贴的卡片成为主角（用 opacity 0→0.7） */
+.cnk-shade { position: absolute; inset: 0; background: var(--cnk-bg); opacity: 0; pointer-events: none; }

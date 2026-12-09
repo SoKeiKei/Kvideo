@@ -1,0 +1,35 @@
+{
+ "id": "motion-a28f0e5d-aa8b-45a7-87f9-9afcac65a09b",
+ "name": "免费语音输入",
+ "summary": "标志键帽与文字键帽落下排成一行，再向两边散开，露出发光的黑色声波胶囊。胶囊成为后续演示的共同锚点。",
+ "style": "Off-white, acid green and black capsule, with serif explanations and a handwritten feature name.",
+ "uses": "Product launch",
+ "tags": [
+  "3D animation"
+ ],
+ "en": {
+  "name": "A keycap turns into voice typing",
+  "summary": "Drop logo and letter keycaps into a row, then scatter them sideways to reveal a glowing black waveform capsule. The capsule becomes a shared anchor for subsequent demonstrations."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/Inter-variable-latin.woff2",
+  "assets/OFL-caveat.txt",
+  "assets/OFL-inter.txt",
+  "assets/OFL-noto-serif-display.txt",
+  "assets/app-chatgpt.png",
+  "assets/app-cursor.png",
+  "assets/app-gmail.png",
+  "assets/app-google-docs.png",
+  "assets/gsap.min.js",
+  "assets/lfs/Caveat.ttf",
+  "assets/lfs/NotoSerifDisplay-VF.ttf",
+  "assets/lfs/original-audio.m4a",
+  "assets/motion.js",
+  "assets/style.css",
+  "compositions/catalog-scene.html",
+  "index.html"
+ ]
+}

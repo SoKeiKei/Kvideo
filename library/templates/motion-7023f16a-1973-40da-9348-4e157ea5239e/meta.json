@@ -1,0 +1,17 @@
+{
+ "id": "motion-7023f16a-1973-40da-9348-4e157ea5239e",
+ "name": "Polymarket · 五分钟方向选择",
+ "summary": "将复杂市场操作压成一个可读的问题和两个选择。价格线提供背景，方向选择与确认动作成为主线。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Binary market interaction",
+  "summary": "Pose the judgment question first, then focus the complex terminal into a two-choice interaction"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-d558f0d8-3749-4726-84ee-63b94b1538fe",
+ "name": "Grok Bot — it can send you voice notes",
+ "summary": "先约定内容和发送时间，再补充“用语音发给我”。新增的输出形式通过一张可播放的语音卡体现。",
+ "style": "Phone with orange glow, text chat and playable waveform card",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A briefing becomes a voice note",
+  "summary": "Specify content and time first, then add the output format and turn the result into a voice card."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

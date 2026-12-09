@@ -1,0 +1,17 @@
+{
+ "id": "motion-dbb8ef9c-613d-4725-9328-a0c3700baa9e",
+ "name": "玻璃棱镜上的 Framer",
+ "summary": "标题固定在画面中轴，按词逐步出现；狭长玻璃条从左向右延伸，最亮的光点稍后越过标题。",
+ "style": "One line of white sans-serif in front of a horizontal blue glass light strip.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A sentence drawn by glass light",
+  "summary": "Fix the heading on the central axis and reveal it word by word; extend a narrow glass strip from left to right, with the brightest point crossing the heading slightly later."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

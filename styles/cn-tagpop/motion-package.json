@@ -1,0 +1,136 @@
+{
+  "specVersion": "0.2",
+  "name": "cn-tagpop",
+  "version": "0.1.0",
+  "description": "服装/穿搭营销口播风格包“吊牌派”（竖屏 1080×1920）：常驻吊牌标题、织唛字幕、色块大字、工牌、软尺、检测清单、跟踪放大镜、螺纹条纹擦除、产品吊牌结尾，以及节奏、音效种类和自查规则。",
+  "license": "LicenseRef-All-Rights-Reserved",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "skill": "SKILL.md",
+  "tags": [
+    "promo",
+    "fashion",
+    "vertical",
+    "mandarin",
+    "captions",
+    "transitions",
+    "loupe"
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "ea75c0fc487706697fd7ed416fae1897f15ca3186f466bc2332339a4f0fe3b2d"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "6db5430143cee5799980e11a4e5fd320378f756d2f7e28ff3d00a2cabc8c0deb"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "7a975699abbd6da8da02b8f07144df62731e64e657546871ccc90404ce57cb4b"
+    },
+    {
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "bb3178ea96063b40616b58acad6cc060f5dd55e705ce2a49d06ecff44f6177c0"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "skill",
+      "sha256": "7a13102a02cfe14f4e486aeff4bf4fda92c6a1ef2e236dc71f5ad18a9e2e4f31"
+    },
+    {
+      "path": "elements/README.md",
+      "role": "documentation",
+      "sha256": "d6b20d34d8cf5d1a0df8e0b5a2e32ec79a0051185a2474fa22b14bc27b47ca75"
+    },
+    {
+      "path": "elements/cn-tagpop.css",
+      "role": "source",
+      "sha256": "1ec98494492abf4298bc5fcfe19e906c641e0df0aaf26e1f0c9b85ca792f1e69"
+    },
+    {
+      "path": "elements/cn-tagpop.js",
+      "role": "source",
+      "sha256": "b3ea7e9d1f07f5ec4f3bbed241c0946005755f118d939622a3887960216f69a2"
+    },
+    {
+      "path": "elements/fonts/Anton-Regular.woff2",
+      "role": "asset",
+      "sha256": "0dae5119dd677cd2f817a8401060e078eb512936e3cbcbfa34a41dc9d0d823d1",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-Anton.txt",
+      "role": "license",
+      "sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-SourceHanSans.txt",
+      "role": "license",
+      "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-ZCOOLQingKeHuangYou.txt",
+      "role": "license",
+      "sha256": "f1bce31b817dee01c1e4ef8bc45d8ecb95f01f4abbf0a985007cb3cd0fd8123d",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/SourceHanSansCN-Heavy.woff2",
+      "role": "asset",
+      "sha256": "de8ab9ecd9cd6ead0af64058bba8ca6bb17ac2e425951a594fd5e64acb5081d4",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/ZCOOLQingKeHuangYou-Regular.woff2",
+      "role": "asset",
+      "sha256": "c07e8733299bde8c72ec927b849bcf52002200a2e6ba537b1af1ebec204da1bf",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "integration/hyperframes/INTEGRATION.md",
+      "role": "documentation",
+      "sha256": "8ad3e9b5f1a9f22d210f09a84ca3eb039d0bb1fefe1fb6e03affd8c377326b17"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/caps.html",
+      "role": "source",
+      "sha256": "26b228863c4f8f626c7fa03829d68ac4dca63eafd2df070eb3f9921280582bbb"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/fx.html",
+      "role": "source",
+      "sha256": "b6e4e9fc2f9b6f5fa2d426ee57744b4aa2c347a3fdc0b3f22dd35bbe40921bf8"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/wipe.html",
+      "role": "source",
+      "sha256": "debb340481fabf9c0f0dbaa6bbbce52ad596d180ec3553626a435628f91023ef"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/index.html",
+      "role": "source",
+      "sha256": "acc170ef7204b9cbb9f12b4e267f203a6993182468e0e235b7dd3263aa0bec6e"
+    },
+    {
+      "path": "integration/hyperframes/demo/contact_placeholder.jpg",
+      "role": "asset",
+      "sha256": "517a5cac8839e45e94c07055ab565d95b6f6ab09d1d49212978cf96e1e04b525"
+    },
+    {
+      "path": "integration/hyperframes/tools/track.py",
+      "role": "source",
+      "sha256": "f30da89ba8e28dde5020b8a772fd7600afa9cacf19783752a094ee7e12e8aa36"
+    }
+  ]
+}

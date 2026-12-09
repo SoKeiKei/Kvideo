@@ -1,0 +1,17 @@
+{
+ "id": "motion-c70c9db2-6726-4aa0-81a2-bcef85c19402",
+ "name": "Branch｜分支会话",
+ "summary": "在同一段对话上打开第二条思路。分支出现之前，让观众明确它继承了什么；分支出现之后，再展示不同的继续方式。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Conversation branching",
+  "summary": "Show the historical point that can be branched before copying the shared context"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

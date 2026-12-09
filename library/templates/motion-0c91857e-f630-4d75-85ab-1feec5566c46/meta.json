@@ -1,0 +1,17 @@
+{
+ "id": "motion-0c91857e-f630-4d75-85ab-1feec5566c46",
+ "name": "Higgsfield API｜多模型接口",
+ "summary": "把一个接口的价值讲成连接关系：从统一入口接到模型，再接到产品。接入步骤和价格信息各有自己的段落。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Multi-model API network",
+  "summary": "Connect one entry point to multiple models, then connect them to multiple product outputs"
+ },
+ "width": 960,
+ "height": 540,
+ "editable": false
+}

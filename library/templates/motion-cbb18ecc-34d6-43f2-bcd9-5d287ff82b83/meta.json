@@ -1,0 +1,17 @@
+{
+ "id": "motion-cbb18ecc-34d6-43f2-bcd9-5d287ff82b83",
+ "name": "Claude Code｜桌面多会话",
+ "summary": "用工作区的展开说明多任务能力：先完成一个请求，再展示预览、修改和并行会话。",
+ "style": "Mint background, black workspace, monospace code and serif closing text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A workspace for multiple coding sessions",
+  "summary": "Expand the main window first, then grow it from one column into side-by-side preview and code; panels remain child layers of the same workspace."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

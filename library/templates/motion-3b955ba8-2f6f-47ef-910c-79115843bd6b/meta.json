@@ -1,0 +1,17 @@
+{
+ "id": "motion-3b955ba8-2f6f-47ef-910c-79115843bd6b",
+ "name": "Orbit｜大会预告",
+ "summary": "从字形构造进入完整标题，再把标题退到背景，让日期和网址成为真正可用的信息。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Event promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Linear — Orbit",
+  "summary": "Pull back from letterform construction details to a readable title, then blur the title into the background while showing the date and website in the foreground."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-788325cf-3104-4912-904d-ada6ea4615b9",
+ "name": "Mercor Launch Video",
+ "summary": "输入技能条件后展示候选人，再打开详情看面试与文字记录，接着聘用、介绍和付款。用同一位候选人把多个步骤连起来。",
+ "style": "Pure white interface, purple action buttons and capability phrases, with thin-lined candidate cards.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Search, assess and hire one candidate",
+  "summary": "Show candidates after skill-criteria input, open details for interviews and transcripts, then proceed through hiring, introductions and payment. Connect all steps through the same candidate."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

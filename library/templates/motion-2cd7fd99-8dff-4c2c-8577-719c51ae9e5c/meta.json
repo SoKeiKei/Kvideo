@@ -1,0 +1,17 @@
+{
+ "id": "motion-2cd7fd99-8dff-4c2c-8577-719c51ae9e5c",
+ "name": "Apple｜Spotlight 界面动效",
+ "summary": "一条搜索胶囊从查找命令变成填写命令。动作选择前后，输入区域承担不同职责。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Apple — Send a message",
+  "summary": "Search terms trigger a suggestion list; selecting an action collapses the list and turns the capsule into a parameterized command."
+ },
+ "width": 1260,
+ "height": 780,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-f79b250a-1eb7-4a38-be7e-fe955376e08e",
+ "name": "Grok Bot × Linear",
+ "summary": "把两个品牌作为画面的唯一主信息。它们保持固定，紫黑背景提供缓慢而连续的流动。",
+ "style": "Soft purple-black fluid, centered dual brands and a thin divider",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "A partnership on flowing color",
+  "summary": "Keep both brands aligned and fixed while the background flows continuously without competing with the text."
+ },
+ "width": 1370,
+ "height": 720,
+ "editable": false
+}

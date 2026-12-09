@@ -1,0 +1,17 @@
+{
+ "id": "motion-6100365a-945f-43b4-b476-7e8d30e2db32",
+ "name": "Reception · 多行业电话接待",
+ "summary": "先展示多个行业都可能漏接的电话，再让一个助手接住这些需求。前半段制造响应缺口，后半段通过问答给出解决过程。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Missed call to assistant response",
+  "summary": "Use calls from multiple industries to establish the same problem in the opening, then present a single glowing sphere as the solution in the middle"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

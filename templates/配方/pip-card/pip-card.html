@@ -1,0 +1,112 @@
+<html data-composition-variables='[
+  {"id":"clip","type":"string","label":"卡片里放的视频或图片（产品细节、上脚效果、场景空镜，assets 下）","default":"assets/video/broll.mp4"},
+  {"id":"clipStart","type":"number","label":"卡片视频从第几秒开始放（是图片就不管）","default":0},
+  {"id":"shape","type":"string","label":"卡片形状：tall 竖卡（人、穿搭、全身）/ wide 横卡（风景、操作、产品横放）","default":"tall"},
+  {"id":"from","type":"string","label":"卡片从哪边滑进来：left / right（一条片里两次就左右交替）","default":"left"},
+  {"id":"verb","type":"string","label":"白色动词（会从中间上下裂开，2–4 字）","default":"上脚"},
+  {"id":"obj","type":"string","label":"从缝里展开的金色大字（2–6 字）","default":"超级百搭"},
+  {"id":"en","type":"string","label":"金字下面的细英文（可空）","default":"easy to match"},
+  {"id":"blur","type":"number","label":"背后口播画面虚化多少（像素，0 = 不虚化）","default":22},
+  {"id":"at","type":"number","label":"第几秒开始","default":0},
+  {"id":"splitAt","type":"number","label":"动词第几秒裂开（对着说到 obj 的时候；0 = 卡片进来后 0.75 秒）","default":0},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.4 秒；-1 = 不收）","default":0}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVEn'; src:url('assets/fonts/kv-en.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .rc-blur { position:absolute; inset:0; }
+  #root .rc-card { position:absolute; overflow:hidden; }
+  #root .rc-card video, #root .rc-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .rc-txt { position:absolute; left:0; right:0; text-align:center; }
+  #root .rc-verb { position:relative; height:1em; line-height:1; font-family:'KVHeavy'; color:#fff; white-space:nowrap; }
+  #root .rc-half { position:absolute; left:0; right:0; top:0; }
+  #root .rc-obj { position:absolute; left:0; right:0; font-family:'KVHeavy'; line-height:1; white-space:nowrap; }
+  #root .rc-en { font-family:'KVEn'; letter-spacing:.25em; text-transform:uppercase; white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="pip-card" data-width="1920" data-height="1080">
+  <div class="rc-blur" id="rc-blur"></div>
+  <div class="rc-card" id="rc-card">
+    <video id="rc-video" class="clip" src="assets/video/broll.mp4" data-var-src="clip" data-media-start="0" data-var-media-start="clipStart" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="rc-txt" id="rc-txt"></div>
+</div>
+<script>
+(function () {
+  // 配方：虚化口播 + 圆角画中画卡片 + 撕裂字（见同目录 README）。口播画面虚化退后，
+  // 一张圆角卡片带着细节视频从一边滑进来；白色动词出现后从中间上下裂开，金色宾语从缝里展开。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="pip-card"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 3;
+  const U = portrait ? W : H * 0.62;
+  const t0 = Math.max(0, +V.at || 0);
+  const tSplit = +V.splitAt > 0 ? +V.splitAt : t0 + 0.75;
+  const tOut = +V.outAt === -1 ? null : (+V.outAt > 0 ? +V.outAt : Math.max(tSplit + 0.8, D - 0.4));
+  const dir = String(V.from).trim() === 'right' ? 1 : -1;
+  const wide = String(V.shape).trim() === 'wide';
+
+  // 图片就换成 img
+  const v = $('#rc-video');
+  if (/\.(png|jpe?g|webp|gif)$/i.test(String(V.clip || ''))) { const img = document.createElement('img'); img.src = V.clip; v.replaceWith(img); }
+
+  const bl = Math.max(0, +V.blur || 0);
+  const blur = $('#rc-blur');
+  Object.assign(blur.style, { backdropFilter: `blur(${bl}px) brightness(.8)`, WebkitBackdropFilter: `blur(${bl}px) brightness(.8)` });
+
+  // 卡片：竖卡画宽 72%、高 9:13；横卡画宽 86%、16:9
+  const cw = W * (portrait ? (wide ? 0.86 : 0.72) : (wide ? 0.56 : 0.3));
+  const chh = wide ? cw * 9 / 16 : cw * 13 / 9;
+  const cardTop = portrait ? H * (wide ? 0.2 : 0.1) : H * 0.08;
+  const card = $('#rc-card');
+  Object.assign(card.style, { width: cw + 'px', height: chh + 'px', left: (W - cw) / 2 + 'px', top: cardTop + 'px', borderRadius: U * 0.04 + 'px', boxShadow: `0 ${U * 0.03}px ${U * 0.07}px rgba(0,0,0,.55)`, border: `${Math.max(2, U * 0.004)}px solid rgba(255,255,255,.85)` });
+
+  // 字：动词（上下两半）+ 宾语 + 英文，放在卡片下沿压一点
+  const fsV = Math.round(U * 0.12), fsO = Math.round(Math.min(U * 0.15, W * 0.86 / Math.max(2, [...String(V.obj || '')].length * 1.04)));
+  const txt = $('#rc-txt');
+  const verbBox = document.createElement('div'); verbBox.className = 'rc-verb'; verbBox.setAttribute('data-layout-allow-overlap', ''); /* 两半故意叠在一起 */ verbBox.style.fontSize = fsV + 'px';
+  const mk = (clip) => { const h = document.createElement('div'); h.className = 'rc-half'; h.textContent = V.verb || ''; Object.assign(h.style, { clipPath: clip, textShadow: `0 ${fsV * 0.04}px ${fsV * 0.14}px rgba(0,0,0,.55)` }); verbBox.appendChild(h); return h; };
+  const top = mk('inset(-10% 0 49.6% 0)'), bot = mk('inset(50% 0 -10% 0)');   // 两半在中线重叠一丝，合着时看不出缝
+  const obj = document.createElement('div'); obj.className = 'rc-obj';
+  Object.assign(obj.style, { fontSize: fsO + 'px', top: (fsV - fsO) / 2 + 'px', filter: `drop-shadow(0 ${fsO * 0.03}px 0 rgba(60,30,5,.9)) drop-shadow(0 0 ${fsO * 0.2}px rgba(216,154,63,.75))` });
+  const objIn = document.createElement('span'); objIn.textContent = V.obj || '';
+  Object.assign(objIn.style, { backgroundImage: 'linear-gradient(180deg,#FFFBEA 0%,#F9E5AE 30%,#D89A3F 62%,#F6D58E 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' });
+  obj.appendChild(objIn);
+  verbBox.appendChild(obj);
+  txt.appendChild(verbBox);
+  let en = null;
+  if (V.en) { en = document.createElement('div'); en.className = 'rc-en'; en.textContent = `— ${V.en} —`; Object.assign(en.style, { fontSize: Math.max(U * 0.032, fsO * 0.18) + 'px', color: '#EFE6CE', marginTop: fsO * 0.55 + 'px', textShadow: '0 1px 2px #000, 0 0 10px rgba(0,0,0,.9)' }); txt.appendChild(en); }
+  const gap = fsO * 0.62;                       // 裂开后上下两半各让开多少
+  txt.style.top = (cardTop + chh - fsV * 0.2) + 'px';
+
+  // ── 动
+  gsap.set(blur, { opacity: 0 }); gsap.set(card, { xPercent: 0, x: dir * W * 1.1 });
+  gsap.set(verbBox, { opacity: 0 }); gsap.set(obj, { opacity: 0, scaleY: 0.2 }); if (en) gsap.set(en, { opacity: 0 });
+  tl.fromTo(blur, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: 'power2.out', immediateRender: false }, t0);
+  tl.fromTo(card, { x: dir * W * 1.1 }, { x: 0, duration: 0.42, ease: 'power3.out', immediateRender: false }, t0 + 0.06);
+  tl.fromTo(card, { scale: 1 }, { scale: 1.04, duration: Math.max(1, (tOut || D) - t0), ease: 'none', data: 'constant', immediateRender: false }, t0 + 0.48);
+  tl.fromTo(verbBox, { opacity: 0, x: dir * U * 0.2 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power3.out', immediateRender: false }, t0 + 0.45);
+  tl.fromTo(top, { y: 0 }, { y: -gap, duration: 0.24, ease: 'power3.out', immediateRender: false }, tSplit);
+  tl.fromTo(bot, { y: 0 }, { y: gap, duration: 0.24, ease: 'power3.out', immediateRender: false }, tSplit);
+  tl.to([top, bot], { opacity: 0.8, duration: 0.3, ease: 'power2.out' }, tSplit + 0.2);   // 裂开后两半退暗，让金字当主角
+  tl.fromTo(obj, { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.24, ease: 'power3.out', immediateRender: false }, tSplit);
+  if (en) tl.fromTo(en, { opacity: 0, y: -fsO * 0.1 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, tSplit + 0.15);
+
+  if (tOut !== null) {
+    tl.to(card, { x: dir * W * 1.1, duration: 0.32, ease: 'power2.in' }, tOut);
+    tl.to([verbBox, en].filter(Boolean), { x: dir * W * 1.1, duration: 0.32, ease: 'power2.in' }, tOut + 0.03);
+    tl.to(blur, { opacity: 0, duration: 0.12, ease: 'power2.in' }, tOut + 0.26);
+  }
+
+  M.done('pip-card');
+})();
+</script>
+</template>
+</body>
+</html>

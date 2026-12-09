@@ -1,0 +1,17 @@
+{
+ "id": "motion-ea3e966c-24ae-4313-b870-cd6a464935ca",
+ "name": "Linear — The product development system for teams and…",
+ "summary": "从一条任务支线拉远到整个开发网络，再回到清楚的共同主干。局部与整体的切换说明工作如何汇聚。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Linear — Product development system",
+  "summary": "Multiple task branches converge into a shared main path; pulling the camera back turns local relationships into a complete network."
+ },
+ "width": 1920,
+ "height": 960,
+ "editable": false
+}

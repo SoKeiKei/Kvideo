@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="1080" data-height="1920" data-layout-allow-caption-zone>
+    <div id="caps-box" class="cnw-caps"></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // 3.40–7.90 是主播窗：字幕自动落到下巴（y≈1344）和名条下面
+      CNW.captions(tl, document.getElementById('caps-box'), window.KV_SUBS || [], { top: 1236, faces: [{ start: 3.40, end: 7.90, chin: 1344 }] });
+      tl.set({}, {}, 21.0);
+      window.__timelines['caps'] = tl;
+    })();
+  </script>
+</template>

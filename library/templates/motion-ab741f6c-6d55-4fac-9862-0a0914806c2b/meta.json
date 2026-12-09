@@ -1,0 +1,17 @@
+{
+ "id": "motion-ab741f6c-6d55-4fac-9862-0a0914806c2b",
+ "name": "Framer Agent Templates",
+ "summary": "三张模板横排，中央卡完整显示，两侧只露一部分并压暗。切换时整条轨道横向滑动，到位后才恢复中央卡的亮度。",
+ "style": "Black gallery background; each card has its own typography, with names and Agent labels below.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A focused template carousel",
+  "summary": "Arrange three templates horizontally, showing the center card fully and only dimmed portions of the side cards. Slide the entire track horizontally when switching, restoring center-card brightness only after it settles."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-80dceb1d-5219-4e1f-9394-6baacf5d0166",
+ "name": "Link wallet for agents",
+ "summary": "先安装并连接 agent，随后用聊天提出行程调整，显示费用，再转到手机确认。费用和商户名称跨界面重复，帮助理解是同一笔请求。",
+ "style": "Dark green terminal background with monospace text; authorization pages switch to black sans-serif on white.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "An agent payment with human approval",
+  "summary": "Install and connect the agent first, then request an itinerary change in chat, show the cost and move to phone confirmation. Repeat the cost and merchant name across interfaces to identify the same request."
+ },
+ "width": 1080,
+ "height": 1080,
+ "editable": false
+}

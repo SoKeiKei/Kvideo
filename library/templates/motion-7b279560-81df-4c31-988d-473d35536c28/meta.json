@@ -1,0 +1,17 @@
+{
+ "id": "motion-7b279560-81df-4c31-988d-473d35536c28",
+ "name": "Wonderful｜融资公告动效",
+ "summary": "先把融资金额做成视觉事件，再用投资方和全球覆盖解释这次增长，最后回到产品定位。",
+ "style": "Oversized thin sans-serif numerals, round and brand labels above/below, with clean tight tracking",
+ "uses": "Milestones and results",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Wonderful — $550M",
+  "summary": "Make the funding amount a visual event first, then explain growth through investors and global reach, returning to product positioning at the end."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

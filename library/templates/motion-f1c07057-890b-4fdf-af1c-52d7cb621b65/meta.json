@@ -1,0 +1,17 @@
+{
+ "id": "motion-f1c07057-890b-4fdf-af1c-52d7cb621b65",
+ "name": "矢量图形｜发布前预告",
+ "summary": "从完整海报推进到行星，再到黄色轮廓的一条曲线。倍率持续增加，但边缘始终平滑；放大中心保持在同一细节上。",
+ "style": "Cream background with short serif text; deep teal, yellow and red illustration, with a fixed magnification label.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "A continuous zoom demonstrates vector clarity",
+  "summary": "Push from the full poster into a planet, then a curve on its yellow outline. Keep increasing magnification while edges remain smooth, anchoring the zoom on the same detail."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

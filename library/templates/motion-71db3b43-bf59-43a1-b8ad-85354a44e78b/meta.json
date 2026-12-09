@@ -1,0 +1,17 @@
+{
+ "id": "motion-71db3b43-bf59-43a1-b8ad-85354a44e78b",
+ "name": "Comet｜星云窗口",
+ "summary": "用一个可展开的窄窗承接大幅影像：页面保持安静，视觉变化集中在窗口边界和内部空间。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Comet",
+  "summary": "Keep navigation anchored at the top while only the central mask expands; separate internal imagery from container dimensions."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

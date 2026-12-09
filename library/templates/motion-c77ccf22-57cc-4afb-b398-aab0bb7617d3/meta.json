@@ -1,0 +1,17 @@
+{
+ "id": "motion-c77ccf22-57cc-4afb-b398-aab0bb7617d3",
+ "name": "Cursor — start a web app and deploy to Vercel",
+ "summary": "从没有仓库的空白开始，生成一个网站，检查它，再保存和发布。每个阶段都围绕同一份作品展开。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Prompt, preview and publish",
+  "summary": "Show available repositories first, then emphasize starting from scratch; reveal the preview only after input"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

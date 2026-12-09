@@ -1,0 +1,17 @@
+{
+ "id": "motion-46f34492-8ba1-4ba5-ac6e-4b4a13c80373",
+ "name": "Aesthetics",
+ "summary": "先用作品建立审美期待，再用具体修改说明这种设计如何产生。前半段大胆展示视觉差异，后半段把焦点交给选择与编辑。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "Aesthetic design partner",
+  "summary": "The first section builds aesthetic expectations through different design dimensions, and the second explains how they are achieved through actual interactions"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

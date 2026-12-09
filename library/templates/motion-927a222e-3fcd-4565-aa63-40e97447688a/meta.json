@@ -1,0 +1,17 @@
+{
+ "id": "motion-927a222e-3fcd-4565-aa63-40e97447688a",
+ "name": "Cursor Multitask / Subagents — /multitask in the new…",
+ "summary": "让一个会话持续接收任务，同时把正在执行的工作留在可见位置。重点是并行中的秩序，而不是窗口数量。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Concurrent task conversation",
+  "summary": "Add multiple tasks to the same session, with a fixed work-item panel showing the parallel task count"
+ },
+ "width": 1394,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,15 @@
+{
+ "id": "studio-decision-tree",
+ "name": "Decision Tree",
+ "summary": "Animated flowchart with branching paths",
+ "style": "",
+ "uses": "",
+ "tags": [],
+ "en": {
+  "name": "",
+  "summary": ""
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": true
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-b8332d8d-385e-4199-b6f3-e0cc340bc41f",
+ "name": "Identity Digital｜品牌主视觉",
+ "summary": "把域名中的句点变成转场主角：长网址被拆开，句点放大成几何场景，最后落到更简短的行业后缀。",
+ "style": "Rounded sans-serif, domain sizes adjusting to length and suffixes emphasized separately",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Domain dot transformations",
+  "summary": "Make the domain's dot the transition protagonist: split a long URL, expand the dot into geometric scenes, then land on a shorter industry suffix."
+ },
+ "width": 960,
+ "height": 540,
+ "editable": false
+}

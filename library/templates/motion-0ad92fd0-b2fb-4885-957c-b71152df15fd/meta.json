@@ -1,0 +1,31 @@
+{
+ "id": "motion-0ad92fd0-b2fb-4885-957c-b71152df15fd",
+ "name": "Dia 开放给 Arc 会员",
+ "summary": "发光图形从底部升起并缩小，随后变为发送箭头；输入框沿水平方向展开，让品牌介绍自然进入操作。",
+ "style": "Blue-orange radiating light, frosted white input bar and a thin serif brand name.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "A brand symbol becomes a chat tool",
+  "summary": "Raise and shrink a glowing shape from the bottom, then turn it into a send arrow; expand the input horizontally to move naturally from brand introduction into interaction."
+ },
+ "width": 1156,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/as-code.js",
+  "assets/fonts/EBGaramond-400.woff2",
+  "assets/fonts/Inter-400.woff2",
+  "assets/fonts/Inter-700.woff2",
+  "assets/fonts/OFL-eb-garamond.txt",
+  "assets/fonts/OFL-inter.txt",
+  "assets/gsap.min.js",
+  "assets/lfs/original-audio.m4a",
+  "assets/styles.css",
+  "assets/wallpaper.jpg",
+  "compositions/catalog-scene.html",
+  "index.html"
+ ]
+}

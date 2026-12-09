@@ -1,0 +1,17 @@
+{
+ "id": "motion-9fc27ae8-90f1-4745-af4f-00f390c206a2",
+ "name": "Ad Studio：贴链接出整套广告",
+ "summary": "输入链接后收拢周围海报，组织成标志、颜色、字体和产品素材。产品进入组合环，计数增长后才展开广告矩阵。",
+ "style": "Minimal white background, multicolored assets, clear black headings and small editing frames.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "From a brand URL to an ad family",
+  "summary": "After link input, gather surrounding posters into logos, colors, fonts and product assets. Products enter a combination ring, and the ad matrix unfolds only after the count rises."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

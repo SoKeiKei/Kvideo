@@ -1,0 +1,17 @@
+{
+ "id": "motion-13ba3942-fd15-40ee-9638-03d1376514db",
+ "name": "Persimmon — a model that simulates people",
+ "summary": "先用一张果实海报表现个体，再拉开成许多差异化样本；让粒子跨越海报边界，完成从个体到互动的叙事。",
+ "style": "Light serif narrative phrases, with small labels aligned to the final brand name",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "From individuals to interactions",
+  "summary": "Use one fruit poster to represent an individual, then pull back into many differentiated samples; let particles cross poster boundaries to tell a story from individuality to interaction."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

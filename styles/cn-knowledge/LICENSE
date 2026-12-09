@@ -1,0 +1,16 @@
+cn-knowledge 风格包
+
+Copyright (c) 2026 Kei
+
+本包原创部分（文档、elements/cn-knowledge.css、elements/cn-knowledge.js、integration/ 下的示范代码和脚本、示范接触表、配色对比图）随 Kvideo 提供，按 Apache License 2.0 授权（全文见仓库根目录 LICENSE）。
+
+随包字体不按上面的许可，各自按 SIL Open Font License 1.1 授权，许可文本放在字体旁边，不得删除：
+
+- 思源宋体 SC Heavy（Source Han Serif，Adobe）            elements/fonts/OFL-SourceHanSerif.txt
+  （官方 OTF 原样转为 WOFF2 封装，未改字形）
+- 霞鹜文楷 Medium（LXGW WenKai，落霞孤鹜）                elements/fonts/OFL-LXGWWenKai.txt
+  （官方 TTF 按 GB2312 常用字子集化并转为 WOFF2，属许可附加条款允许的网页字体分发形式）
+- 思源黑体 CN Heavy（Source Han Sans，Adobe）不在本包内，与 cn-promo 共用
+  styles/cn-promo/elements/fonts/SourceHanSansCN-Heavy.woff2（许可见该目录 OFL-SourceHanSans.txt）
+
+示范视频里用到的人物、产品、资料图（AI 生成）、音效和配乐不在本包内，也不随包分发。

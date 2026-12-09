@@ -1,0 +1,98 @@
+<html data-composition-variables='[
+  {"id":"left","type":"string","label":"左边竖牌的字（2–4 字）","default":"不磨脚"},
+  {"id":"right","type":"string","label":"右边竖牌的字（2–4 字，可空 = 只要左边一块）","default":"显脚小"},
+  {"id":"en","type":"string","label":"竖牌底部的小英文（左|右，可空）","default":"SOFT|SLIM"},
+  {"id":"look","type":"string","label":"样子：gold 黑底金框金字（财经、高级）/ red 红底白字（促销、警示）/ white 白底黑字粉框（清新、美妆）","default":"gold"},
+  {"id":"y","type":"number","label":"竖牌中心在画面多高（0–1，默认 0.42 = 脸旁边）","default":0.42},
+  {"id":"inset","type":"number","label":"离左右画边多远（画宽的比例，默认 0.07）","default":0.07},
+  {"id":"at","type":"string","label":"左、右各在第几秒翻出来（逗号隔开，对着口播或手势填）","default":"0.15,0.5"},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.3 秒；-1 = 不收）","default":0},
+  {"id":"video","type":"string","label":"背景视频（只给样片用；平时留空，叠在口播轨上）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVEn'; src:url('assets/fonts/kv-en.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; perspective:1400px; }
+  #root .st-full { position:absolute; inset:0; }
+  #root .st-full video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .st-card { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; box-sizing:border-box; }
+  #root .st-txt { font-family:'KVHeavy'; writing-mode:vertical-rl; line-height:1; letter-spacing:.06em; }
+  #root .st-en { font-family:'KVEn'; writing-mode:vertical-rl; letter-spacing:.2em; }
+  #root .st-shine { position:absolute; inset:0; pointer-events:none; }
+</style>
+<div id="root" data-composition-id="side-tags" data-width="1920" data-height="1080">
+  <div class="st-full" id="st-bg">
+    <video id="st-video" class="clip" src="" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="st-full" id="st-layer"></div>
+</div>
+<script>
+(function () {
+  // 配方：左右对称竖牌（见同目录 README）。两个并列的短词，做成两块竖牌分在脸的两边，
+  // 像翻牌一样绕竖轴翻出来（左边先、右边后，可以对着主播左右手势），停一会儿一起淡掉。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="side-tags"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 2.5;
+  const vid = $('#st-video'); if (vid && !V.video) vid.remove();
+  const look = ['gold', 'red', 'white'].includes(String(V.look).trim()) ? String(V.look).trim() : 'gold';
+  const U = portrait ? W : H * 0.62;
+  const L = {
+    gold:  { bg: 'linear-gradient(180deg,#3A1E12 0%,#1C0C07 100%)', bd: '#E1A549', fill: 'linear-gradient(180deg,#FFF0C8 0%,#FAC77A 45%,#D08A2C 100%)', en: '#FFFFFF', glow: 'rgba(225,165,73,.45)' },
+    red:   { bg: 'linear-gradient(180deg,#F23A2E 0%,#B5110E 100%)', bd: '#FFE6A0', fill: 'linear-gradient(180deg,#FFFFFF 0%,#FFF4D6 100%)', en: '#FFE6A0', glow: 'rgba(255,60,40,.5)' },
+    white: { bg: 'linear-gradient(180deg,#FFFFFF 0%,#FFF3F6 100%)', bd: '#F4A6BC', fill: 'linear-gradient(180deg,#3A2B2B 0%,#3A2B2B 100%)', en: '#E0708F', glow: 'rgba(244,166,188,.55)' },
+  }[look];
+
+  const words = [String(V.left || '').trim(), String(V.right || '').trim()];
+  const ens = String(V.en || '').split('|').map((s) => s.trim());
+  const ats = String(V.at || '').split(',').map(parseFloat);
+  const tOut = +V.outAt === -1 ? null : (+V.outAt > 0 ? +V.outAt : Math.max(1, D - 0.3));
+  const n = Math.max(2, ...words.map((w) => [...w].length));
+  const fs = Math.round(Math.min(U * 0.085, H * (portrait ? 0.26 : 0.5) / n));    // 字号：竖屏画宽 8.5%，太长的词自动缩
+  const cw = fs * 1.75, chH = fs * (n + 0.2) + (ens.some(Boolean) ? fs * 1.4 : fs * 0.5);
+  const cy = (isNaN(+V.y) ? 0.42 : +V.y) * H;
+  const inset = (isNaN(+V.inset) ? 0.07 : +V.inset) * W;
+
+  const cards = [];
+  words.forEach((w, i) => {
+    if (!w) return;
+    const c = document.createElement('div'); c.className = 'st-card';
+    Object.assign(c.style, { width: cw + 'px', height: chH + 'px', top: (cy - chH / 2) + 'px', background: L.bg, border: `${Math.max(2, fs * 0.045)}px solid ${L.bd}`, borderRadius: fs * 0.12 + 'px', boxShadow: `0 ${fs * 0.15}px ${fs * 0.5}px rgba(0,0,0,.45), 0 0 ${fs * 0.5}px ${L.glow}`, gap: fs * 0.3 + 'px' });
+    c.style[i ? 'right' : 'left'] = inset + 'px';
+    // 里面再描一圈细框，像牌匾
+    const inner = document.createElement('div');
+    Object.assign(inner.style, { position: 'absolute', inset: fs * 0.12 + 'px', border: `1px solid ${L.bd}`, opacity: 0.55, borderRadius: fs * 0.06 + 'px' });
+    c.appendChild(inner);
+    const t = document.createElement('div'); t.className = 'st-txt'; t.textContent = w;
+    Object.assign(t.style, { fontSize: fs + 'px', backgroundImage: L.fill, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: look === 'white' ? 'none' : `drop-shadow(0 ${fs * 0.03}px 0 rgba(0,0,0,.5))` });
+    c.appendChild(t);
+    if (ens[i]) { const e = document.createElement('div'); e.className = 'st-en'; e.textContent = ens[i]; Object.assign(e.style, { fontSize: Math.max(U * 0.027, fs * 0.26) + 'px', color: L.en }); c.appendChild(e); }
+    const sh = document.createElement('div'); sh.className = 'st-shine';
+    sh.style.background = 'linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 65%)';
+    sh.style.backgroundSize = '100% 300%';
+    c.appendChild(sh);
+    $('#st-layer').appendChild(c);
+    cards.push({ c, sh, i, at: isNaN(ats[i]) ? 0.15 + i * 0.35 : ats[i] });
+  });
+
+  // ── 动：绕竖轴翻出（左牌从 -90°，右牌从 +90°）带一点回弹 → 一道斜光从上扫到下 → 轻微上下浮
+  cards.forEach(({ c, sh, i, at }) => {
+    gsap.set(c, { opacity: 0, transformOrigin: i ? '100% 50%' : '0% 50%' });
+    tl.fromTo(c, { opacity: 0, rotationY: i ? 90 : -90, scale: 0.85 }, { opacity: 1, rotationY: 0, scale: 1, duration: 0.32, ease: 'back.out(1.6)', immediateRender: false }, at);
+    tl.fromTo(sh, { backgroundPosition: '0 100%' }, { backgroundPosition: '0 -100%', duration: 0.6, ease: 'power2.inOut', immediateRender: false }, at + 0.3);
+    tl.fromTo(c, { y: 0 }, { y: -fs * 0.08, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: Math.max(0, Math.floor((D - at - 0.4) / 0.9)), data: 'constant', immediateRender: false }, at + 0.35);
+  });
+  if (tOut !== null && cards.length) tl.to(cards.map((x) => x.c), { opacity: 0, scale: 0.92, duration: 0.25, ease: 'power2.in' }, tOut - 0.05);
+
+  M.done('side-tags');
+})();
+</script>
+</template>
+</body>
+</html>

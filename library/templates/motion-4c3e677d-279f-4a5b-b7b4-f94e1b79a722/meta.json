@@ -1,0 +1,17 @@
+{
+ "id": "motion-4c3e677d-279f-4a5b-b7b4-f94e1b79a722",
+ "name": "Scheduled Tasks 2.0 (Manus) — Scheduled Tasks 2.0 — a…",
+ "summary": "把一句日程需求落到日历，再展示它如何反复运行。日历负责时间安排，任务列表与日志负责执行情况。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Recurring task calendar",
+  "summary": "Start with the calendar's overall distribution, then push in on one task to explain its settings"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

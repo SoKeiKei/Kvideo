@@ -1,0 +1,17 @@
+{
+ "id": "motion-27b3a44f-5c17-4bea-83f0-5e92e0ad20d9",
+ "name": "Loops 新能力",
+ "summary": "先枚举几种触发条件，再沿一条环路说明它们能带来什么动作。输入与结果各占一个清楚段落。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Linear — Loops",
+  "summary": "Quickly list trigger conditions first, then explain output actions along the track; give triggers and results separate sections."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/kv/logo.svg" type="image/svg+xml">
+<title>Kvideo 剪辑台</title>
+<style>
+  :root { --bg: #f6f4ee; --fg: #22211d; --dim: #77746b; --line: #e3e0d6; --card: #fff; --acc: #0e9f6e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141518; --fg: #e8e6e1; --dim: #9a978f; --line: #2d2f34; --card: #1d1f23; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .brand img { border-radius: 6px; }
+  .brand span { font-weight: 400; color: var(--dim); font-size: 14px; }
+  nav a { color: var(--dim); text-decoration: none; margin-right: 14px; }
+  nav a.on { color: var(--fg); font-weight: 600; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 24px 60px; }
+  h2 { font-size: 15px; margin: 18px 0 10px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: inherit; display: block; }
+  .card:hover { border-color: var(--acc); }
+  .card small { color: var(--dim); display: block; word-break: break-all; }
+  .card.cur { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+  .empty, .tip { color: var(--dim); }
+  form { display: flex; gap: 8px; margin-top: 8px; }
+  input { flex: 1; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); font: inherit; }
+  button { padding: 6px 14px; border: 0; border-radius: 6px; background: var(--acc); color: #fff; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/kv/logo.svg" width="24" height="24" alt="">Kvideo<span>剪辑台</span></div><nav><a href="/kv/" class="on">工程</a><a href="/kv/templates">模板库</a><a href="/kv/about">关于</a></nav></header>
+<main>
+  <h2>最近的工程</h2>
+  <div class="list" id="list"><p class="empty">读取中…</p></div>
+  <h2>打开别的工程目录</h2>
+  <p class="tip">一般不用：让助手打开就行。这里填有 index.html 的那个文件夹的完整路径。</p>
+  <form id="f"><input id="dir" placeholder="/完整路径/project"><button>打开</button></form>
+</main>
+<script>
+  const list = document.getElementById('list');
+  fetch('/kv/api/projects').then(r => r.json()).then(d => {
+    list.replaceChildren();
+    if (!d.projects.length) { list.innerHTML = '<p class="empty">还没有工程。让助手按阶段 5 建好工程后，这里会列出来。</p>'; return; }
+    for (const p of d.projects) {
+      const a = document.createElement('a');
+      a.className = 'card' + (p.dir === d.current ? ' cur' : '');
+      a.href = '/kv/open?dir=' + encodeURIComponent(p.dir);
+      const t = document.createElement('div'); t.textContent = p.name;
+      const s = document.createElement('small'); s.textContent = [p.channelName, (p.height > p.width ? '竖屏' : '横屏'), (p.stage || '').replace(/[（(].*$/, ''), new Date(p.mtime).toLocaleString()].filter(Boolean).join(' · ');
+      a.append(t, s);
+      list.append(a);
+    }
+  }).catch(e => { list.textContent = '读不到工程列表：' + e.message; });
+  document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const v = document.getElementById('dir').value.trim(); if (v) location.href = '/kv/open?dir=' + encodeURIComponent(v); });
+</script>
+</body>
+</html>

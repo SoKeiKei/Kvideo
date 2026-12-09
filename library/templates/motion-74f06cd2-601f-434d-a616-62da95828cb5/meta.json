@@ -1,0 +1,17 @@
+{
+ "id": "motion-74f06cd2-601f-434d-a616-62da95828cb5",
+ "name": "Claude 手机工具连接",
+ "summary": "从通知提出问题，用图表说明变化、流程解释原因，再把结论整理成可分享的材料。每张卡片承担不同的信息任务。",
+ "style": "Warm gray-beige background, lightly bordered phone, data charts, workflow cards and serif explanations",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Connected Tools Evidence Chain",
+  "summary": "Carry a business question through multiple tool calls: data explains what happened, workflows explain why, and slides support sharing."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

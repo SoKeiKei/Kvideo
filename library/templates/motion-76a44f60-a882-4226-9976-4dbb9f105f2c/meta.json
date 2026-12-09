@@ -1,0 +1,17 @@
+{
+ "id": "motion-76a44f60-a882-4226-9976-4dbb9f105f2c",
+ "name": "Cursor Figma Component Creation — Cursor can now…",
+ "summary": "从已有设计系统出发生成页面，再进入设计工具检查图层与组件。最终画面不仅要好看，还要让结构可见。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Design-system component creation",
+  "summary": "Inspect the existing design system and variables before creating artboards, rather than freely drawing a similar-looking image"
+ },
+ "width": 1380,
+ "height": 1080,
+ "editable": false
+}

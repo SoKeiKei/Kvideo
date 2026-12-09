@@ -1,0 +1,130 @@
+{
+  "specVersion": "0.2",
+  "name": "cn-news",
+  "version": "0.1.0",
+  "description": "热点资讯解读默认风格包（竖屏 1080×1920）：夜间编辑部风格的常驻频道条、热点标题、大数字、来源引用卡（荧光笔高亮）、数据对比条和折线、时间线、人物名条、观点卡、站队结尾、7 种转场，以及节奏、音效分类、真实性标注和自查规则。思源黑体 Heavy 与 cn-promo 共用。",
+  "license": "LicenseRef-All-Rights-Reserved",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "skill": "SKILL.md",
+  "tags": [
+    "genre-default",
+    "news",
+    "vertical",
+    "mandarin",
+    "captions",
+    "transitions",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "24d83f28a2ed83106dfbf1257060a19cf8fe1722b872b214101d448c1831ce8f"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "c10462456e4c51d551bdac08d18888fb8cb7131813bc13ce85762daffc989e68"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "bf88869ce41ae0b0883ec9c698499fd425b655f35ed2cafd88d5137744219750"
+    },
+    {
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "ff7f71ee07a8fbaf461c5fd8ac3f92999c4886698f9c3f8b75eb6b0b5e4556dc"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "skill",
+      "sha256": "1ef34a08d184e86f83f3d12eb953694f18fc79b93137a70ae8d89ac5eb06af7c"
+    },
+    {
+      "path": "elements/README.md",
+      "role": "documentation",
+      "sha256": "312b1c12428cde1c9ee8c38dc213e14503c2b58fefa478ac7f1bad7b727f8bda"
+    },
+    {
+      "path": "elements/cn-news.css",
+      "role": "source",
+      "sha256": "ccad17dd2e2c9452c8796240e0112f9fa741756b4550d7dc4fd80aa7c8f3a162"
+    },
+    {
+      "path": "elements/cn-news.js",
+      "role": "source",
+      "sha256": "b4639f29d9d1ec0530fa74912e7680a301f7faae229bf949f6ab5eb5b441358e"
+    },
+    {
+      "path": "elements/fonts/BarlowCondensed-ExtraBold.woff2",
+      "role": "asset",
+      "sha256": "c6db86d0209b1f39dd320a5aa50b89d04cf12c33dd2489edef04f443e10b841c",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/BarlowCondensed-SemiBold.woff2",
+      "role": "asset",
+      "sha256": "5f8d705b9e3dcf84ca18269ab2b6a68200b5c09cae1ed597fd73dcfcb0f0a352",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-BarlowCondensed.txt",
+      "role": "license",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-SourceHanSans.txt",
+      "role": "license",
+      "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/SourceHanSansCN-Bold.woff2",
+      "role": "asset",
+      "sha256": "5a5c1b99bb69cfb7a94d7f1723e978ecbf0de3d44c194e10539f554d78eee512",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "integration/hyperframes/INTEGRATION.md",
+      "role": "documentation",
+      "sha256": "ceebdb9127d450877a8be457ee8e624966ff82583f8f3c02595e5f8c46b2de4f"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/assets/subs.js",
+      "role": "source",
+      "sha256": "0de369d0bf854ab596f3505457c1f1f9e8a600aa21b341d0bee518a4cf8d1d17"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/caps.html",
+      "role": "source",
+      "sha256": "c89ab7153b0bed4702a1fd10dfda4f46feabb61957ff6379c38743f3fa16e830"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/fx.html",
+      "role": "source",
+      "sha256": "0d3b50fb22731b356f7cdcd62827e042773917de2e85fa020fc141af68c490ec"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/index.html",
+      "role": "source",
+      "sha256": "8d0088e4b21f4e3ebd5c34f042ff32b4dfb9b81d4aa5bcfec44b7526752b5be2"
+    },
+    {
+      "path": "integration/hyperframes/demo/contact_24.jpg",
+      "role": "asset",
+      "sha256": "c0759ca993a1ef03482ef2ed6b3a29962926679161c5429cd5ae2dd1ba9d6902"
+    },
+    {
+      "path": "integration/hyperframes/demo/palettes.jpg",
+      "role": "asset",
+      "sha256": "392d1ba9ea3a326d890f454856b5d6f06bf58bb09d59ae92c402cad51515a126"
+    }
+  ]
+}

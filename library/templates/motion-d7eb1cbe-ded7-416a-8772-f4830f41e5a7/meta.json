@@ -1,0 +1,17 @@
+{
+ "id": "motion-d7eb1cbe-ded7-416a-8772-f4830f41e5a7",
+ "name": "订阅改版",
+ "summary": "云在上方，设备在下方，发光竖线连接两层。周围终端信息降低对比，主体保持纵向中央构图。",
+ "style": "High-contrast black-and-white CRT collage, sparse green terminal text and a sharp central badge.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A computing scene dissolves into an emblem",
+  "summary": "Place the cloud above and devices below, connecting the layers with a glowing vertical line. Dim surrounding terminal information and retain a central vertical composition."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}

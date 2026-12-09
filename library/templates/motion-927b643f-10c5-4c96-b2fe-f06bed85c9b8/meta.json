@@ -1,0 +1,17 @@
+{
+ "id": "motion-927b643f-10c5-4c96-b2fe-f06bed85c9b8",
+ "name": "Cursor Origin｜代码托管",
+ "summary": "把代码托管讲成一条完整生命周期：建立仓库、审查改动、通过检查、合并，再进入部署。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Repository lifecycle",
+  "summary": "New-repository and sync entry points lead to the same repository list, then PR review"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

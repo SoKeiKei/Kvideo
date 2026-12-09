@@ -1,0 +1,17 @@
+{
+ "id": "motion-cf8b2e64-684d-4839-a468-64519c92be20",
+ "name": "Slides 上线",
+ "summary": "输入主题后生成封面、内容与讲稿，缩略图栏始终在左。逐页切换显示配色、字体和插画语言如何延续。",
+ "style": "Light gray dotted outer frame and medium-weight black sans-serif; brand examples use teal and acid yellow, with blue explanatory sections.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A prompt becomes a branded presentation",
+  "summary": "Generate a cover, content and speaker notes after topic input, keeping thumbnails on the left throughout. Switch pages to show continuity in palette, typography and illustration language."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

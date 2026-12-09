@@ -1,0 +1,17 @@
+{
+ "id": "motion-030d40f1-a081-451c-b557-a0bea9703616",
+ "name": "Gemini｜照片汇聚成数字 4",
+ "summary": "用照片块组成一个数字，再通过编辑边界展示它的可塑性。所有变化都发生在同一整体上。",
+ "style": "Photo-mosaic number on black, transform border and anchor points",
+ "uses": "Brand promotion",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "An editable photo-mosaic numeral",
+  "summary": "Photo tiles form a number together, and nonuniform scaling changes its overall aspect ratio while internal tiles follow the parent transform."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}

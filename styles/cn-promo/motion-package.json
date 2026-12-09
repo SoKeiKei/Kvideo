@@ -1,0 +1,128 @@
+{
+  "specVersion": "0.2",
+  "name": "cn-promo",
+  "version": "0.1.0",
+  "description": "带货营销口播默认风格包（竖屏 1080×1920）：贴纸综艺风格的钩子标题条、关键词色块字幕、花字、卖点砸卡、价格牌、结尾提问、舞台底、7 种转场，以及节奏、音效分类和自查规则。",
+  "license": "LicenseRef-All-Rights-Reserved",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "skill": "SKILL.md",
+  "tags": [
+    "genre-default",
+    "promo",
+    "vertical",
+    "mandarin",
+    "captions",
+    "transitions"
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "feb23443c9768f2cdc78ce7a8c648429fb099e9f4c9859d5c73d06e155f7ba89"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "1ffb72f0e2fbda91cced48042fdc5c1fa3c6147b2193a6901c7b718c05b537a8"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "7754baa4489258b4b9ae73f32d8ed4959a8d71f2bd737f15ac7b15f7459bb814"
+    },
+    {
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "bd7fca20555c58ef737f1ec3fccfc10ea2f66539742becf59f3dcb65f761f23b"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "skill",
+      "sha256": "0822eb0af011a2c7900fdc8b758bef2e15abac8f6e268307472ad280005f3976"
+    },
+    {
+      "path": "elements/README.md",
+      "role": "documentation",
+      "sha256": "816150c541d1fe9f170f06577b3a0c217b5e4ae2ac46195f46802a8138d0b74d"
+    },
+    {
+      "path": "elements/cn-promo.css",
+      "role": "source",
+      "sha256": "7dbdc6c2882d863811250ab6e187063ec6a0965990b3af87ed7f56d751398154"
+    },
+    {
+      "path": "elements/cn-promo.js",
+      "role": "source",
+      "sha256": "9f898003e120cea455cf10eabc1cbff5bec6f1467ce98211aae75d0333d3b663"
+    },
+    {
+      "path": "elements/fonts/OFL-SmileySans.txt",
+      "role": "license",
+      "sha256": "9401f4050f1b66c26b6ccdc8b0e14a3c1cc37aac122eda84386f25854a9bec72",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-SourceHanSans.txt",
+      "role": "license",
+      "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/SmileySans-Oblique.woff2",
+      "role": "asset",
+      "sha256": "731f22973349404b15a88a99ef3b5dd4104c0965c23b7e485c1f11e84fea99e2",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/SourceHanSansCN-Heavy.woff2",
+      "role": "asset",
+      "sha256": "de8ab9ecd9cd6ead0af64058bba8ca6bb17ac2e425951a594fd5e64acb5081d4",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "integration/hyperframes/INTEGRATION.md",
+      "role": "documentation",
+      "sha256": "647c38c63b9006e2e8e29f67994f66a36b9e9b7284aa42a69d14784aff891dba"
+    },
+    {
+      "path": "integration/hyperframes/demo/contact_24.jpg",
+      "role": "asset",
+      "sha256": "263f780aee77c53a1cf4de31a6ded8b1cc399bd3cdc247e3c79d1a1057b3aa19"
+    },
+    {
+      "path": "integration/hyperframes/demo/palettes.jpg",
+      "role": "asset",
+      "sha256": "d8f0c97fc0ecccae66e7c055957e4d6a30694959c4c06be8fcb4036f979d9841"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/assets/subs.js",
+      "role": "source",
+      "sha256": "e4cdcf56fee23832a2e1d02806ed94cf45da81283d723fd21b462d91fe366768"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/caps.html",
+      "role": "source",
+      "sha256": "b790b50ceda484603f4e2e860e67f77359c7233a5bbf0e03c8ba7308c58f2d54"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/fx.html",
+      "role": "source",
+      "sha256": "aa1708cac52cd564fb9625e92b4a9c36796d3bbd33590656764b1d2e77786800"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/index.html",
+      "role": "source",
+      "sha256": "b30a07cffd3aa3c4f75aea56c1fd20e9af7f6736facb0ae725fc62b5d5ab4a1f"
+    },
+    {
+      "path": "integration/hyperframes/tools/rematte.py",
+      "role": "source",
+      "sha256": "dfefd7ba885fdf14dee7cf78050a294ecbdacf0b0d5f521ee9f500b67f0f428d"
+    }
+  ]
+}

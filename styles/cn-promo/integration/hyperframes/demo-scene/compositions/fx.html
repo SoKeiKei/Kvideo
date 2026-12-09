@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fx-chip { left: 650px; top: 700px; }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920">
+    <!-- 顶部钩子标题（全片常驻，2.54 秒缩小上移） -->
+    <div id="fx-title" class="cnp-title">
+      <span class="cnp-title-tag">通勤党必看</span>
+      <span class="cnp-title-main">倒过来<em>都不漏</em>的杯子</span>
+    </div>
+
+    <!-- 花字 1：钩子问题 -->
+    <div id="fx-b1" class="cnp-burst" style="top:1150px;opacity:0;--cnp-burst-size:200px">
+      <div class="cnp-burst-in">最怕什么？<div class="cnp-zap"><i></i><i></i><i></i></div></div>
+    </div>
+    <!-- 花字 2：痛点（警示色） -->
+    <div id="fx-b2" class="cnp-burst alarm" style="top:1130px;opacity:0;--cnp-burst-size:210px">
+      <div class="cnp-burst-in">漏了一半！<div class="cnp-zap left"><i></i><i></i><i></i></div></div>
+    </div>
+
+    <!-- 品牌贴纸 -->
+    <div id="fx-brand" class="cnp-sticker primary" style="left:500px;top:930px">暖岛 NUANDAO</div>
+
+    <!-- 卖点 1 的拟声贴纸、卖点 2 的印章 -->
+    <div id="fx-pa" class="cnp-sticker accent" style="left:700px;top:520px;font-size:80px">啪！</div>
+    <div id="fx-zero" class="cnp-stamp primary" style="left:800px;top:1010px;width:250px;height:250px"><span>0滴<small>倒扣实测</small></span></div>
+
+    <!-- 价格牌 -->
+    <div id="fx-price-wrap" style="position:absolute;left:24px;top:800px;width:470px;transform:scale(0.82);transform-origin:0 0">
+    <div id="fx-price" class="cnp-price" style="left:0;top:0">
+      <div class="cnp-price-string"></div>
+      <div class="cnp-price-body">
+        <div class="cnp-price-hole"></div>
+        <span class="cnp-price-label">到手价</span>
+        <span class="cnp-price-num"><small>¥</small><b>159</b></span>
+        <span class="cnp-price-old">¥159<i></i></span>
+        <span class="cnp-price-note">示范价格</span>
+      </div>
+      <div class="cnp-stamp"><span>限时</span></div>
+    </div>
+    </div>
+
+    <!-- 结尾：产品贴纸 + 提问 + 评论气泡 + 箭头 -->
+    <div id="fx-chip" class="cnp-sticker primary">暖岛 保温杯</div>
+    <div id="fx-cta" class="cnp-cta">
+      <div class="cnp-cta-q"><span class="cnp-ch">漏</span><span class="cnp-ch">过</span><span class="cnp-ch hi">几</span><span class="cnp-ch hi">次</span><span class="cnp-ch">？</span></div>
+      <div class="cnp-cta-bubble">评论区告诉我</div>
+      <div class="cnp-cta-arrow" style="left:800px;top:1410px"><i></i></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true }), END = 15.45;
+      CNP.title(tl, '#fx-title', 0.0, { compactAt: 2.54, compactScale: 0.6, compactY: -44 });
+      CNP.burst(tl, '#fx-b1', 0.06, { hold: 1.0, tilt: -6, seed: 11 });
+      CNP.burst(tl, '#fx-b2', 3.30, { hold: 0.95, tilt: 5, seed: 12 });
+      CNP.sticker(tl, '#fx-brand', 4.95, { rot: 6, hold: 0.9 });
+      CNP.sticker(tl, '#fx-pa', 7.18, { rot: 10, hold: 0.38 });
+      CNP.sticker(tl, '#fx-zero', 8.25, { rot: -14, from: 160, hold: 0.98 });
+      CNP.price(tl, '#fx-price', 10.58, { from: 159, to: 89 });
+      tl.to('#fx-price', { y: -1400, rotation: 20, duration: 0.22, ease: 'power3.in' }, 11.93);
+      tl.set('#fx-price', { opacity: 0 }, 12.16);
+      CNP.sticker(tl, '#fx-chip', 13.0, { rot: 8, from: 40 });
+      CNP.cta(tl, '#fx-cta', 13.45, { bubbleAt: 14.0, end: END });
+      tl.set({}, {}, END);
+      window.__timelines['fx'] = tl;
+    })();
+  </script>
+</template>

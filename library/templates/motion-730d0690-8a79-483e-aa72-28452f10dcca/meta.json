@@ -1,0 +1,17 @@
+{
+ "id": "motion-730d0690-8a79-483e-aa72-28452f10dcca",
+ "name": "Higgsfield · 十亿美元里程碑",
+ "summary": "把一组商业里程碑编成递进的论证：先给最强数字，再交代时间、增长、采用情况与支持者。每个大数字都带着自己的口径。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch, Milestones and results",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Business growth milestones",
+  "summary": "Attract attention with a large number first, then explain it in layers through time, curves and media screenshots"
+ },
+ "width": 1440,
+ "height": 1080,
+ "editable": false
+}

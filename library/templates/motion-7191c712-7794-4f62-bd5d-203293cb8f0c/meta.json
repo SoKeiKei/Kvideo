@@ -1,0 +1,17 @@
+{
+ "id": "motion-7191c712-7794-4f62-bd5d-203293cb8f0c",
+ "name": "Perplexity AI / Snowflake Integration — Computer now…",
+ "summary": "从已有业务数据引出问题，再展示连接、查询和报告。数据卡负责吸引注意，查询过程负责交代结果的来路。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Your data has answers",
+  "summary": "Introduce a question from existing data cards, then show query and report evidence after connecting the data source."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,28 @@
+{
+ "id": "motion-d8eea6d9-b25b-4727-823d-d102070ea694",
+ "name": "HyperOS 官网界面动效 1",
+ "summary": "从材质特写进入手机界面，再把相同圆角和透明层扩展到图标、小组件与多设备。",
+ "style": "Tall condensed sans-serif time numerals, consistent rounding on controls and icons, and bright transparent layers",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Xiaomi — HyperOS",
+  "summary": "Move from material close-ups into a phone interface, then extend the same rounded corners and transparent layers to icons, widgets and multiple devices."
+ },
+ "width": 1546,
+ "height": 870,
+ "editable": true,
+ "files": [
+  "assets/DEPENDENCIES.md",
+  "assets/fonts/Inter-variable-latin.woff2",
+  "assets/fonts/OFL-inter.txt",
+  "assets/gsap.min.js",
+  "assets/hyper-ui.js",
+  "assets/hyper-world.js",
+  "assets/lfs/original-soundtrack.m4a",
+  "compositions/hyper-world.html",
+  "index.html"
+ ]
+}

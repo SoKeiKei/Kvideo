@@ -1,0 +1,17 @@
+{
+ "id": "motion-4a137574-5ea8-4e6f-82bd-11ef77c03c55",
+ "name": "CodeRabbit [blocked] Triage",
+ "summary": "先展示排队与催审带来的负担，再把列表转为按紧急程度、近期变化和推进情况排序的看板。橙色始终追踪最需要处理的一项。",
+ "style": "Short bold sans-serif messages, compact interface text and small risk/priority tags",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Review triage",
+  "summary": "Show the burden of queues and review reminders first, then turn the list into a board ordered by urgency, recent changes and progress. Orange continuously tracks the item needing attention most."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-0053d84c-c358-4a52-9baa-8d3381e2ca1e",
+ "name": "Hermes 接入 Omarchy",
+ "summary": "透视线从中央小孔扩展成四面网格，前进一段后向两边收窄，留出双标志的对称位置。",
+ "style": "Green CRT grid on black, with faint glow and scan lines on logos and lines.",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A wireframe tunnel introduces a partnership",
+  "summary": "Expand perspective lines from a small central opening into a four-sided grid; after moving forward, narrow it toward both sides to leave symmetrical positions for the two logos."
+ },
+ "width": 1280,
+ "height": 1280,
+ "editable": false
+}

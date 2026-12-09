@@ -1,0 +1,17 @@
+{
+ "id": "motion-1aaf35f0-86c4-4c56-be32-7951f4bfc797",
+ "name": "把重复工作设成自动任务",
+ "summary": "把自动化讲成一组明确的条件和行动。先配置“什么时候发生什么”，再用通知与结果说明任务确实走到了下一步。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Trigger and action",
+  "summary": "Show conditions and actions in pairs, and execute only after both are filled in"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

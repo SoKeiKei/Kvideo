@@ -1,0 +1,17 @@
+{
+ "id": "motion-31118b3d-7967-4181-b00d-58c291793142",
+ "name": "AI Gateway Virtual Models",
+ "summary": "一句话先说明能力，再给任务和模型的对应表或命令。避免连续堆叠说明句，每个概念后紧跟一个具体用法。",
+ "style": "Minimal black and white; sans-serif explanations, with monospace model routes and commands.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Text animation"
+ ],
+ "en": {
+  "name": "A stable name for changing models",
+  "summary": "Explain the capability in one sentence, then show a task-to-model mapping table or command. Avoid consecutive explanatory sentences; follow each concept immediately with a concrete usage example."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

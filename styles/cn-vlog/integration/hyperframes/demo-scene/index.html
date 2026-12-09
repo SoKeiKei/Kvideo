@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/cn-vlog/cn-vlog.css" />
+    <script src="assets/cn-vlog/cn-vlog.js"></script>
+    <script src="assets/subs.js"></script>
+    <style>
+      @font-face { font-family: "CNV Hand"; src: url("assets/cn-vlog/fonts/ZCOOLKuaiLe-Regular.woff2") format("woff2"); }
+      @font-face { font-family: "CNV Body"; src: url("assets/cn-vlog/fonts/LXGWWenKai-Medium-GB.woff2") format("woff2"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2B1D14; }
+      #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .cam > video, .cam > img, .shot > video, .shot > img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .over { position: absolute; inset: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920" data-fps="30" data-cnv-palette="tomato">
+
+      <!-- S1 钩子：筷子挑起面条（实拍感视频） -->
+      <div id="s1" class="layer" style="z-index:1">
+        <div id="s1-cam" class="cam">
+          <video id="v1" class="clip" src="assets/video/v2_noodle.mp4" data-start="0" data-media-start="1.2" data-duration="2.7" data-track-index="1" muted playsinline></video>
+        </div>
+      </div>
+
+      <!-- S2 招牌镜头：定格成拍立得，落在手账页上 -->
+      <div id="s2" class="layer" style="z-index:2">
+        <div id="s2-world" class="cam">
+          <div class="cnv-page"></div>
+          <div id="s2-cam" class="cam">
+            <div class="cnv-pframe"><div class="cnv-pframe-cap">第一口就爱了</div></div>
+            <div class="shot"><img id="v2still" class="clip" src="assets/img/noodle_freeze.jpg" data-start="2.7" data-duration="2.6" data-track-index="2" alt="" /></div>
+            <div id="s2-date" class="cnv-date" style="left:640px;top:1790px;font-size:80px">2026.11.18</div>
+            <div class="cnv-tape" data-rot="-8" style="left:-40px;top:-90px;width:420px;height:120px"></div>
+            <div class="cnv-tape pri" data-rot="10" style="left:760px;top:-80px;width:400px;height:120px"></div>
+          </div>
+          <div id="s2-stars" class="cnv-stars" style="left:250px;top:172px"><span class="cnv-score">4.5<small> 分</small></span></div>
+          <div id="s2-stamp" class="cnv-stamp" style="left:170px;top:990px"><b>必点</b><small>MUST TRY</small><i class="cnv-stamp-ring"></i></div>
+        </div>
+      </div>
+
+      <!-- S3 路上：巷子里走向店门（手持视频） -->
+      <div id="s3" class="layer" style="z-index:3">
+        <div id="s3-cam" class="cam">
+          <video id="v3" class="clip" src="assets/video/v1_alley.mp4" data-start="5.0" data-media-start="2.4" data-duration="3.75" data-track-index="1" muted playsinline></video>
+        </div>
+      </div>
+
+      <!-- S4 店里：菜单小票（从定位针圆形展开进来） -->
+      <div id="s4" class="layer" style="z-index:4">
+        <div id="s4-cam" class="cam">
+          <img id="i4" class="clip" src="assets/img/interior.jpg" data-start="8.1" data-duration="3.7" data-track-index="2" alt="" />
+        </div>
+      </div>
+
+      <!-- S5 小菜：拍立得飞入后展开成全屏 -->
+      <div id="s5" class="layer" style="z-index:5">
+        <div id="s5-cam" class="cam">
+          <div class="cnv-pframe"><div class="cnv-pframe-cap">卤蛋 ¥3</div></div>
+          <div class="shot"><img id="i5" class="clip" src="assets/img/sides.jpg" data-start="10.6" data-duration="2.95" data-track-index="3" alt="" /></div>
+        </div>
+      </div>
+
+      <!-- S6 甜品：翻页推进来 -->
+      <div id="s6" class="layer" style="z-index:6">
+        <div id="s6-cam" class="cam">
+          <img id="i6" class="clip" src="assets/img/dessert.jpg" data-start="13.0" data-duration="1.6" data-track-index="2" alt="" />
+          <div id="s6-stamp" class="cnv-stamp meh" style="left:80px;top:860px"><b>踩雷</b><small>TOO SWEET</small><i class="cnv-stamp-ring"></i></div>
+        </div>
+      </div>
+
+      <!-- S7 结尾：手账页 + 两张拍立得 -->
+      <div id="s7" class="layer" style="z-index:7">
+        <div id="s7-world" class="cam">
+          <div class="cnv-page"></div>
+          <div id="pol-a" class="cnv-pol" style="left:70px;top:440px;--cnv-pol-w:480px;--cnv-pol-h:540px">
+            <div class="cnv-pol-photo"><img id="i7a" class="clip" src="assets/img/storefront.jpg" data-start="14.2" data-duration="2.8" data-track-index="2" alt="" /><div class="cnv-pol-dev"></div></div>
+            <div class="cnv-pol-cap">巷尾牛肉面</div>
+            <div class="cnv-tape" data-rot="-10" style="left:150px;top:-30px"></div>
+          </div>
+          <div id="pol-b" class="cnv-pol" style="left:520px;top:520px;--cnv-pol-w:480px;--cnv-pol-h:540px">
+            <div class="cnv-pol-photo"><img id="i7b" class="clip" src="assets/img/bowl.jpg" data-start="14.2" data-duration="2.8" data-track-index="3" alt="" /><div class="cnv-pol-dev"></div></div>
+            <div class="cnv-pol-cap">人均 ¥28</div>
+            <div class="cnv-tape pri" data-rot="8" style="left:140px;top:-30px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 叠加层：标题、标签、小票、批注、章、结尾 -->
+      <div id="fx" class="clip" style="z-index:50" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="17" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- 主字幕 -->
+      <div id="caps" class="clip" style="z-index:60" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="17" data-track-index="9" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <!-- 转场遮罩 -->
+      <div class="over" id="over" style="z-index:80">
+        <div class="cnv-tear" id="tear" data-layout-ignore><div class="cnv-tear-paper"></div></div>
+        <div class="cnv-shutter" id="shutter" data-layout-ignore><i></i><i></i></div>
+        <div class="cnv-flash" id="flash"></div>
+      </div>
+
+      <!-- 声音：配乐、环境底音、音效（没有口播） -->
+      <audio id="bgm" class="clip" src="assets/bgm.mp3" data-start="0" data-duration="17" data-track-index="20" data-volume="0.8" data-fade-out="0.6"></audio>
+      <audio id="s-write1" class="clip" src="assets/sfx/write.wav" data-start="0.02" data-media-start="0.1" data-duration="1.1" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="s-shutter" class="clip" src="assets/sfx/shutter.wav" data-start="2.673" data-media-start="0.028" data-duration="0.4" data-track-index="21" data-volume="0.8"></audio>
+      <audio id="s-pencil-cap" class="clip" src="assets/sfx/pencil2.wav" data-start="3.3" data-media-start="0.05" data-duration="0.9" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="s-tape1" class="clip" src="assets/sfx/tape.wav" data-start="3.38" data-media-start="0.26" data-duration="0.45" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="s-ding-stars" class="clip" src="assets/sfx/ding.wav" data-start="3.65" data-media-start="0" data-duration="0.1" data-track-index="23" data-volume="0.5"></audio>
+      <audio id="s-stamp1" class="clip" src="assets/sfx/thud.wav" data-start="4.35" data-media-start="0" data-duration="0.19" data-track-index="21" data-volume="0.9"></audio>
+      <audio id="s-tear1" class="clip" src="assets/sfx/tear.wav" data-start="4.75" data-media-start="0.018" data-duration="0.55" data-track-index="21" data-volume="0.8"></audio>
+      <audio id="s-street" class="clip" src="assets/sfx/street.wav" data-start="5.0" data-media-start="0" data-duration="3.6" data-track-index="22" data-volume="0.3" data-fade-out="0.4"></audio>
+      <audio id="s-pop-route" class="clip" src="assets/sfx/pop.wav" data-start="5.3" data-media-start="0" data-duration="0.4" data-track-index="23" data-volume="0.5"></audio>
+      <audio id="s-pin" class="clip" src="assets/sfx/popout.wav" data-start="6.31" data-media-start="0.063" data-duration="0.21" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="s-pencil-loc" class="clip" src="assets/sfx/pencil.wav" data-start="6.45" data-media-start="0" data-duration="0.5" data-track-index="23" data-volume="0.4"></audio>
+      <audio id="s-diner" class="clip" src="assets/sfx/diner.wav" data-start="8.1" data-media-start="0" data-duration="3.6" data-track-index="21" data-volume="0.28" data-fade-out="0.4"></audio>
+      <audio id="s-iris" class="clip" src="assets/sfx/whoosh.wav" data-start="8.15" data-media-start="0.3" data-duration="0.7" data-track-index="23" data-volume="0.6"></audio>
+      <audio id="s-page-menu" class="clip" src="assets/sfx/page.wav" data-start="8.43" data-media-start="0" data-duration="0.4" data-track-index="24" data-volume="0.7"></audio>
+      <audio id="s-tick" class="clip" src="assets/sfx/pencil.wav" data-start="8.95" data-media-start="0.19" data-duration="0.25" data-track-index="22" data-volume="0.45"></audio>
+      <audio id="s-fly" class="clip" src="assets/sfx/whoosh2.wav" data-start="10.6" data-media-start="0.61" data-duration="0.5" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-grow" class="clip" src="assets/sfx/whoosh.wav" data-start="11.25" data-media-start="0.3" data-duration="0.6" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="s-pencil-egg" class="clip" src="assets/sfx/pencil2.wav" data-start="11.85" data-media-start="0.05" data-duration="0.8" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="s-page2" class="clip" src="assets/sfx/page2.wav" data-start="12.97" data-media-start="0.164" data-duration="0.38" data-track-index="21" data-volume="0.7"></audio>
+      <audio id="s-stamp2" class="clip" src="assets/sfx/thud2.wav" data-start="13.75" data-media-start="0" data-duration="0.22" data-track-index="21" data-volume="0.9"></audio>
+      <audio id="s-tear2" class="clip" src="assets/sfx/tear.wav" data-start="13.95" data-media-start="0.018" data-duration="0.55" data-track-index="22" data-volume="0.8"></audio>
+      <audio id="s-tape2" class="clip" src="assets/sfx/tape.wav" data-start="14.9" data-media-start="0.26" data-duration="0.4" data-track-index="21" data-volume="0.45"></audio>
+      <audio id="s-pop-pol" class="clip" src="assets/sfx/pop.wav" data-start="15.17" data-media-start="0" data-duration="0.4" data-track-index="22" data-volume="0.45"></audio>
+      <audio id="s-write2" class="clip" src="assets/sfx/write.wav" data-start="14.9" data-media-start="1.5" data-duration="0.9" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="s-popout-save" class="clip" src="assets/sfx/popout.wav" data-start="15.48" data-media-start="0" data-duration="0.27" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="s-bell" class="clip" src="assets/sfx/bell.wav" data-start="15.68" data-media-start="0" data-duration="1.0" data-track-index="22" data-volume="0.45"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var T = CNV.tr, END = 17;
+        function show(id, a, b) { tl.set('#' + id, { visibility: 'visible' }, a); tl.set('#' + id, { visibility: 'hidden' }, b); }
+        show('s1', 0, 2.7); show('s2', 2.7, 5.0);
+        tl.set('#s1', { visibility: 'visible' }, 0);
+
+        // S1 钩子：慢推 + 手持
+        CNV.kenburns(tl, '#s1-cam', 0, 2.7, { from: 1.0, to: 1.06, origin: '55% 45%' });
+
+        // 2.7 快门 → 定格成拍立得
+        T.shutter(tl, '#shutter', 2.7, { flash: '#flash' });
+        CNV.hideUntil(tl, '#s2-date', 2.7);
+        CNV.freeze(tl, '#s2-cam', 2.74, { scale: 0.5, rot: -4, y: -150, dur: 0.62 });
+        CNV.kenburns(tl, '#s2-world', 3.36, 5.0, { from: 1, to: 1.04, origin: '50% 45%' });
+        CNV.stars(tl, '#s2-stars', 3.5, { score: 4.5 });
+        tl.set('#s2-stars', { rotation: 3 }, 0);
+        CNV.stamp(tl, '#s2-stamp', 4.2, { rot: -14 });
+        CNV.shake(tl, '#s2-cam', 4.33, { amp: 5, rot: 0.3 });
+
+        show('s3', 5.0, 8.75); show('s4', 8.1, 11.75); show('s5', 10.6, 13.55); show('s6', 13.0, 14.6); show('s7', 14.2, END + 1);
+
+        // 5.0 撕纸：照片 → 路上
+        T.tear(tl, '#tear', 5.0, { dur: 0.7 });
+        // S3 视频本身是手持，不再加运动
+
+        // 8.1 从定位针圆形展开进店（S3 视频留到 8.75 给展开垫底）
+        T.iris(tl, '#s4', 8.1, { x: 106, y: 800, dur: 0.6 });
+        CNV.kenburns(tl, '#s4-cam', 8.1, 11.75, { from: 1.02, to: 1.09, origin: '60% 40%' });
+
+        // 10.6 拍立得飞入 → 展开成全屏（S4 留到展开完成）
+        var full5 = T.polaroidIn(tl, '#s5-cam', 10.6, { scale: 0.4, rot: 7, x: 170, y: 330 });
+        CNV.kenburns(tl, '#s5-cam', full5, 13.55, { from: 1, to: 1.05, origin: '40% 55%' });
+
+        // 13.0 翻页推：小菜 → 甜品；13.4 盖“踩雷”
+        T.page(tl, '#s5-cam', '#s6-cam', 13.0, { dur: 0.5, dir: -1 });
+        CNV.stamp(tl, '#s6-stamp', 13.6, { rot: 12 });
+
+        // 14.2 撕纸进结尾手账页：两张拍立得甩下来，轻摆到片尾
+        T.tear(tl, '#tear', 14.2, { dur: 0.7 });
+        CNV.polaroid(tl, '#pol-a', 14.45, { rot: -7, fromX: -300, fromY: -1100, spin: -24 });
+        CNV.polaroid(tl, '#pol-b', 14.75, { rot: 6, fromX: 300, fromY: -1100, spin: 22 });
+        CNV.sway(tl, '#pol-a', 15.4, END, { rot: 1.2, base: -7, period: 0.8, y: 4 });
+        CNV.sway(tl, '#pol-b', 15.6, END, { rot: 1.0, base: 6, period: 0.9, y: 4 });
+
+        tl.set({}, {}, END);
+        window.__timelines['main'] = tl;
+      })();
+    </script>
+  </body>
+</html>

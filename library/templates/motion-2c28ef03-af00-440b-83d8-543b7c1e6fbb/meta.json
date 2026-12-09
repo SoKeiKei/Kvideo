@@ -1,0 +1,17 @@
+{
+ "id": "motion-2c28ef03-af00-440b-83d8-543b7c1e6fbb",
+ "name": "Agent SDK 发布",
+ "summary": "把“代理可以写成代码”落到配置、执行和运营三个层次。代码建立可控制性，运行看板说明结果可以被持续观察。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Code-driven agent operations",
+  "summary": "Follow abstract messages about code configuration with a running dashboard to demonstrate process observability"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

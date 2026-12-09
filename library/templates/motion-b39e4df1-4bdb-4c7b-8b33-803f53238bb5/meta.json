@@ -1,0 +1,17 @@
+{
+ "id": "motion-b39e4df1-4bdb-4c7b-8b33-803f53238bb5",
+ "name": "ChatGPT｜Apple Messages",
+ "summary": "把消息发送做成一条完整操作链：找到事项，形成草稿，让用户确认，再给出送达结果。",
+ "style": "White background, bold sans-serif headings and green-blue chat status colors",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Review before sending",
+  "summary": "After finding a to-do item, show a suggestion, let the user edit and confirm it, then show the target chat receiving the message."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

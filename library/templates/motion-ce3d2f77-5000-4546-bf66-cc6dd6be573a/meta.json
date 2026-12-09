@@ -1,0 +1,17 @@
+{
+ "id": "motion-ce3d2f77-5000-4546-bf66-cc6dd6be573a",
+ "name": "Composer · 分段歌曲编辑",
+ "summary": "把歌曲创作讲成可逐项控制的过程：先输入方向，再安排段落和歌词，调整速度与调性，最后进入试听与作品集合。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Controllable song composition",
+  "summary": "Move from an open-ended request to controllable sections, tempo and key, ending with the waveform and finished piece"
+ },
+ "width": 960,
+ "height": 540,
+ "editable": false
+}

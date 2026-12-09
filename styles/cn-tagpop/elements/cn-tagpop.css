@@ -1,0 +1,164 @@
+/* cn-tagpop 吊牌派 · 组件外观（画布 1080×1920）
+   配色变量写在 :root；换品牌色只改这里。所有组件默认 opacity:0，由 cn-tagpop.js 的函数让它出场。 */
+:root{
+  --tp-cobalt:#2B45FF;   /* 主色：钴蓝 */
+  --tp-lime:#D9FF3B;     /* 强调：荧光黄绿 */
+  --tp-ink:#111114;      /* 墨黑：描边、硬投影 */
+  --tp-paper:#FFFFFF;
+  --tp-red:#FF3B2F;      /* 只给痛点：叉、章、尴尬 */
+  --tp-steel:#C9CCD3;    /* “普通货”灰 */
+}
+.tp-sans{font-family:"TP Sans";font-weight:900;line-height:1.05}
+.tp-disp{font-family:"TP Display";font-weight:400;line-height:1}
+.tp-num-font{font-family:"TP Num";font-weight:400}
+
+/* ---------- 色块大字（招牌字形） ---------- */
+.tp-blk{position:absolute;padding:6px 30px 16px;border:8px solid var(--tp-ink);border-radius:18px;box-shadow:12px 12px 0 var(--tp-ink);white-space:nowrap;opacity:0}
+.tp-blk.lime{background:var(--tp-lime);color:var(--tp-ink)}
+.tp-blk.cobalt{background:var(--tp-cobalt);color:#fff}
+.tp-blk.white{background:#fff;color:var(--tp-ink)}
+.tp-blk.ink{background:var(--tp-ink);color:var(--tp-lime);box-shadow:12px 12px 0 var(--tp-cobalt)}
+.tp-blk.red{background:var(--tp-red);color:#fff}
+/* 连接小胶囊（“决定”这类） */
+.tp-pill{position:absolute;padding:12px 26px 16px;background:var(--tp-ink);border:6px solid #fff;border-radius:16px;
+  font:900 92px/1 "TP Sans";color:var(--tp-lime);white-space:nowrap;opacity:0;z-index:3}
+/* 描边大字（痛点用 red 投影） */
+.tp-outline{position:absolute;left:0;right:0;text-align:center;font-family:"TP Display";line-height:1;color:#fff;
+  -webkit-text-stroke:11px var(--tp-ink);paint-order:stroke fill;text-shadow:12px 12px 0 var(--tp-cobalt)}
+.tp-outline.red{text-shadow:12px 12px 0 var(--tp-red)}
+.tp-outline span{display:inline-block;opacity:0}
+
+/* ---------- 小标签 ---------- */
+.tp-chip{position:absolute;height:74px;padding:0 22px;border:5px solid var(--tp-ink);border-radius:12px;font:400 46px/64px "TP Num";
+  letter-spacing:3px;white-space:nowrap;opacity:0;background:var(--tp-ink);color:var(--tp-lime)}
+.tp-chip.lime{background:var(--tp-lime);color:var(--tp-ink)} .tp-chip.cobalt{background:var(--tp-cobalt);color:#fff}
+.tp-chip b{font-family:"TP Sans";font-weight:900}
+/* 编号章节标签：01 卖点 */
+.tp-numchip{position:absolute;height:86px;display:flex;opacity:0}
+.tp-numchip .n{background:var(--tp-ink);color:var(--tp-lime);font:400 64px/86px "TP Num";padding:0 20px;border-radius:14px 0 0 14px;letter-spacing:2px}
+.tp-numchip .t{background:var(--tp-lime);color:var(--tp-ink);font:900 48px/74px "TP Sans";padding:0 22px;border:6px solid var(--tp-ink);border-left:0;border-radius:0 14px 14px 0}
+
+/* ---------- 吊牌（标题、产品牌、对比牌） ---------- */
+.tp-hang{position:absolute;width:380px;height:300px;opacity:0;transform-origin:62px 0}
+.tp-hang .str{position:absolute;left:0;top:0}
+.tp-hang .bd,.tp-hang .sh{position:absolute;width:352px;height:182px;clip-path:polygon(34px 0,100% 0,100% 100%,0 100%,0 34px);border-radius:0 14px 14px 14px}
+.tp-hang .bd{left:14px;top:92px;background:#fff}
+.tp-hang .sh{left:24px;top:102px;background:var(--tp-cobalt)}
+.tp-hang .eye{position:absolute;z-index:2;left:24px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--tp-ink);box-shadow:0 0 0 7px var(--tp-lime)}
+.tp-hang .k{position:absolute;z-index:2;left:70px;top:14px;font:400 30px/1 "TP Num";letter-spacing:2px;color:var(--tp-cobalt)}
+.tp-hang .t{position:absolute;z-index:2;left:20px;top:56px;font:400 70px/1 "TP Display";color:var(--tp-ink);letter-spacing:2px}
+.tp-hang .s{position:absolute;z-index:2;left:22px;top:140px;font:700 28px/1 "TP Sans";color:var(--tp-ink);white-space:nowrap}
+/* 产品吊牌（大，钴蓝） */
+.tp-tag{position:absolute;width:390px;height:380px;opacity:0;transform-origin:70px 0}
+.tp-tag .bd{position:absolute;left:10px;top:40px;width:370px;height:330px;background:var(--tp-cobalt);border:6px solid var(--tp-ink);
+  clip-path:polygon(44px 0,100% 0,100% 100%,0 100%,0 44px);border-radius:0 18px 18px 18px}
+.tp-tag .eye{position:absolute;left:44px;top:72px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 7px var(--tp-ink)}
+.tp-tag .k{position:absolute;left:96px;top:70px;font:900 40px/1 "TP Sans";color:#fff;letter-spacing:4px}
+.tp-tag .n{position:absolute;left:36px;top:130px;font:400 124px/1 "TP Num";color:var(--tp-lime);letter-spacing:4px}
+.tp-tag .no{position:absolute;left:38px;top:270px;font:400 34px/1 "TP Num";color:#fff;letter-spacing:3px}
+.tp-tag .bar{position:absolute;left:206px;top:276px;height:40px;overflow:hidden}
+.tp-tag.steel .bd{background:var(--tp-steel)} .tp-tag.steel .k,.tp-tag.steel .no{color:#55585f} .tp-tag.steel .n{color:#55585f}
+/* SKU 条码块 */
+.tp-sku{position:absolute;width:232px;height:118px;background:var(--tp-ink);border-radius:12px;padding:12px 16px;box-sizing:border-box}
+.tp-sku .n{font:400 30px/1 "TP Num";color:var(--tp-lime);letter-spacing:3px}
+.tp-sku .b{margin-top:10px;height:46px;overflow:hidden}
+
+/* ---------- 织唛字幕 ---------- */
+.tp-caps{position:absolute;inset:0}
+.tp-cap{position:absolute;left:0;right:0;height:140px;display:flex;justify-content:center;align-items:center;opacity:0}
+.tp-cap .lb{position:relative;display:flex;align-items:center;gap:6px;background:var(--tp-ink);border-radius:10px;padding:16px 30px 18px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.tp-cap .lb:before{content:"";position:absolute;inset:7px;border:3px dashed rgba(255,255,255,.42);border-radius:6px}
+.tp-cap .tx{font:900 66px/1.1 "TP Sans";color:#fff;white-space:nowrap;letter-spacing:1px}
+.tp-cap .kw{display:inline-block;font:900 76px/1.05 "TP Sans";color:var(--tp-ink);background:var(--tp-lime);padding:2px 12px 6px;border-radius:8px;margin:0 6px;transform:rotate(-2deg)}
+
+/* ---------- 工牌 ---------- */
+.tp-badge{position:absolute;width:318px;height:452px;opacity:0;transform-origin:159px -40px}
+.tp-badge .clip-top{position:absolute;left:119px;top:-34px;width:80px;height:58px;border-radius:12px;background:var(--tp-ink)}
+.tp-badge .card{position:absolute;inset:0;background:#fff;border:6px solid var(--tp-ink);border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--tp-cobalt)}
+.tp-badge .hd{position:absolute;left:0;top:0;right:0;height:84px;background:var(--tp-cobalt);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.tp-badge .hd .a{font:400 40px/1 "TP Num";color:#fff;letter-spacing:3px}
+.tp-badge .hd .b{font:900 36px/1 "TP Sans";color:var(--tp-lime)}
+.tp-badge .big{position:absolute;left:0;right:0;top:110px;text-align:center;font:400 140px/1 "TP Display";color:var(--tp-ink)}
+.tp-badge .lbl{position:absolute;left:50%;top:276px;margin-left:-118px;width:236px;padding:8px 0 10px;text-align:center;background:var(--tp-lime);
+  border:5px solid var(--tp-ink);border-radius:12px;font:400 64px/1 "TP Num";color:var(--tp-ink);letter-spacing:6px;opacity:0}
+.tp-badge .bar{position:absolute;left:30px;right:30px;bottom:22px;height:52px;overflow:hidden}
+
+/* ---------- 圆章 / 爆炸贴纸 / 叉 ---------- */
+.tp-stamp{position:absolute;width:220px;height:220px;border-radius:50%;border:10px solid var(--tp-red);display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.88);opacity:0}
+.tp-stamp:before{content:"";position:absolute;inset:10px;border-radius:50%;border:4px dashed var(--tp-red)}
+.tp-stamp .t{font:400 92px/1 "TP Display";color:var(--tp-red);letter-spacing:4px}
+.tp-burst{position:absolute;opacity:0}
+.tp-burst svg{position:absolute;left:0;top:0}
+.tp-burst .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--tp-ink)}
+.tp-x{position:absolute;width:270px;height:270px;opacity:0}
+
+/* ---------- 卡片：检测清单、洗涤标、版型卡 ---------- */
+.tp-card{position:absolute;background:#fff;border:7px solid var(--tp-ink);border-radius:22px;box-shadow:14px 14px 0 var(--tp-cobalt);opacity:0;transform-origin:50% 0}
+.tp-card.lime{background:var(--tp-lime);box-shadow:12px 12px 0 var(--tp-ink)}
+.tp-card .h{position:absolute;left:0;top:0;right:0;height:80px;background:var(--tp-ink);border-radius:14px 14px 0 0;padding:0 26px;
+  font:400 46px/80px "TP Num";color:var(--tp-lime);letter-spacing:4px}
+.tp-card .row{position:absolute;left:36px;display:flex;align-items:center;gap:26px;font:900 84px/1 "TP Sans";color:var(--tp-ink)}
+.tp-card .bx{width:84px;height:84px;border:7px solid var(--tp-ink);border-radius:14px;position:relative;background:#fff}
+.tp-card .ck{position:absolute;left:-6px;top:-22px;width:110px;height:110px;opacity:0}
+.tp-care{position:absolute;width:350px;height:250px;background:#fff;border:6px solid var(--tp-ink);border-radius:16px;box-shadow:10px 10px 0 var(--tp-cobalt);opacity:0;transform-origin:50% 0}
+.tp-care:before{content:"";position:absolute;inset:9px;border:3px dashed rgba(17,17,20,.45);border-radius:9px}
+.tp-care .h{position:absolute;left:24px;top:22px;font:400 38px/1 "TP Num";color:var(--tp-cobalt);letter-spacing:3px}
+.tp-care .f{position:absolute;right:24px;top:20px;font:900 40px/1 "TP Sans";color:var(--tp-ink)}
+.tp-care .ic{position:absolute;left:24px;top:76px}
+
+/* ---------- 尴尬指数条 ---------- */
+.tp-meter{position:absolute;width:800px;height:96px;opacity:0}
+.tp-meter .lab{position:absolute;left:0;top:0;height:96px;padding:0 22px;background:var(--tp-ink);color:#fff;border-radius:14px 0 0 14px;font:900 40px/96px "TP Sans"}
+.tp-meter .trk{position:absolute;left:206px;top:0;right:0;height:96px;background:#fff;border:6px solid var(--tp-ink);border-radius:0 14px 14px 0;overflow:hidden}
+.tp-meter .fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:repeating-linear-gradient(-45deg,var(--tp-red) 0 26px,#ff6a5f 26px 52px);transform-origin:0 50%}
+.tp-meter .max{position:absolute;right:18px;top:12px;font:400 64px/1 "TP Num";color:#fff;-webkit-text-stroke:6px var(--tp-ink);paint-order:stroke fill;opacity:0}
+
+/* ---------- 软尺 ---------- */
+.tp-tape{position:absolute;height:62px;opacity:0}
+.tp-tape .band{position:absolute;inset:0;background:var(--tp-lime);border:5px solid var(--tp-ink);border-radius:8px;overflow:hidden}
+.tp-tape .tk{position:absolute;top:0;width:4px;background:var(--tp-ink)}
+.tp-tape .num{position:absolute;top:22px;font:400 30px/1 "TP Num";color:var(--tp-ink)}
+.tp-tape .hook{position:absolute;right:-26px;top:-8px;width:34px;height:78px;background:var(--tp-ink);border-radius:6px}
+
+/* ---------- 取景框 / 闪白 ---------- */
+.tp-vf{position:absolute;opacity:0}
+.tp-vf i{position:absolute;width:86px;height:86px;border:0 solid var(--tp-lime)}
+.tp-vf.white i{border-color:#fff}
+.tp-vf .tl{left:0;top:0;border-left-width:12px;border-top-width:12px}
+.tp-vf .tr{right:0;top:0;border-right-width:12px;border-top-width:12px}
+.tp-vf .bl{left:0;bottom:0;border-left-width:12px;border-bottom-width:12px}
+.tp-vf .br{right:0;bottom:0;border-right-width:12px;border-bottom-width:12px}
+.tp-rec{position:absolute;height:64px;padding:0 20px;background:var(--tp-lime);border:5px solid var(--tp-ink);border-radius:10px;
+  font:400 44px/54px "TP Num";color:var(--tp-ink);letter-spacing:3px;opacity:0;white-space:nowrap}
+.tp-rec.ink{background:var(--tp-ink);color:#fff}
+.tp-rec .dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--tp-red);margin-right:12px;vertical-align:4px}
+.tp-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+
+/* ---------- 放大镜 / 布样 ---------- */
+.tp-loupe{position:absolute;opacity:0}
+.tp-loupe .m{position:absolute;inset:0;overflow:hidden;background:#888}
+.tp-loupe .in{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.tp-loupe .in video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.tp-loupe .ring{position:absolute;inset:-14px;border:14px solid var(--tp-ink)}
+.tp-loupe .ring2{position:absolute;inset:0;border:9px solid var(--tp-lime)}
+.tp-loupe.circle .m,.tp-loupe.circle .ring,.tp-loupe.circle .ring2{border-radius:50%}
+.tp-loupe.square .m,.tp-loupe.square .ring2{border-radius:22px}
+.tp-loupe.square .ring{border-radius:34px}
+.tp-loupe.square .m:after{content:"";position:absolute;inset:16px;border:4px dashed rgba(255,255,255,.75);border-radius:12px}
+.tp-loupe .hd{position:absolute;width:40px;height:150px;background:var(--tp-ink);border-radius:20px;border:6px solid var(--tp-lime)}
+.tp-loupe .lab{position:absolute;left:50%;z-index:3;height:58px;padding:0 18px;background:var(--tp-ink);color:var(--tp-lime);border-radius:10px;
+  font:400 38px/58px "TP Num";letter-spacing:3px;white-space:nowrap;transform:translateX(-50%)}
+
+/* ---------- 螺纹擦除 / 放射线 ---------- */
+.tp-rib{position:absolute;inset:0;pointer-events:none}
+.tp-rib .r{position:absolute;top:0;height:1920px}
+.tp-rib .r i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 45%,rgba(0,0,0,.28))}
+.tp-rays{position:absolute;width:2000px;height:2000px;opacity:0}
+
+/* ---------- 结尾按钮 ---------- */
+.tp-btn{position:absolute;width:780px;height:190px;opacity:0}
+.tp-btn .b{position:absolute;inset:0;background:var(--tp-lime);border:9px solid var(--tp-ink);border-radius:95px;box-shadow:0 16px 0 var(--tp-ink);
+  display:flex;align-items:center;justify-content:center;font:900 116px/1 "TP Sans";color:var(--tp-ink);letter-spacing:8px}
+.tp-hand{position:absolute;width:150px;height:170px;opacity:0}
+.tp-svg{position:absolute;opacity:0}

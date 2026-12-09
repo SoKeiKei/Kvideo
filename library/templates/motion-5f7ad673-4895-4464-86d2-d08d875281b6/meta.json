@@ -1,0 +1,17 @@
+{
+ "id": "motion-5f7ad673-4895-4464-86d2-d08d875281b6",
+ "name": "Perplexity — Portable Computer on NVIDIA DGX Spark",
+ "summary": "先用任务说明本地设备能做什么，再用架构图说明它如何连接工具和云端。具体成果与抽象关系交替出现。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Perplexity — Portable Computer",
+  "summary": "Arrange local tools in a ring around the device, with cloud models on a separate layer; connectors indicate escalation when needed rather than default data transmission."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

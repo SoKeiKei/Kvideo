@@ -1,0 +1,17 @@
+{
+ "id": "motion-6b58e785-aace-4d84-9229-7d68d6ed247b",
+ "name": "季度业绩｜2026 Q2 回顾",
+ "summary": "前半展示产品能力，后半用指标海报总结季度。复杂功能逐渐收束成少量大数字，再落到品牌。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Milestones and results",
+ "tags": [
+  "Text animation"
+ ],
+ "en": {
+  "name": "Figma — Q2 Highlights",
+  "summary": "Keep feature windows in the foreground and oversized text texture in the background; do not merge these layers."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

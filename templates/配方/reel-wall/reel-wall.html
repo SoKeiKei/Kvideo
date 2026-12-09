@@ -1,0 +1,168 @@
+<html data-composition-variables='[
+  {"id":"v1","type":"string","label":"成片 1（assets 下）：开场满高的就是这一条，要接上一个配方时先剪成从接点开始的副本","default":"assets/video/reel1.mp4"},
+  {"id":"v2","type":"string","label":"成片 2（assets 下）","default":"assets/video/reel2.mp4"},
+  {"id":"v3","type":"string","label":"成片 3（assets 下）","default":"assets/video/reel3.mp4"},
+  {"id":"v4","type":"string","label":"成片 4（assets 下）","default":"assets/video/reel4.mp4"},
+  {"id":"v5","type":"string","label":"成片 5（assets 下）","default":"assets/video/reel5.mp4"},
+  {"id":"v6","type":"string","label":"成片 6（assets 下）","default":"assets/video/reel6.mp4"},
+  {"id":"v7","type":"string","label":"成片 7（assets 下）","default":"assets/video/reel7.mp4"},
+  {"id":"v8","type":"string","label":"成片 8（assets 下）；不够 8 条就重复填","default":"assets/video/reel8.mp4"},
+  {"id":"aspect","type":"string","label":"成片画幅 宽:高（大多数片子的）","default":"9:16"},
+  {"id":"aspects","type":"string","label":"每条各自的画幅，逗号分开对应 v1…v8，例 9:16,16:9,9:16…；空着的按 aspect。横竖混排时一定要填，否则会被裁","default":""},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"kicker","type":"string","label":"拉开后的小字，可空","default":""},
+  {"id":"title","type":"string","label":"拉开后的大字，可空","default":""},
+  {"id":"montageAt","type":"number","label":"第几拍开始逐拍跳切（0 = 不跳切）","default":8},
+  {"id":"montageEvery","type":"number","label":"跳切每几拍换一条","default":1},
+  {"id":"montageCount","type":"number","label":"跳切几次","default":6},
+  {"id":"montagePattern","type":"string","label":"不均匀的切法：每一刀停几拍，逗号分开，例 1,1,2,1,3（填了就不看 montageEvery、montageCount）","default":""},
+  {"id":"endPullAt","type":"number","label":"第几拍再拉开收尾（0 = 不拉开）","default":0},
+  {"id":"ground","type":"color","label":"底色","default":"#F2EFE9"},
+  {"id":"ink","type":"color","label":"字色","default":"#111111"},
+  {"id":"accent","type":"color","label":"强调色","default":"#FF5A1F"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .rw-ground { position:absolute; inset:0; }
+  #root .rw-cam { position:absolute; left:0; top:0; width:100%; height:100%; transform-origin:0 0; }
+  #root .rw-drift { position:absolute; left:0; top:0; }
+  #root .rw-tile { position:absolute; overflow:hidden; border-radius:12px; background:#000; }
+  #root .rw-tile video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .rw-label { position:absolute; }
+  #root .rw-kick { font-family:'KVBold'; line-height:1; letter-spacing:.02em; }
+  #root .rw-title { font-family:'KVHeavy'; line-height:1; letter-spacing:-.03em; white-space:nowrap; }
+  #root .rw-w { display:inline-block; }
+</style>
+<div id="root" data-composition-id="reel-wall" data-width="1920" data-height="1080">
+  <div class="rw-ground"></div>
+  <div class="rw-cam"><div class="rw-drift">
+      <div class="rw-tile" data-slot="-6"><video id="rw-v0" class="clip" src="assets/video/reel3.mp4" data-var-src="v3" muted playsinline data-start="0" data-track-index="1" data-media-start="2.5"></video></div>
+      <div class="rw-tile" data-slot="-5"><video id="rw-v1" class="clip" src="assets/video/reel4.mp4" data-var-src="v4" muted playsinline data-start="0" data-track-index="2" data-media-start="2.5"></video></div>
+      <div class="rw-tile" data-slot="-4"><video id="rw-v2" class="clip" src="assets/video/reel5.mp4" data-var-src="v5" muted playsinline data-start="0" data-track-index="3" data-media-start="2.5"></video></div>
+      <div class="rw-tile" data-slot="-3"><video id="rw-v3" class="clip" src="assets/video/reel6.mp4" data-var-src="v6" muted playsinline data-start="0" data-track-index="4" data-media-start="2.5"></video></div>
+      <div class="rw-tile" data-slot="-2"><video id="rw-v4" class="clip" src="assets/video/reel7.mp4" data-var-src="v7" muted playsinline data-start="0" data-track-index="5" data-media-start="2.5"></video></div>
+      <div class="rw-tile" data-slot="-1"><video id="rw-v5" class="clip" src="assets/video/reel8.mp4" data-var-src="v8" muted playsinline data-start="0" data-track-index="6" data-media-start="2.5"></video></div>
+      <div class="rw-tile" data-slot="0"><video id="rw-v6" class="clip" src="assets/video/reel1.mp4" data-var-src="v1" muted playsinline data-start="0" data-track-index="7"></video></div>
+      <div class="rw-tile" data-slot="1"><video id="rw-v7" class="clip" src="assets/video/reel2.mp4" data-var-src="v2" muted playsinline data-start="0" data-track-index="8"></video></div>
+      <div class="rw-tile" data-slot="2"><video id="rw-v8" class="clip" src="assets/video/reel3.mp4" data-var-src="v3" muted playsinline data-start="0" data-track-index="9"></video></div>
+      <div class="rw-tile" data-slot="3"><video id="rw-v9" class="clip" src="assets/video/reel4.mp4" data-var-src="v4" muted playsinline data-start="0" data-track-index="10"></video></div>
+      <div class="rw-tile" data-slot="4"><video id="rw-v10" class="clip" src="assets/video/reel5.mp4" data-var-src="v5" muted playsinline data-start="0" data-track-index="11"></video></div>
+      <div class="rw-tile" data-slot="5"><video id="rw-v11" class="clip" src="assets/video/reel6.mp4" data-var-src="v6" muted playsinline data-start="0" data-track-index="12"></video></div>
+      <div class="rw-tile" data-slot="6"><video id="rw-v12" class="clip" src="assets/video/reel7.mp4" data-var-src="v7" muted playsinline data-start="0" data-track-index="13"></video></div>
+      <div class="rw-tile" data-slot="7"><video id="rw-v13" class="clip" src="assets/video/reel8.mp4" data-var-src="v8" muted playsinline data-start="0" data-track-index="14"></video></div>
+  </div></div>
+  <div class="rw-label"><div class="rw-kick"></div><div class="rw-title"></div></div>
+</div>
+<script>
+(function () {
+  // 配方：成片墙（见同目录 README）。
+  // 开场：第 hero 条成片在画面正中顶满高（接“界面推近”的结尾）→ 拉开成一排同时播放的成片，整排匀速横移
+  // → 从 montageAt 拍起，每拍推到一条成片上（稍大落定），一拍一条 →（可选）再拉开收尾。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="reel-wall"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const host = root.closest('[data-duration]');
+  const D = +(host && host !== root ? host.getAttribute('data-duration') : root.getAttribute('data-duration')) || 8;
+  const beat = 60 / (+V.bpm || 120);
+  root.querySelector('.rw-ground').style.background = V.ground;
+
+  // 成片按 v1…v8 循环铺成一长排（HTML 里写好的 14 块，第 0 块 = v1 在正中），左右多铺，跳切和横移时永远不露排尾
+  const N = 8, hero = 0;
+  // 每条片按自己的画幅排：高度一样、宽度不同（横竖混排不裁画面）
+  const ratio = str => { const [a, b] = String(str || '').split(':').map(Number); return a > 0 && b > 0 ? a / b : 0; };
+  const base = ratio(V.aspect) || 9 / 16;
+  const per = String(V.aspects || '').split(',').map(x => ratio(x.trim()));
+  const arOf = k => per[((k % N) + N) % N] || base;
+  const anyPortrait = [0, 1, 2, 3, 4, 5, 6, 7].some(m => (per[m] || base) < 1);
+  const th = H * (anyPortrait ? 0.6 : 0.42), gap = H * 0.035;
+  const twOf = k => th * arOf(k);
+  const portrait = base < 1, tw = th * base;
+  const cam = root.querySelector('.rw-cam'), drift = root.querySelector('.rw-drift');
+  const centers = {};
+  centers[0] = W / 2;
+  for (let k = 1; k <= 7; k++) centers[k] = centers[k - 1] + twOf(k - 1) / 2 + gap + twOf(k) / 2;
+  for (let k = -1; k >= -6; k--) centers[k] = centers[k + 1] - twOf(k + 1) / 2 - gap - twOf(k) / 2;
+  const cx = k => centers[k];
+  const tiles = {}, slots = [];
+  root.querySelectorAll('.rw-tile').forEach(t => {
+    const k = +t.getAttribute('data-slot'); slots.push(k); tiles[k] = t;
+    Object.assign(t.style, { left: (cx(k) - twOf(k) / 2) + 'px', top: (H / 2 - th / 2) + 'px', width: twOf(k) + 'px', height: th + 'px' });
+  });
+  const vids = { length: N };
+
+  // 横移：整排匀速向左，速度约每秒 3% 画宽（线性，是“世界在动”，不是标题在飘）
+  const speed = W * 0.03;
+  const driftAt = t => -speed * t;
+  // 镜头状态：让第 i 块在时刻 t 位于正中、缩放 k
+  const camOn = (i, t, k) => ({ x: W / 2 - k * (cx(i) + driftAt(t)), y: H / 2 * (1 - k), scale: k });
+  const kFull = Math.min(H / th, W / twOf(0));  // 开场那条顶满（竖片顶满高，横片顶满宽）
+  const kPunchOf = k => arOf(k) < 1 ? (H / th) * 0.9 : Math.min(W / twOf(k), H / th) * 0.92;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(drift, { x: 0 }, { x: driftAt(D), duration: D, ease: 'none', immediateRender: false, data: 'constant' }, 0);
+  // ① 拉开：从“正中满高”到整排；0.9 秒两头缓
+  const A = camOn(hero, 0, kFull), B = { x: 0, y: 0, scale: 1 };
+  gsap.set(cam, A);
+  tl.fromTo(cam, A, { ...B, duration: 0.9, ease: 'power3.inOut', immediateRender: false }, 0.05);
+  // 旁边的片在拉开时由近到远淡入（开场画面里只有正中这一条，和上一个配方的结尾一致）
+  slots.filter(k => k !== hero).forEach(k => {
+    const d = Math.abs(k - hero);
+    gsap.set(tiles[k], { opacity: 0 });
+    tl.fromTo(tiles[k], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, 0.15 + d * 0.05 + (k > 0 ? 0.02 : 0));   // 由近到远、左右错一点，不同时
+  });
+  // 拉开后镜头不跟横移：整排从画面里流过，才有“很多片”的感觉。
+
+  // 标签：拉开后第 2 拍出现，跳切开始前收掉
+  const lab = root.querySelector('.rw-label');
+  const kick = root.querySelector('.rw-kick'), title = root.querySelector('.rw-title');
+  const ma = +V.montageAt || 0;
+  if (V.title) {
+    const ts = Math.round(H * 0.075);
+    title.style.fontSize = ts + 'px'; title.style.color = V.ink;
+    title.innerHTML = [...String(V.title)].map(c => '<span class="rw-w">' + c + '</span>').join('');
+    kick.style.fontSize = Math.max(32, Math.round(ts * 0.42)) + 'px'; kick.style.color = V.accent;
+    kick.style.marginBottom = Math.round(ts * 0.25) + 'px'; kick.textContent = V.kicker || '';
+    lab.style.left = Math.round(W * 0.055) + 'px';
+    lab.style.top = Math.round(H / 2 + th / 2 + (H / 2 - th / 2 - ts - (V.kicker ? ts * 0.67 : 0)) / 2 - ts * 0.1) + 'px';
+    const parts = [kick, ...title.querySelectorAll('.rw-w')];
+    gsap.set(parts, { opacity: 0, filter: 'blur(10px)' });
+    tl.fromTo(parts, { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, stagger: 0.06, ease: 'power2.out', immediateRender: false }, beat * 2 - 0.03);
+    if (ma > 0) tl.to(lab, { opacity: 0, filter: 'blur(10px)', duration: 0.15, ease: 'power2.in' }, beat * ma - 0.15);
+  } else lab.style.display = 'none';
+
+  // ② 逐拍跳切：每次硬切到一条，稍大（×1.05）进来 0.22 秒落定；整排仍在横移
+  if (ma > 0 && vids.length > 1) {
+    const every = Math.max(1, +V.montageEvery || 1), n0 = Math.max(1, +V.montageCount || 6);
+    const pat = String(V.montagePattern || '').split(',').map(Number).filter(x => x > 0);
+    const steps = pat.length ? pat : Array(n0).fill(every);
+    const at = [0]; steps.forEach(x => at.push(at[at.length - 1] + x));   // 每一刀落在第几拍（相对 montageAt）
+    for (let j = 0; j < steps.length; j++) {
+      const t = beat * (ma + at[j]);
+      if (t >= D) break;
+      const m = (hero + 1 + j * 3) % N;                   // 跳着取，避免相邻两条连着出
+      let i = hero, best = 1e9;                           // 这条片在长排里离画面中心最近的那一块
+      slots.forEach(k => { if ((((k % N) + N) % N) === m && Math.abs(k - hero) <= 5) { const d = Math.abs(cx(k) + driftAt(t) - W / 2); if (d < best) { best = d; i = k; } } });
+      const kPunch = kPunchOf(i);
+      const S = camOn(i, t + 0.22, kPunch), S0 = camOn(i, t, kPunch * 1.05);
+      tl.set(cam, S0, t);
+      tl.to(cam, { ...S, duration: 0.22, ease: 'expo.out' }, t);
+      // 落定后镜头跟着这一条走（抵消横移），这一拍里画面稳定
+      const tEnd = Math.min(D, beat * (ma + at[j + 1]));
+      tl.to(cam, { ...camOn(i, tEnd, kPunch), duration: Math.max(0.01, tEnd - t - 0.22), ease: 'none', data: 'constant' }, t + 0.22);
+    }
+  }
+  // ③ 收尾再拉开
+  const ep = +V.endPullAt || 0;
+  if (ep > 0) tl.to(cam, { x: 0, y: 0, scale: 1, duration: 0.8, ease: 'power3.inOut' }, beat * ep - 0.4);
+
+  tl.progress(1, true).progress(0, true);
+  window.__timelines["reel-wall"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>

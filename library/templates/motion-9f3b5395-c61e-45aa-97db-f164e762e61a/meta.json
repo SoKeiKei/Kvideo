@@ -1,0 +1,17 @@
+{
+ "id": "motion-9f3b5395-c61e-45aa-97db-f164e762e61a",
+ "name": "Claude Design — prototypes and slides by chat",
+ "summary": "需求、成果和修改始终保持对应。镜头先交代工作区，再靠近当前操作，最后用成果墙展示覆盖范围。",
+ "style": "Distinguish large serif headlines from sans-serif interface text; use a warm-white workspace, light-gray toolbar and clay-colored action buttons",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Conversational Design Workflow",
+  "summary": "Let the user enter their intent first, show the result next, then demonstrate local edits and export; the result must appear after the submit action."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

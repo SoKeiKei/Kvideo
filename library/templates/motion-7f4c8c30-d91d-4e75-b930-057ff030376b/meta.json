@@ -1,0 +1,17 @@
+{
+ "id": "motion-7f4c8c30-d91d-4e75-b930-057ff030376b",
+ "name": "Runway Agent 新能力",
+ "summary": "先给最终产品页，再倒回请求，提取配色与产品，生成场景和不同尺寸，最后展示动效能力。同一音箱在多个产物中反复出现。",
+ "style": "Open black layout, short white explanations and content or product results on one side.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "One product across a complete launch kit",
+  "summary": "Show the final product page first, then return to the request, extract palette and product, generate scenes and sizes, and finally demonstrate motion capabilities. The same speaker recurs across outputs."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

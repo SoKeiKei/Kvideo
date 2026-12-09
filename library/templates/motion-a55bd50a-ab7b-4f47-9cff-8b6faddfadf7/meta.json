@@ -1,0 +1,17 @@
+{
+ "id": "motion-a55bd50a-ab7b-4f47-9cff-8b6faddfadf7",
+ "name": "Build Live Apps",
+ "summary": "把一个临时生成的工具变成团队可以访问的应用。影片在预览之后继续走到权限、地址和真正打开的结果。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Live app publishing",
+  "summary": "Complete infrastructure-building steps one by one before revealing the app preview"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

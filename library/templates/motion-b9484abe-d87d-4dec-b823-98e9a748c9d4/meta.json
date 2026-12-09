@@ -1,0 +1,17 @@
+{
+ "id": "motion-b9484abe-d87d-4dec-b823-98e9a748c9d4",
+ "name": "Wide Research｜广泛研究",
+ "summary": "把宽泛研究画成“一个问题分给很多工作，再回到一张结果表”。重点是展开与汇总的关系，不是让屏幕上同时挤满窗口。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Wide parallel research",
+  "summary": "Split one input into multiple task panels, unfolding them horizontally in depth to express parallel execution"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

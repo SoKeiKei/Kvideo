@@ -1,0 +1,105 @@
+<html data-composition-variables='[
+  {"id":"a","type":"string","label":"先出现的词（2–6 字）","default":"哑光皮面"},
+  {"id":"b","type":"string","label":"光柱扫过后换成的词（2–6 字，和 a 是因果、前后、升级关系）","default":"超显品质"},
+  {"id":"subA","type":"string","label":"a 下面的小英文（可空）","default":"matte leather"},
+  {"id":"subB","type":"string","label":"b 下面的小英文（可空）","default":"looks premium"},
+  {"id":"look","type":"string","label":"样子：gold 金属金（财经、高级）/ white 白字 + 主题色光（通用）","default":"gold"},
+  {"id":"glow","type":"string","label":"光柱和光晕的颜色","default":"#F2A123"},
+  {"id":"y","type":"number","label":"字的中心在画面多高（0–1，默认 0.64 = 胸口）","default":0.64},
+  {"id":"at","type":"number","label":"第几秒出现 a","default":0.1},
+  {"id":"swapAt","type":"number","label":"第几秒开始扫（对着口播说到 b 的时候；扫一次 0.6 秒）","default":1.0},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.25 秒；-1 = 不收）","default":0},
+  {"id":"video","type":"string","label":"背景视频（只给样片用；平时留空，叠在口播轨上）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVEn'; src:url('assets/fonts/kv-en.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .sw-full { position:absolute; inset:0; }
+  #root .sw-full video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .sw-box { position:absolute; left:0; right:0; }
+  #root .sw-grp { position:absolute; left:0; right:0; top:0; text-align:center; }
+  #root .sw-main { font-family:'KVHeavy'; line-height:1.1; white-space:nowrap; letter-spacing:.04em; }
+  #root .sw-sub { font-family:'KVEn'; white-space:nowrap; letter-spacing:.25em; text-transform:uppercase; }
+  #root .sw-bar { position:absolute; border-radius:99px; }
+</style>
+<div id="root" data-composition-id="scan-swap" data-width="1920" data-height="1080">
+  <div class="sw-full" id="sw-bg">
+    <video id="sw-video" class="clip" src="" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="sw-box" id="sw-box">
+    <div class="sw-grp" id="sw-a"></div>
+    <div class="sw-grp" id="sw-b"></div>
+    <div class="sw-bar" id="sw-bar"></div>
+  </div>
+</div>
+<script>
+(function () {
+  // 配方：光柱扫屏换字（见同目录 README）。胸前先出一组字，说到下一层意思时一道竖直的光柱从左扫到右，
+  // 光柱经过的地方旧字被吃掉、新字露出来，原地换词，眼睛不用跳。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="scan-swap"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 3;
+  const vid = $('#sw-video'); if (vid && !V.video) vid.remove();
+  const look = String(V.look).trim() === 'white' ? 'white' : 'gold';
+  const glow = String(V.glow || '#F2A123');
+  const U = portrait ? W : H * 0.62;
+  const t0 = Math.max(0, +V.at || 0);
+  const ts = Math.max(t0 + 0.4, +V.swapAt || t0 + 0.9);
+  const tOut = +V.outAt === -1 ? null : (+V.outAt > 0 ? +V.outAt : Math.max(ts + 0.8, D - 0.25));
+  const hex = (h, a) => { const n = parseInt(h.replace('#', ''), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+
+  const A = String(V.a || ''), B = String(V.b || '');
+  const n = Math.max(2, [...A].length, [...B].length);
+  const fs = Math.round(Math.min(U * 0.15, W * 0.84 / (n * 1.06)));       // 两组字一样大，按长的那个定
+  const fill = look === 'gold'
+    ? { backgroundImage: 'linear-gradient(180deg,#FFF6DA 0%,#F2D9BB 25%,#C8925D 52%,#8C5E35 58%,#E2B57E 80%,#FFF1D0 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }
+    : { color: '#FFFFFF' };
+  const make = (el, txt, sub) => {
+    const m = document.createElement('div'); m.className = 'sw-main'; m.textContent = txt;
+    Object.assign(m.style, { fontSize: fs + 'px' }, fill);
+    const wrap = document.createElement('div');
+    wrap.style.filter = `drop-shadow(0 ${fs * 0.04}px 0 rgba(40,20,5,.85)) drop-shadow(0 0 ${fs * 0.2}px ${hex(glow, look === 'gold' ? 0.6 : 0.8)})`;
+    wrap.appendChild(m);
+    if (sub) { const s = document.createElement('div'); s.className = 'sw-sub'; s.textContent = `— ${sub} —`; Object.assign(s.style, { fontSize: fs * 0.2 + 'px', color: look === 'gold' ? '#F9E5AE' : '#FFFFFF', marginTop: fs * 0.06 + 'px', textShadow: '0 1px 2px #1A0A00, 0 0 8px rgba(20,8,0,.9)' }); wrap.appendChild(s); }
+    el.appendChild(wrap);
+  };
+  make($('#sw-a'), A, V.subA); make($('#sw-b'), B, V.subB);
+  const box = $('#sw-box');
+  const bh = Math.max($('#sw-a').offsetHeight, $('#sw-b').offsetHeight);
+  const cy = (isNaN(+V.y) ? 0.64 : +V.y) * H;
+  Object.assign(box.style, { top: (cy - bh / 2) + 'px', height: bh + 'px' });
+  // 扫的范围：两组字里更宽的那组左右各多出一点
+  const tw = Math.max($('#sw-a').firstChild.offsetWidth, $('#sw-b').firstChild.offsetWidth) + fs * 0.4;
+  const x0 = (W - tw) / 2, x1 = x0 + tw;
+  const bar = $('#sw-bar');
+  const bw = Math.max(4, fs * 0.05);
+  Object.assign(bar.style, { width: bw + 'px', height: bh * 1.5 + 'px', top: -bh * 0.25 + 'px', left: (x0 - bw / 2) + 'px', background: `linear-gradient(180deg, ${hex('#FFF8E0', 0)} 0%, #FFF8E0 25%, #FFFFFF 50%, #FFF8E0 75%, ${hex('#FFF8E0', 0)} 100%)`, boxShadow: `0 0 ${fs * 0.25}px ${fs * 0.06}px ${hex(glow, 0.9)}, 0 0 ${fs * 0.8}px ${fs * 0.15}px ${hex(glow, 0.45)}` });
+  const pc = (x) => (x / W * 100).toFixed(2) + '%';
+
+  // ── 动
+  gsap.set('#sw-a', { opacity: 0 }); gsap.set('#sw-b', { clipPath: `inset(0 ${pc(W - x0)} 0 0)` }); gsap.set(bar, { opacity: 0 });
+  tl.fromTo('#sw-a', { opacity: 0, scale: 0.9, filter: 'blur(10px) brightness(1.8)' }, { opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)', duration: 0.24, ease: 'power3.out', immediateRender: false }, t0);
+  // 扫：光柱、旧字右移的裁切、新字左露的裁切，三个用同一个时长和匀速，始终对齐
+  const dur = 0.6;
+  tl.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out', immediateRender: false }, ts - 0.08);
+  tl.fromTo(bar, { x: 0 }, { x: tw, duration: dur, ease: 'none', data: 'constant', immediateRender: false }, ts);
+  tl.fromTo('#sw-a', { clipPath: `inset(0 0 0 ${pc(x0)})` }, { clipPath: `inset(0 0 0 ${pc(x1)})`, duration: dur, ease: 'none', data: 'constant', immediateRender: false }, ts);
+  tl.fromTo('#sw-b', { clipPath: `inset(0 ${pc(W - x0)} 0 0)` }, { clipPath: `inset(0 ${pc(W - x1)} 0 0)`, duration: dur, ease: 'none', data: 'constant', immediateRender: false }, ts);
+  tl.to(bar, { opacity: 0, duration: 0.12, ease: 'power2.out' }, ts + dur);
+  tl.fromTo('#sw-b', { scale: 1.05 }, { scale: 1, duration: 0.3, ease: 'power3.out', immediateRender: false }, ts + dur);
+  if (tOut !== null) tl.to('#sw-b', { opacity: 0, filter: 'blur(8px)', duration: 0.22, ease: 'power2.in' }, tOut - 0.05);
+
+  M.done('scan-swap');
+})();
+</script>
+</template>
+</body>
+</html>

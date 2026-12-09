@@ -1,0 +1,17 @@
+{
+ "id": "motion-10adc0e0-3f63-45c9-9389-2657360c8aa0",
+ "name": "研究突破｜数学与理论计算机科学成果",
+ "summary": "用点和线建立一组研究图示。每个主题逐步成形，再把视觉复杂度降下来，为下一个主题腾出空间。",
+ "style": "Chalkboard, dot matrices and fine-line geometry, with corner numbering in monospace",
+ "uses": "Milestones and results",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "Mathematics as evolving geometry",
+  "summary": "Establish each research topic with a geometric diagram, then reduce it to a few points that connect to the next diagram."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

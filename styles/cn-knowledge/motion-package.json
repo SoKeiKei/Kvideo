@@ -1,0 +1,124 @@
+{
+  "specVersion": "0.2",
+  "name": "cn-knowledge",
+  "version": "0.1.0",
+  "description": "知识科普口播默认风格包（竖屏 1080×1920）：课堂笔记风格的标题卡、荧光笔关键词字幕、红笔手绘标注、会长的图解、编号要点条、滚动数字数据卡、对比卡、资料照片画中画、提示章、便利贴、一句话结论结尾、5 种纸笔转场，以及节奏、音效分类和自查规则。",
+  "license": "LicenseRef-All-Rights-Reserved",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "skill": "SKILL.md",
+  "tags": [
+    "genre-default",
+    "knowledge",
+    "explainer",
+    "vertical",
+    "mandarin",
+    "captions",
+    "transitions"
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "32425b713931f0e1cd02da72051d3e8488ca1e7c2023a75a0aaffbe876746469"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "c06b6a416f3d6bc0f2c9666f62c3ed0079c1650d73ae0b2e96c131e87b3bc886"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "bc3c661f5f1ce47244deed0536429e6cb45cc91791de1dcd030784b5705abc82"
+    },
+    {
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "2211f3f6846b9668a8d3a68f7789f42e2cb5123c4454a5877c269bcac3cb8361"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "skill",
+      "sha256": "7232bec04c7ac4c5405161e87b6d0be76a29fbe9f35ab6e6c609670665d53382"
+    },
+    {
+      "path": "elements/README.md",
+      "role": "documentation",
+      "sha256": "c945d98b21b5d5b8bcaf9df541422a0e765cff70e8be11461424282dec5690b4"
+    },
+    {
+      "path": "elements/cn-knowledge.css",
+      "role": "source",
+      "sha256": "7beb0f578008cc37de86a6d943820f8f2d34d4f1b435498a8305bcd2da423f6a"
+    },
+    {
+      "path": "elements/cn-knowledge.js",
+      "role": "source",
+      "sha256": "7e1b95f54caf2fae206fef70a3bd7bd2e83855942106cb3a735d78a385ef22aa"
+    },
+    {
+      "path": "elements/fonts/LXGWWenKai-Medium.woff2",
+      "role": "asset",
+      "sha256": "7cba35174a01814cb10f300a0c2ae9ad278d0f0386ca1c4827c87aa7e5205946",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-LXGWWenKai.txt",
+      "role": "license",
+      "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-SourceHanSerif.txt",
+      "role": "license",
+      "sha256": "9ff5bb567e1b92c801fc1069e5fbf992ff8efccacb9db94e5959a5b3ba9bb903",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/SourceHanSerifSC-Heavy.woff2",
+      "role": "asset",
+      "sha256": "d23e530aa1870b4241480762a5cc39a96c1214ff827f9ef3f20150baa0a6f480",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "integration/hyperframes/INTEGRATION.md",
+      "role": "documentation",
+      "sha256": "d660158186a420efe81c597d31aad28606528188e8e1e1cf10e1dafbb6ca754f"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/assets/subs.js",
+      "role": "source",
+      "sha256": "ba75c53ac00245e9cd5b858d37a073feec820f47c55d65465fdbd51fdb48b166"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/caps.html",
+      "role": "source",
+      "sha256": "0cec1b9cfc1e8fd84d7eb467533857b800636ac99b1fcebb0209bacb6ff2923a"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/fx.html",
+      "role": "source",
+      "sha256": "7b029e4c40368411e3fce5006611151679c1acd1a9730560a4eab09b0878d88d"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/index.html",
+      "role": "source",
+      "sha256": "7e014ceca38e2d772458d24ceedc1afa269b4652b371ece3e9ce35f84b17fb5b"
+    },
+    {
+      "path": "integration/hyperframes/demo/contact_24.jpg",
+      "role": "asset",
+      "sha256": "32229cdcc7d2bf43b98eca9db9eaf6a13c4cfa0337706d5fcb59911365259d74"
+    },
+    {
+      "path": "integration/hyperframes/demo/palettes.jpg",
+      "role": "asset",
+      "sha256": "01eec4fff3818527463f811608c78bd52d8dab3ae34786a0c4b0b36b6797e8ed"
+    }
+  ]
+}

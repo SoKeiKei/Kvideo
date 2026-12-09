@@ -1,0 +1,17 @@
+{
+ "id": "motion-5a047c70-9589-404f-a761-03273bc226ad",
+ "name": "本周更新：Notes 支持图片",
+ "summary": "先让清单完整可读，从桌面右侧拖动图片到笔记下方。文件跟随光标，释放后图片展开，笔记窗口随内容增高。",
+ "style": "Black desktop and narrow note window; small checklist text with a horizontal travel photo.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Drop an image into a note",
+  "summary": "Let the full checklist be read first, then drag an image from the right side of the desktop below the note. Make the file follow the cursor; on release, expand the image and increase the note window's height with its content."
+ },
+ "width": 720,
+ "height": 746,
+ "editable": false
+}

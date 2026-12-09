@@ -1,0 +1,17 @@
+{
+ "id": "motion-dfbe2224-d097-4f35-ac18-edd61ad7a065",
+ "name": "Grok Bot｜角色叠放",
+ "summary": "让角色逐个落到同一堆叠上。数量增加时，镜头主动拉远，为完整队伍让出空间。",
+ "style": "Colorful cartoon faces on pure white, stacked balance and overall scaling",
+ "uses": "Brand promotion",
+ "tags": [
+  "Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A growing stack of characters",
+  "summary": "Characters land on the previous character one by one, with the entire stack swaying slightly after contact."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

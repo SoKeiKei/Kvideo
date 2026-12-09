@@ -1,0 +1,17 @@
+{
+ "id": "motion-e5959798-9c70-4f6e-b16b-4375a87adfc2",
+ "name": "Grok Build｜项目记忆",
+ "summary": "用记录、浏览、再读取三个具体状态说明项目记忆。左侧一句解释，右侧终端展示这句话对应的变化。",
+ "style": "Black-teal fluid texture, explanations on the left and a dark terminal on the right",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Project memory across sessions",
+  "summary": "Explain cross-session memory through three states: recording → browsing → later retrieval."
+ },
+ "width": 1284,
+ "height": 720,
+ "editable": false
+}

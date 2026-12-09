@@ -1,0 +1,17 @@
+{
+ "id": "motion-b3c16f52-d4d1-4686-b95b-41af9f5889ed",
+ "name": "Genspark AI Workspace 3.0: Introducing Genspark Claw",
+ "summary": "工作流、团队聊天、会议、手机语音和浏览器助手分段出现。统一采用短标题接界面的节奏，切换能力时重新建立场景。",
+ "style": "Soft blue-purple ambient light, black sans-serif headings and gently shadowed product windows.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A multi-feature workspace launch",
+  "summary": "Present workflows, team chat, meetings, mobile voice and the browser assistant in separate sections. Use a consistent short-heading-then-interface rhythm, re-establishing the scene when changing capabilities."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-55c19bf3-dbb1-4890-98c7-5ea7fb5ee432",
+ "name": "Claude — decks, docs, and designs in chat",
+ "summary": "选定一个产品主题，让同一批内容依次成为幻灯片、不同画幅的海报和文档。",
+ "style": "Warm white tool interface, deep teal designs and serif narration",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "One topic across documents and designs",
+  "summary": "Derive multiple design sizes from slides with the same jacket theme, then turn them into a document, preserving content identity across formats."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

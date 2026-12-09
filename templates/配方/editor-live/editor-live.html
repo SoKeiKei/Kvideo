@@ -1,0 +1,179 @@
+<html data-composition-variables='[
+  {"id":"appName","type":"string","label":"应用名（照真界面写）","default":"剪辑台"},
+  {"id":"appIcon","type":"string","label":"应用图标（assets 下，方形），可空","default":""},
+  {"id":"project","type":"string","label":"顶栏中间的工程名","default":"宣传片"},
+  {"id":"exportLabel","type":"string","label":"右上角按钮文字（照真界面）","default":"导出"},
+  {"id":"clips","type":"string","label":"落到画面轨上的片段截帧（assets 下），| 分开，4–8 张","default":""},
+  {"id":"subs","type":"string","label":"字幕轨上的几句字幕，| 分开","default":"做一条片|要多久|一杯咖啡"},
+  {"id":"tracks","type":"string","label":"轨道名：画面,声音,字幕（照真界面）","default":"V1,A1,字幕"},
+  {"id":"video","type":"string","label":"预览窗里播放的真成片（assets 下）","default":""},
+  {"id":"videoAspect","type":"string","label":"成片画幅 宽:高","default":"9:16"},
+  {"id":"duration","type":"string","label":"时间码上显示的片长","default":"00:30"},
+  {"id":"pullAt","type":"number","label":"第几拍从时间线拉开到整个界面","default":8},
+  {"id":"worldAt","type":"number","label":"第几拍让预览里的成片长成满高（0 = 不做；接 reel-wall）","default":0},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"ground","type":"color","label":"画面底色（窗口外）","default":"#E9E7E2"},
+  {"id":"bg","type":"color","label":"界面底色（取真界面）","default":"#FAFAFA"},
+  {"id":"panel","type":"color","label":"时间线、顶栏底色","default":"#FFFFFF"},
+  {"id":"line","type":"color","label":"分隔线颜色","default":"#E4E4E4"},
+  {"id":"text","type":"color","label":"正文颜色","default":"#161616"},
+  {"id":"muted","type":"color","label":"次要文字颜色","default":"#8C8C8C"},
+  {"id":"playhead","type":"color","label":"播放头颜色（取真界面）","default":"#007106"},
+  {"id":"audioColor","type":"color","label":"音频轨颜色","default":"#5E4FA8"},
+  {"id":"subColor","type":"color","label":"字幕块颜色","default":"#E8B94A"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVRegular'; src:url('assets/fonts/kv-regular.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .el-ground { position:absolute; inset:0; }
+  #root .el-cam { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #root .el-win { position:absolute; left:0; top:0; border-radius:18px; overflow:hidden; box-shadow:0 40px 110px rgba(0,0,0,.18), 0 4px 14px rgba(0,0,0,.06); }
+  #root .el-t { position:absolute; white-space:nowrap; line-height:1.2; }
+  #root .el-abs { position:absolute; }
+  #root .el-clip { position:absolute; overflow:hidden; border-radius:8px; background:#222; display:flex; }
+  #root .el-clip img { height:100%; flex:none; object-fit:cover; }
+  #root .el-hero { position:absolute; left:0; top:0; transform-origin:0 0; overflow:hidden; }
+  #root .el-hero video { width:100%; height:100%; object-fit:cover; display:block; }
+</style>
+<div id="root" data-composition-id="editor-live" data-width="1920" data-height="1080">
+  <div class="el-ground"></div>
+  <div class="el-cam"><div class="el-win"></div></div>
+  <div class="el-hero"><video id="el-video" class="clip" src="assets/video/inset.mp4" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video></div>
+</div>
+<script>
+(function () {
+  // 配方：会动的剪辑台（见同目录 README）。照真界面的配色、布局、文字重做，内容满、会动：
+  // 镜头先贴着时间线：片段按拍落到画面轨、波形铺开、字幕块弹出、播放头一直走 → pullAt 拍拉开看整个界面
+  // → （可选）worldAt 拍预览里的成片长成画面正中满高的一块（接 reel-wall）。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="editor-live"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const host = root.closest('[data-duration]');
+  const D = +(host && host !== root ? host.getAttribute('data-duration') : 0) || 10;
+  const beat = 60 / (+V.bpm || 120), B = n => n * beat;
+  const $ = (tag, cls, css, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (parent) parent.appendChild(e); return e; };
+  root.querySelector('.el-ground').style.background = V.ground;
+
+  // ---- 窗口 1760×990：顶栏 64 / 左工具条 64 / 预览区 / 时间线 360 ----
+  const WW = 1760, WH = 990, TOP = 64, TOOL = 64, TLH = 380, PV_H = WH - TOP - TLH;
+  const cam = root.querySelector('.el-cam'), win = root.querySelector('.el-win');
+  Object.assign(win.style, { width: WW + 'px', height: WH + 'px', background: V.bg });
+  // 顶栏
+  const top = $('div', 'el-abs', { left: 0, top: 0, width: WW + 'px', height: TOP + 'px', background: V.panel, borderBottom: '1px solid ' + V.line }, win);
+  ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => $('div', 'el-abs', { left: 24 + i * 24 + 'px', top: '25px', width: '14px', height: '14px', borderRadius: '50%', background: c }, top));
+  let ax = 112;
+  if (V.appIcon) { const im = $('img', 'el-abs', { left: ax + 'px', top: '16px', width: '32px', height: '32px', borderRadius: '8px' }, top); im.src = V.appIcon; ax += 44; }
+  $('div', 'el-t', { left: ax + 'px', top: '17px', fontFamily: 'KVBold', fontSize: '24px', color: V.text }, top).textContent = V.appName;
+  $('div', 'el-t', { left: 0, width: WW + 'px', textAlign: 'center', top: '19px', fontFamily: 'KVRegular', fontSize: '22px', color: V.text }, top).textContent = V.project;
+  const ex = $('div', 'el-abs', { right: '24px', top: '12px', width: '104px', height: '40px', borderRadius: '10px', background: V.text }, top);
+  $('div', 'el-t', { left: 0, width: '100%', textAlign: 'center', top: '7px', fontFamily: 'KVBold', fontSize: '20px', color: V.panel }, ex).textContent = V.exportLabel;
+  // 左工具条（几个灰色图标位）
+  const tool = $('div', 'el-abs', { left: 0, top: TOP + 'px', width: TOOL + 'px', height: WH - TOP + 'px', background: V.panel, borderRight: '1px solid ' + V.line }, win);
+  for (let i = 0; i < 6; i++) $('div', 'el-abs', { left: '20px', top: 28 + i * 58 + 'px', width: '24px', height: '24px', borderRadius: '6px', border: '2px solid ' + V.muted, opacity: 0.55, boxSizing: 'border-box' }, tool);
+  // 预览区：成片按画幅上下顶满
+  const [va, vb] = String(V.videoAspect).split(':').map(Number);
+  const pvH = PV_H - 96, pvW = Math.min(pvH * va / vb, WW - TOOL - 120);
+  const pvX = TOOL + (WW - TOOL - pvW) / 2, pvY = TOP + 28;
+  const pv = $('div', 'el-abs', { left: pvX + 'px', top: pvY + 'px', width: pvW + 'px', height: pvH + 'px', background: '#000', borderRadius: '6px' }, win);
+  // 播放控制行：时间码 + 播放键
+  const ctrlY = pvY + pvH + 18;
+  const tc = $('div', 'el-t', { left: TOOL + 40 + 'px', top: ctrlY + 'px', fontFamily: 'KVRegular', fontSize: '22px', color: V.muted }, win);
+  $('div', 'el-t', { left: TOOL + (WW - TOOL) / 2 - 12 + 'px', top: ctrlY - 2 + 'px', fontFamily: 'KVBold', fontSize: '26px', color: V.text }, win).textContent = '▶';
+  // 时间线
+  const TLY = WH - TLH;
+  const tlp = $('div', 'el-abs', { left: TOOL + 'px', top: TLY + 'px', width: WW - TOOL + 'px', height: TLH + 'px', background: V.panel, borderTop: '1px solid ' + V.line }, win);
+  const HEAD = 120, LANE_X = HEAD, LANE_W = WW - TOOL - HEAD - 40;
+  // 刻度
+  const RULE = 48;
+  for (let i = 0; i <= 6; i++) {
+    const x = LANE_X + LANE_W * i / 6;
+    $('div', 'el-abs', { left: x + 'px', top: '30px', width: '1px', height: '14px', background: V.muted, opacity: 0.6 }, tlp);
+    $('div', 'el-t', { left: x + 6 + 'px', top: '8px', fontFamily: 'KVRegular', fontSize: '18px', color: V.muted }, tlp).textContent = '00:' + String(i * 5).padStart(2, '0');
+  }
+  const names = String(V.tracks).split(',').map(s => s.trim());
+  const ROW = [RULE + 30, RULE + 30 + 130, RULE + 30 + 210], RH = [110, 66, 48];
+  names.slice(0, 3).forEach((n, i) => $('div', 'el-t', { left: '28px', top: ROW[i] + RH[i] / 2 - 13 + 'px', fontFamily: 'KVBold', fontSize: '22px', color: V.text }, tlp).textContent = n);
+  // 画面轨：片段按拍落下
+  const clips = String(V.clips).split('|').map(s => s.trim()).filter(Boolean).slice(0, 8);
+  const n = Math.max(1, clips.length), cw = (LANE_W * 0.86) / n;
+  const clipEls = clips.map((src, i) => {
+    const c = $('div', 'el-clip', { left: LANE_X + i * cw + 'px', top: ROW[0] + 'px', width: cw - 6 + 'px', height: RH[0] + 'px' }, tlp);
+    for (let k = 0; k < 3; k++) { const im = $('img', '', { width: RH[0] * 0.75 + 'px' }, c); im.src = src; }
+    return c;
+  });
+  // 声音轨：确定性的波形条（不随机）
+  const wave = $('div', 'el-abs', { left: LANE_X + 'px', top: ROW[1] + 'px', width: LANE_W * 0.86 + 'px', height: RH[1] + 'px', background: V.audioColor, opacity: 0.22, borderRadius: '8px', overflow: 'hidden' }, tlp);
+  const bars = $('div', 'el-abs', { left: LANE_X + 'px', top: ROW[1] + 'px', width: LANE_W * 0.86 + 'px', height: RH[1] + 'px' }, tlp);
+  const NB = 120;
+  for (let i = 0; i < NB; i++) {
+    const h = 0.25 + 0.7 * Math.abs(Math.sin(i * 0.61) * Math.cos(i * 0.23 + 1.3));
+    $('div', 'el-abs', { left: (LANE_W * 0.86) * i / NB + 'px', top: RH[1] * (1 - h) / 2 + 'px', width: Math.max(2, LANE_W * 0.86 / NB - 3) + 'px', height: RH[1] * h + 'px', background: V.audioColor, borderRadius: '2px' }, bars);
+  }
+  // 字幕轨
+  const subs = String(V.subs).split('|').map(s => s.trim()).filter(Boolean).slice(0, 8);
+  const sw = (LANE_W * 0.86) / Math.max(1, subs.length);
+  const subEls = subs.map((t, i) => {
+    const b = $('div', 'el-abs', { left: LANE_X + i * sw + 'px', top: ROW[2] + 'px', width: sw - 8 + 'px', height: RH[2] + 'px', borderRadius: '8px', background: V.subColor, overflow: 'hidden' }, tlp);
+    $('div', 'el-t', { left: '12px', top: '11px', fontFamily: 'KVBold', fontSize: '20px', color: '#1a1a1a' }, b).textContent = t;
+    return b;
+  });
+  // 播放头
+  const ph = $('div', 'el-abs', { left: LANE_X + 'px', top: '24px', width: '3px', height: TLH - 40 + 'px', background: V.playhead }, tlp);
+  $('div', 'el-abs', { left: '-9px', top: '-6px', width: 0, height: 0, borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderTop: '14px solid ' + V.playhead }, ph);
+
+  // 成片视频：放在窗口外面那层，用同样的镜头参数跟着窗口走
+  const heroWrap = root.querySelector('.el-hero'), hasVid = !!(V.video && root.querySelector('#el-video'));
+  Object.assign(heroWrap.style, { width: pvW + 'px', height: pvH + 'px' });
+  if (!hasVid) heroWrap.style.display = 'none';
+
+  const tl = gsap.timeline({ paused: true });
+  const hide = (el, from) => gsap.set(el, Object.assign({ opacity: 0 }, from || {}));
+  const camAt = (focusX, focusY, s) => ({ x: W / 2 - focusX * s, y: H / 2 - focusY * s, scale: s });
+  const both = (S, t, dur, ease, extra) => {   // 窗口和成片层一起动
+    tl.to(cam, { ...S, duration: dur, ease, ...(extra || {}) }, t);
+    if (hasVid) tl.to(heroWrap, { x: S.x + pvX * S.scale, y: S.y + pvY * S.scale, scale: S.scale, duration: dur, ease }, t);
+  };
+  // 镜头 1：贴着时间线（时间线占满画宽）
+  const sTL = W / (WW - TOOL) * 1.02;
+  // 时间线贴住画面底边，上面露出预览窗下半截，交代“这是在剪辑台里”
+  const C1 = { x: W / 2 - (TOOL + (WW - TOOL) / 2) * sTL, y: H - WH * sTL + 6, scale: sTL };
+  const C0 = { x: C1.x - 40, y: C1.y + 30, scale: sTL * 1.04 };
+  gsap.set(cam, { ...C0, filter: 'blur(12px)', opacity: 0 });
+  if (hasVid) gsap.set(heroWrap, { x: C0.x + pvX * C0.scale, y: C0.y + pvY * C0.scale, scale: C0.scale, opacity: 0 });
+  tl.to(cam, { ...C1, filter: 'blur(0px)', opacity: 1, duration: 0.6, ease: 'expo.out' }, 0);
+  if (hasVid) tl.to(heroWrap, { x: C1.x + pvX * C1.scale, y: C1.y + pvY * C1.scale, scale: C1.scale, opacity: 1, duration: 0.6, ease: 'expo.out' }, 0);
+  // 片段：第 1 拍起每拍落一块（从上方 70px、稍放大，0.32 秒落定）
+  clipEls.forEach((c, i) => { hide(c, { y: -70, scale: 1.06 }); tl.to(c, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'expo.out' }, B(1 + i) - 0.04); });
+  const tW = B(1 + clipEls.length);
+  // 波形：一拍里从左到右铺开
+  gsap.set([wave, bars], { clipPath: 'inset(0% 100% 0% 0%)' });
+  tl.to([wave, bars], { clipPath: 'inset(0% 0% 0% 0%)', duration: beat * 1.5, ease: 'power2.inOut' }, tW);
+  // 字幕块：每半拍弹一个
+  subEls.forEach((b, i) => { hide(b, { y: 14 }); tl.to(b, { opacity: 1, y: 0, duration: 0.22, ease: 'expo.out' }, tW + beat + i * beat * 0.5); });
+  // 播放头：一直匀速走；时间码每 0.1 秒更新
+  tl.fromTo(ph, { x: 0 }, { x: LANE_W * 0.86, duration: D, ease: 'none', immediateRender: false, data: 'constant' }, 0);
+  const total = String(V.duration);
+  for (let t = 0; t < D; t += 0.1) {
+    const sec = t / D * (parseInt(total.split(':')[0]) * 60 + parseInt(total.split(':')[1] || 0));
+    tl.set(tc, { textContent: '00:' + String(Math.floor(sec)).padStart(2, '0') + '.' + String(Math.floor((sec % 1) * 10)) + ' / ' + total }, t);
+  }
+  // 镜头 2：拉开看整个界面
+  const C2 = { x: (W - WW) / 2, y: (H - WH) / 2, scale: 1 };
+  both(C2, Math.max(B(+V.pullAt || 8) - 0.4, tW + beat * 2), 0.8, 'power3.inOut');
+  // 镜头 3：预览里的成片长成画面正中满高
+  const wa = +V.worldAt || 0;
+  if (hasVid && wa > 0) {
+    const tw = B(wa) - 0.65, sF = H / pvH;
+    tl.to(heroWrap, { x: (W - pvW * sF) / 2, y: 0, scale: sF, duration: 0.65, ease: 'power3.inOut' }, tw);
+    tl.to(cam, { scale: 1.3, x: C2.x - (W / 2 - C2.x) * 0.3, y: C2.y - (H / 2 - C2.y) * 0.3, filter: 'blur(16px)', opacity: 0, duration: 0.65, ease: 'power3.inOut' }, tw);
+  }
+  tl.progress(1, true).progress(0, true);
+  window.__timelines["editor-live"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>

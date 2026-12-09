@@ -1,0 +1,17 @@
+{
+ "id": "motion-0dbe4710-8f5a-4cd2-9f05-530371fa899d",
+ "name": "石膏方块拆出 H",
+ "summary": "先旋转立方体并拉远，白色细缝沿边缘出现后，各面向外散开。H 留在原中心，分离距离逐渐加大到面板离开画幅。",
+ "style": "Gray-black plaster cube, white cracks and black letter, ending on a light paper background.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A cube opens to reveal a letter",
+  "summary": "Rotate the cube and pull back first; after thin white seams appear along the edges, spread the faces outward. Keep H at the original center and increase separation until the panels leave the frame."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

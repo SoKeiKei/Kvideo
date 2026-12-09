@@ -1,0 +1,17 @@
+{
+ "id": "motion-94ac058e-ba55-4cc7-b8fd-64cb6dabc909",
+ "name": "Grok Bot · 对话内填表与登录",
+ "summary": "让代理在需要用户输入时停下来，得到输入后继续完成任务。等待和成功是两个有明确边界的状态。",
+ "style": "Orange glow, white phone, authentication form and green submission state",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "User input resumes an agent task",
+  "summary": "The agent hands control to the user only when authentication is encountered; the workflow resumes after user input."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

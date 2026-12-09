@@ -1,0 +1,17 @@
+{
+ "id": "motion-81c409d2-46e9-4c90-bcde-a0de2106f81e",
+ "name": "Linear — custom environments in coding sessions",
+ "summary": "用一组倾斜环境卡展示不同运行配置。焦点在卡片间交接，最后退去卡片，只留下能力主张。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, 3D animation"
+ ],
+ "en": {
+  "name": "Linear — Custom environments",
+  "summary": "Present dark cards one at a time in angled close-ups, keeping each environment's fields connected within its card."
+ },
+ "width": 1440,
+ "height": 1080,
+ "editable": false
+}

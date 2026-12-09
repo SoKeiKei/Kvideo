@@ -1,0 +1,17 @@
+{
+ "id": "motion-9515f460-834f-4835-a512-f53890e27cb7",
+ "name": "Hyperliquid 5-minute up/down HYPE polymarkets —…",
+ "summary": "把操作、等待和完成拆成三种明确状态。倒计时负责压缩等待，但开始与结束必须有清楚的触发。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Compressed countdown flow",
+  "summary": "After form selection, compress the countdown through jumps, showing the claim action only when it reaches zero"
+ },
+ "width": 1080,
+ "height": 1350,
+ "editable": false
+}

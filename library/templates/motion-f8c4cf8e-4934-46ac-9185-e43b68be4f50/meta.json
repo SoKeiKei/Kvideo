@@ -1,0 +1,17 @@
+{
+ "id": "motion-f8c4cf8e-4934-46ac-9185-e43b68be4f50",
+ "name": "Telegram managed bots (AI bots) — On Telegram, anyone…",
+ "summary": "用一台固定手机走完机器人创建、测试与查看资料，点击反馈连接每个状态。",
+ "style": "Sans-serif mobile interface, with layered buttons, input fields and message bubbles",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Telegram — Create your agent",
+  "summary": "Use one fixed phone to complete bot creation, testing and profile viewing, connecting states through click feedback."
+ },
+ "width": 1080,
+ "height": 1080,
+ "editable": false
+}

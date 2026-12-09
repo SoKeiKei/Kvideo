@@ -1,0 +1,17 @@
+{
+ "id": "motion-c74e1725-6fd2-4885-be7f-f1f705e9af66",
+ "name": "Custom Agents.",
+ "summary": "先让杂务堆起来，再让代理把它们分开完成。开头的拥挤与后半段的有序，是整支视频的主要反差。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Notion — Custom Agents",
+  "summary": "Tasks begin flowing neatly, then become crowded; agents take over and restore organized division of work, contrasting the problem with its solution."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

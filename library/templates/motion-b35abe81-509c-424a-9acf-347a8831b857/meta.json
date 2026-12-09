@@ -1,0 +1,17 @@
+{
+ "id": "motion-b35abe81-509c-424a-9acf-347a8831b857",
+ "name": "生态扩展｜MCP 新增 5 个合作方",
+ "summary": "用一句往返主张和一列伙伴图标说明连接关系，最后将视线集中到核心工具。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Figma — Roundtrip between code and canvas",
+  "summary": "State the two-way workflow first, demonstrate the ecosystem's breadth with a horizontal tour of icons, and finally focus on the core tool."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

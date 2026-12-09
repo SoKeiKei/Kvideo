@@ -1,0 +1,15 @@
+cn-news 风格包
+
+Copyright (c) 2026 Kei
+
+本包原创部分（文档、elements/cn-news.css、elements/cn-news.js、integration/ 下的示范代码和脚本、示范接触表和配色对比图）随 Kvideo 提供，按 Apache License 2.0 授权（全文见仓库根目录 LICENSE）。
+
+随包字体不按上面的许可，各自按 SIL Open Font License 1.1 授权，许可文本放在字体旁边，不得删除：
+
+- 思源黑体 CN Bold（Source Han Sans CN Bold，Adobe）        elements/fonts/OFL-SourceHanSans.txt
+  （官方 OTF 原样转为 WOFF2 封装，未改字形）
+- Barlow Condensed ExtraBold / SemiBold（The Barlow Project Authors）  elements/fonts/OFL-BarlowCondensed.txt
+  （官方 TTF 原样转为 WOFF2 封装，未改字形）
+- 思源黑体 CN Heavy 不在本包内，和 cn-promo 共用 styles/cn-promo/elements/fonts/ 里的文件，许可同上。
+
+示范视频里用到的人物/画面素材、音效和配乐不在本包内，也不随包分发。

@@ -1,0 +1,114 @@
+<html data-composition-variables='[
+  {"id":"icon","type":"string","label":"品牌图标文件（方形，svg/png，assets 下）","default":"assets/images/logo-icon.svg"},
+  {"id":"word","type":"string","label":"字标图片（只有文字那部分，assets 下）；没有就留空，改填 wordText","default":"assets/images/logo-word.svg"},
+  {"id":"wordAspect","type":"number","label":"字标图片 宽/高","default":2.405},
+  {"id":"wordText","type":"string","label":"没有字标图片时用的品牌名文字","default":""},
+  {"id":"tagline","type":"string","label":"口号（一句，8–16 字）","default":"一句口号"},
+  {"id":"cta","type":"string","label":"最下面一行小字（网址、怎么获取），可空","default":""},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"ground","type":"color","label":"底色","default":"#F2EFE9"},
+  {"id":"ink","type":"color","label":"字色","default":"#111111"},
+  {"id":"accent","type":"color","label":"强调色（图标里升起的颜色条）","default":"#FF5A1F"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .ec-ground { position:absolute; inset:0; }
+  #root .ec-lock { position:absolute; left:0; top:0; }
+  #root .ec-icon { position:absolute; left:0; top:0; }
+  #root .ec-icon img { position:absolute; inset:0; width:100%; height:100%; }
+  #root .ec-fill { position:absolute; inset:0; }
+  #root .ec-wordbox { position:absolute; top:0; overflow:hidden; }
+  #root .ec-word { position:absolute; left:0; top:0; height:100%; }
+  #root .ec-wordtext { font-family:'KVHeavy'; line-height:1; white-space:nowrap; letter-spacing:-.02em; }
+  #root .ec-tag { position:absolute; left:0; width:100%; text-align:center; font-family:'KVHeavy'; line-height:1; white-space:nowrap; }
+  #root .ec-cta { position:absolute; left:0; width:100%; text-align:center; font-family:'KVBold'; line-height:1; white-space:nowrap; letter-spacing:.04em; }
+  #root .ec-c { display:inline-block; }
+</style>
+<div id="root" data-composition-id="end-card" data-width="1920" data-height="1080">
+  <div class="ec-ground"></div>
+  <div class="ec-lock">
+    <div class="ec-icon"><img class="ec-icon-img" alt=""><div class="ec-fill"></div></div>
+    <div class="ec-wordbox"></div>
+  </div>
+  <div class="ec-tag"></div>
+  <div class="ec-cta"></div>
+</div>
+<script>
+(function () {
+  // 配方：落版（见同目录 README）。
+  // 图标先“压”进来 → 强调色从下往上漫过图标再退掉 → 字标从图标后面向右划出，整组回到正中
+  // → 口号逐字显现 → 小字。最后一行落定后静止，至少停 2 秒（时长由宿主 data-duration 决定）。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="end-card"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const beat = 60 / (+V.bpm || 120);
+  root.querySelector('.ec-ground').style.background = V.ground;
+
+  // 尺寸：整组字标宽约画宽 28%（横屏）/ 60%（竖屏）
+  const portrait = H > W;
+  const ih = Math.round((portrait ? W * 0.16 : H * 0.15));          // 图标边长
+  const gapW = Math.round(ih * 0.22);
+  const wordH = Math.round(ih * 1.0), wordW = Math.round(wordH * (+V.wordAspect || 2.4));
+  const lock = root.querySelector('.ec-lock'), icon = root.querySelector('.ec-icon');
+  const wb = root.querySelector('.ec-wordbox');
+  icon.style.width = ih + 'px'; icon.style.height = ih + 'px';
+  root.querySelector('.ec-icon-img').src = V.icon;
+  const fill = root.querySelector('.ec-fill'); fill.style.background = V.accent; fill.style.borderRadius = Math.round(ih * 0.23) + 'px';
+  let ww = wordW;
+  if (V.word) {
+    const im = document.createElement('img'); im.className = 'ec-word'; im.src = V.word; im.style.width = wordW + 'px'; wb.appendChild(im);
+  } else {
+    const t = document.createElement('div'); t.className = 'ec-wordtext'; t.textContent = V.wordText || '';
+    const fs = Math.round(ih * 0.62); t.style.fontSize = fs + 'px'; t.style.color = V.ink;
+    t.style.paddingTop = Math.round((ih - fs) / 2) + 'px'; wb.appendChild(t);
+    ww = Math.round(fs * [...(V.wordText || '')].reduce((s, c) => s + (/[\u0000-ÿ]/.test(c) ? 0.6 : 1), 0));
+  }
+  Object.assign(wb.style, { left: (ih + gapW) + 'px', width: ww + 'px', height: ih + 'px' });
+  const lockW = ih + gapW + ww;
+  const ly = Math.round(H * (portrait ? 0.4 : 0.42) - ih / 2);
+  // 图标单独时居中；字标划出时整组移到居中
+  const xIconOnly = (W - ih) / 2, xLock = (W - lockW) / 2;
+
+  const tag = root.querySelector('.ec-tag'), cta = root.querySelector('.ec-cta');
+  const tsz = Math.round(portrait ? W * 0.06 : H * 0.058);
+  tag.style.fontSize = tsz + 'px'; tag.style.color = V.ink; tag.style.top = (ly + ih + Math.round(ih * 0.5)) + 'px';
+  tag.innerHTML = [...String(V.tagline)].map(c => '<span class="ec-c">' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('');
+  const csz = Math.max(30, Math.round(tsz * 0.5));
+  cta.style.fontSize = csz + 'px'; cta.style.color = V.ink; cta.style.opacity = '0.55';
+  cta.style.top = (ly + ih + Math.round(ih * 0.5) + tsz + Math.round(tsz * 0.9)) + 'px'; cta.textContent = V.cta || '';
+
+  const tl = gsap.timeline({ paused: true });
+  // ① 图标：从 1.5 倍、模糊“压”进来，0.3 秒 expo.out，落在第 0 拍
+  gsap.set(lock, { x: xIconOnly, y: ly });
+  gsap.set(icon, { scale: 1.5, filter: 'blur(14px)', opacity: 0 });
+  tl.fromTo(icon, { scale: 1.5, filter: 'blur(14px)', opacity: 0 }, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: 0.3, ease: 'expo.out', immediateRender: false }, 0);
+  // ② 第 1 拍：强调色从下往上漫过图标（0.22 秒），停半拍，再从上面退掉（0.18 秒）
+  gsap.set(fill, { clipPath: 'inset(100% 0% 0% 0%)' });
+  tl.fromTo(fill, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.22, ease: 'power3.out', immediateRender: false }, beat - 0.05);
+  tl.to(fill, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.18, ease: 'power3.in' }, beat * 1.5);
+  // ③ 第 2 拍：整组滑到居中，字标从左往右划出（遮罩），同一个动作
+  const words = wb.firstChild;
+  gsap.set(wb, { clipPath: 'inset(0% 100% 0% 0%)' });
+  gsap.set(words, { x: -ww * 0.25 });
+  tl.to(lock, { x: xLock, duration: 0.55, ease: 'expo.out' }, beat * 2 - 0.04);
+  tl.fromTo(wb, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'expo.out', immediateRender: false }, beat * 2 - 0.04);
+  tl.fromTo(words, { x: -ww * 0.25 }, { x: 0, duration: 0.55, ease: 'expo.out', immediateRender: false }, beat * 2 - 0.04);
+  // ④ 第 3 拍：口号逐字模糊显现（每字 0.05 秒）；第 4 拍小字（最后一行要停够 2 秒以上，宿主时长 ≥ 4 拍 + 2.5 秒）
+  const cs = tag.querySelectorAll('.ec-c');
+  gsap.set(cs, { opacity: 0, filter: 'blur(10px)' });
+  tl.fromTo(cs, { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, stagger: 0.05, ease: 'power2.out', immediateRender: false }, beat * 3 - 0.03);
+  if (V.cta) {
+    gsap.set(cta, { opacity: 0 });
+    tl.fromTo(cta, { opacity: 0 }, { opacity: 0.55, duration: 0.3, ease: 'power2.out', immediateRender: false }, beat * 4);
+  }
+  tl.progress(1, true).progress(0, true);
+  window.__timelines["end-card"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>

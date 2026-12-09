@@ -1,0 +1,17 @@
+{
+ "id": "motion-be0354b4-c4d9-4c81-bb67-ac16dc065184",
+ "name": "Mintlify Widget — an embedded agent that supports your users anywhere",
+ "summary": "用一个轻量入口连接提问、回答和资料来源，让助手功能自然嵌入现有页面。",
+ "style": "Clear sans-serif copy, pale beige-green background, white rounded panels and a thin green input outline",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Embedded assistant",
+  "summary": "Connect questions, answers and sources through one lightweight entry point, integrating the assistant naturally into the existing page."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

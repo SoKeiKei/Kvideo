@@ -1,0 +1,17 @@
+{
+ "id": "motion-81a64f50-815d-4e91-846d-9f018e2326be",
+ "name": "Ramp · 官网产品展示",
+ "summary": "从一张支付卡展开相关业务，再推进到账单与报表界面，让同一笔消费在不同视图里连起来。",
+ "style": "Sans-serif product interface, with consistently aligned small labels and amounts",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Payment-to-reporting montage",
+  "summary": "Expand related business functions from a payment card, then move into bills and reports, connecting the same expense across views."
+ },
+ "width": 960,
+ "height": 498,
+ "editable": false
+}

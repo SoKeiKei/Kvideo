@@ -1,0 +1,17 @@
+{
+ "id": "motion-0b5f0027-4637-4ba8-8eff-ee14ffb095a4",
+ "name": "Cursor — now on iPad",
+ "summary": "让同一份工作在手机和平板上连续出现，再聚焦平板上的收件箱、审查和批注。设备变化之后，内容身份不能变化。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Tablet creation and review",
+  "summary": "Show the same result across devices first, then focus on organization and review capabilities on the tablet"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,7 @@
+{
+  "name": "kvideo-media",
+  "private": true,
+  "type": "module",
+  "description": "抖音下载和搜索用（可选）。在本目录运行 npm install 装 playwright-core（只装库，不下载浏览器，用本机 Chrome/Edge 和独立配置目录）",
+  "dependencies": { "playwright-core": "^1.58.0" }
+}

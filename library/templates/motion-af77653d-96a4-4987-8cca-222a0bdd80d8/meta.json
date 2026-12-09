@@ -1,0 +1,17 @@
+{
+ "id": "motion-af77653d-96a4-4987-8cca-222a0bdd80d8",
+ "name": "We’re rolling out EURR, our first euro-backed stablecoin, in the Revolut app.",
+ "summary": "双币沿同一个托盘交换前后位置，文字固定，让动感集中在两枚主体之间。",
+ "style": "Sans-serif brand heading and thin subtitle, with a separate small-text area below",
+ "uses": "Product launch",
+ "tags": [
+  "Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "Revolut — EURR",
+  "summary": "Exchange two coins' front-back positions along one tray, keeping text fixed so motion is concentrated between the two subjects."
+ },
+ "width": 800,
+ "height": 1000,
+ "editable": false
+}

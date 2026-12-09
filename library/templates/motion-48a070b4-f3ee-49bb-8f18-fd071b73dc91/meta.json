@@ -1,0 +1,17 @@
+{
+ "id": "motion-48a070b4-f3ee-49bb-8f18-fd071b73dc91",
+ "name": "Manus 做的网站能装成桌面 app",
+ "summary": "让同一个网站从浏览器进入桌面环境。内容保持不变，通过窗口容器、程序坞和快捷切换说明应用化之后的使用方式。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Website-to-desktop app",
+  "summary": "Detach the same website from the browser frame into an independent window, preserving content identity"
+ },
+ "width": 960,
+ "height": 540,
+ "editable": false
+}

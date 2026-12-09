@@ -1,0 +1,17 @@
+{
+ "id": "motion-87a0c9d5-89f0-49f8-8faf-343a44f2beb7",
+ "name": "ElevenLabs — $500M raise at an $11B valuation",
+ "summary": "用融资背景引出产品版图，再逐条展示创作、代理与研究能力。数字是入口，产品使用才是中段的主体。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Milestones and results",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Funding and product suite",
+  "summary": "Establish context with figures and endorsements before entering the actual product, giving each of three business lines its own visual system"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

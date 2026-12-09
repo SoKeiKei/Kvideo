@@ -1,0 +1,17 @@
+{
+ "id": "motion-ae1ab93e-e10e-4cad-a2c4-23a397345ad5",
+ "name": "Notion Skills — export to local coding agents",
+ "summary": "先用名称轮换说明兼容范围，再用一条完整路径说明技能如何生成、导出和调用。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Text animation"
+ ],
+ "en": {
+  "name": "Notion — Notion Skills",
+  "summary": "Quickly switch between multiple agent names to establish compatibility, then demonstrate it through a complete export and invocation."
+ },
+ "width": 1708,
+ "height": 1080,
+ "editable": false
+}

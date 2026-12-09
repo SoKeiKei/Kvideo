@@ -1,0 +1,17 @@
+{
+ "id": "motion-b4a2bd67-b577-4e6a-8475-966edd41d474",
+ "name": "Visual Suite 2.0 发布",
+ "summary": "网站、白板、竖版内容和演示稿在相同工具栏内切换，底部缩略图负责导航。先证明格式共存，再进入具体新能力。",
+ "style": "Highly saturated cyan-purple brand gradient, with a white suite editor supporting colorful designs.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Several creative formats in one editor",
+  "summary": "Switch websites, whiteboards, portrait content and presentations within the same toolbar, using bottom thumbnails for navigation. Establish format coexistence before introducing specific new capabilities."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

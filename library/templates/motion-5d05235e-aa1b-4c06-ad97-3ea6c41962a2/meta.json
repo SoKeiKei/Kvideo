@@ -1,0 +1,17 @@
+{
+ "id": "motion-5d05235e-aa1b-4c06-ad97-3ea6c41962a2",
+ "name": "Claude — computer use in Cowork and Claude Code",
+ "summary": "手机负责提出任务，桌面负责执行，结果最终回到手机。每个回合保持相同方向，让不同任务沿用同一套表达。",
+ "style": "Sand-colored background, white phone and desktop devices, brick-red request bubbles and thin connectors",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Phone to Desktop Handoff",
+  "summary": "Complete each task through phone request → desktop execution → phone confirmation, repeating this structure three times with progressively developing content."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

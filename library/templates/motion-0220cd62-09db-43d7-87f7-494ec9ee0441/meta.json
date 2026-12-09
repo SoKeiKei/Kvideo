@@ -1,0 +1,17 @@
+{
+ "id": "motion-0220cd62-09db-43d7-87f7-494ec9ee0441",
+ "name": "Polymarket｜Perps 赛事数据面板",
+ "summary": "把赛事信息排成一条参与路径：什么比赛、如何参加、如何排名、怎样奖励、何时开始。主视觉必须与规则一起成立。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Event promotion",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Competition and rewards",
+  "summary": "Explain participation after announcing the event, then expand the mapping between rankings and rewards"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

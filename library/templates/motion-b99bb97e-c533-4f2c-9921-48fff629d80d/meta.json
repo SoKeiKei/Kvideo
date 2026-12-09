@@ -1,0 +1,17 @@
+{
+ "id": "motion-b99bb97e-c533-4f2c-9921-48fff629d80d",
+ "name": "Model Council in Perplexity.",
+ "summary": "一个问题分给多个模型，再合并成共识、分歧和来源详情。视觉重点是并行与比较，避免把多个模型演成先后接力。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Model Council",
+  "summary": "Branch the same question to multiple models, then merge completed answers into a comparison table; do not reduce this to three serial steps."
+ },
+ "width": 958,
+ "height": 720,
+ "editable": false
+}

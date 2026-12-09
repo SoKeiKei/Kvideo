@@ -1,0 +1,17 @@
+{
+ "id": "motion-cbe77bbc-94d8-4035-9507-103deaa025bc",
+ "name": "Deezer｜Live the Music 动态背景",
+ "summary": "让背景波形持续呼吸，中央标题始终清楚地停在同一个位置。",
+ "style": "Heavy two-line sans-serif heading, mint background, repeated black horizontal ellipses and reversed white text",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Living waveform poster",
+  "summary": "Keep background waves breathing continuously while the central heading stays clearly fixed in one position."
+ },
+ "width": 540,
+ "height": 720,
+ "editable": false
+}

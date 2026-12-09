@@ -1,0 +1,17 @@
+{
+ "id": "motion-887d2d40-3cf1-4a2c-8e38-c5162a0d1598",
+ "name": "EliseAI｜官网产品界面",
+ "summary": "用一次完整的预约对话说明助理价值：用户提出时间需求，助理给出两个选择，用户确认其中一个。",
+ "style": "Clear sans-serif phone chat text, without extra large off-screen headings",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Appointment chat loop",
+  "summary": "Explain the assistant's value through one complete booking exchange: the user requests a time, the assistant offers two options, and the user confirms one."
+ },
+ "width": 874,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-be2a4af0-0183-4979-ab05-2a68413c0890",
+ "name": "Lovable — skills in Lovable.",
+ "summary": "一句短标题留在画面中央，周围形体缓慢漂浮；一次穿越触发划线，让静态文案发生语义变化。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "Orbiting brand shapes",
+  "summary": "The heading remains largely fixed while soft shapes of different scales float and rotate around it"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

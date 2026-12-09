@@ -1,0 +1,17 @@
+{
+ "id": "motion-dfb1a35a-a70e-489f-8e02-b74068fc0b8c",
+ "name": "Figma Draw",
+ "summary": "从作品的吸引力进入编辑细节，再回到完整海报。每次功能演示都要让作品发生可见变化。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Draw inspiration",
+  "summary": "Present the artwork first, then show how control points and parameters change it; each feature must have a visible before-and-after difference."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-734ef479-a7b7-458a-b488-ad0f6a0498b4",
+ "name": "Suno Studio 预告",
+ "summary": "红色录音按钮启动后，波形从左到右增长；切入声音列表，继续展开为多条彩色轨道。录制进度和播放头同向运动。",
+ "style": "Dark audio editor, with tracks grouped in saturated orange, green, pink, blue and yellow.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Recording opens into a multitrack arrangement",
+  "summary": "After the red record button activates, grow the waveform from left to right; cut to the sound list and expand into multiple colored tracks. Recording progress and playhead move in the same direction."
+ },
+ "width": 720,
+ "height": 1280,
+ "editable": false
+}

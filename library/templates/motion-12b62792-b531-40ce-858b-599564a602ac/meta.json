@@ -1,0 +1,17 @@
+{
+ "id": "motion-12b62792-b531-40ce-858b-599564a602ac",
+ "name": "Geist Serif",
+ "summary": "以三角标志进入蓝底工程图，再放大单字轮廓。细线、尺寸标记和控制点服务于笔画结构，不能盖过字形。",
+ "style": "Blue and white only, combining large serif letters, fine technical annotations and weight comparisons.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "A serif typeface as an engineering specimen",
+  "summary": "Enter a blue technical drawing through a triangular mark, then enlarge a single letter outline. Fine lines, dimensions and control points explain stroke structure without overpowering the glyph."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}

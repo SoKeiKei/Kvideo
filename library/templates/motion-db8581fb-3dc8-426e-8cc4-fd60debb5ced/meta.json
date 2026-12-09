@@ -1,0 +1,17 @@
+{
+ "id": "motion-db8581fb-3dc8-426e-8cc4-fd60debb5ced",
+ "name": "Le Chat 新功能",
+ "summary": "用统一的像素符号串起研究、项目、语音和图像编辑。每个功能都有短主张和一个具体使用片段。",
+ "style": "Alternating off-white and black backgrounds, red-orange-yellow pixel symbols, product cards and lifestyle footage",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A release told in product chapters",
+  "summary": "Open each chapter with a pixel symbol and short phrase, then illustrate it with one product action."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-1301d172-4b2d-44c8-95e6-872c82987796",
+ "name": "适配 iPhone Duo",
+ "summary": "用折叠设备从窄屏变宽屏，演示工作区如何重新分配空间。内容重新排版，侧栏与正文各自保留行为。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Notion — Company Home",
+  "summary": "Unfolding increases the visible body area, with a parent-child clipping relationship between sidebar and body."
+ },
+ "width": 1108,
+ "height": 720,
+ "editable": false
+}

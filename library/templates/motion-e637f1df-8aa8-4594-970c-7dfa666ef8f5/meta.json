@@ -1,0 +1,17 @@
+{
+ "id": "motion-e637f1df-8aa8-4594-970c-7dfa666ef8f5",
+ "name": "Cursor Cloud Agents",
+ "summary": "用“短主张＋短操作”的节奏介绍一组产品更新。每项功能各有自己的对象，统一的是阅读方式，不是界面内容。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Agent feature update cadence",
+  "summary": "Present each feature as a one-sentence message on black followed by a short interaction on white, maintaining a regular rhythm"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

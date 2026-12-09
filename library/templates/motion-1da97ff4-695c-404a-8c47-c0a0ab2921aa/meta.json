@@ -1,0 +1,17 @@
+{
+ "id": "motion-1da97ff4-695c-404a-8c47-c0a0ab2921aa",
+ "name": "Search On 2020｜制作方动效集锦 · 34.6 秒",
+ "summary": "把搜索的广度化成一组共享图形：标题阵列、点群、搜索框、语言胶囊和被高亮的结果。",
+ "style": "Google primary-color dots, capsules on light backgrounds and fine-line text",
+ "uses": "Brand promotion",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "Search across people, places and things",
+  "summary": "Use dots, capsules and lines as shared primitives, moving from abstract categories to search results."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

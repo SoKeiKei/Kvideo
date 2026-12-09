@@ -1,0 +1,17 @@
+{
+ "id": "motion-6169c2d0-a372-445e-96a3-e5eb43b00656",
+ "name": "Manus Skills｜工作流技能",
+ "summary": "用一套技能库说明工作流如何被保存、导入和再次使用。多种入口最终都落到同一种可启用能力。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Reusable skill library",
+  "summary": "A successful conversation first becomes a skill entry, then joins a list of skills that can be enabled"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-e8b823ee-4201-4eda-a07b-e615407eb80e",
+ "name": "Introducing Glean",
+ "summary": "先展示助理理解个人任务，再把个人偏好扩展为人员、项目和数据的企业关系图。",
+ "style": "Medium-weight sans-serif, with purple statements layered apart from white result cards",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Personal-to-enterprise intelligence",
+  "summary": "First show the assistant understanding a personal task, then expand personal preferences into enterprise relationships among people, projects and data."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,223 @@
+<html data-composition-variables='[
+  {"id":"appName","type":"string","label":"应用名（照真界面写）","default":"AI 助手"},
+  {"id":"appIcon","type":"string","label":"应用图标（assets 下，方形），可空","default":""},
+  {"id":"sessions","type":"string","label":"左侧会话列表，| 分开，第一条是当前会话","default":"宣传片制作|口播视频风格选择|带货短视频制作"},
+  {"id":"userMsg","type":"string","label":"用户发的那句话（逐字打出来）","default":"帮我做一条 30 秒的宣传片，横屏，要有高级感"},
+  {"id":"reply","type":"string","label":"助手的回答（一两句）","default":"好的。我先看看项目里的素材，再定分镜和配乐。"},
+  {"id":"tools","type":"string","label":"助手做的事，| 分开，每拍亮一行（照这个产品真会做的写）","default":"读取项目素材|定分镜：5 段|选配乐：124 BPM|铺时间线、卡点|渲染草稿"},
+  {"id":"thumbs","type":"string","label":"结果缩略图（真成片的截帧，assets 下），| 分开，最多 4 张","default":""},
+  {"id":"thumbAspect","type":"string","label":"缩略图画幅","default":"9:16"},
+  {"id":"doneText","type":"string","label":"最后一行（结果）","default":"草稿好了，30 秒。"},
+  {"id":"heroVideo","type":"string","label":"最后从最后一张缩略图长成满高的成片（assets 下），可空；接 reel-wall 时和它的 v1 同一条","default":""},
+  {"id":"worldAt","type":"number","label":"第几拍让成片长成满高（0 = 不做）","default":0},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"ground","type":"color","label":"画面底色（窗口外）","default":"#0B0B0D"},
+  {"id":"bg","type":"color","label":"对话区底色（取真界面）","default":"#151517"},
+  {"id":"side","type":"color","label":"侧栏底色","default":"#2F2F31"},
+  {"id":"panel","type":"color","label":"输入框、用户气泡底色","default":"#2E2D32"},
+  {"id":"text","type":"color","label":"正文颜色","default":"#ECECEE"},
+  {"id":"muted","type":"color","label":"次要文字颜色","default":"#9B9BA0"},
+  {"id":"accent","type":"color","label":"强调色（发送按钮、完成勾）","default":"#6F95FF"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVRegular'; src:url('assets/fonts/kv-regular.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .cl-ground { position:absolute; inset:0; }
+  #root .cl-cam { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #root .cl-win { position:absolute; left:0; top:0; border-radius:20px; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,.45); }
+  #root .cl-side { position:absolute; left:0; top:0; bottom:0; }
+  #root .cl-main { position:absolute; top:0; right:0; bottom:0; overflow:hidden; }
+  #root .cl-t { position:absolute; white-space:nowrap; line-height:1.2; }
+  #root .cl-list { position:absolute; left:0; top:0; right:0; }
+  #root .cl-item { position:absolute; }
+  #root .cl-bubble { border-radius:22px; font-family:'KVRegular'; }
+  #root .cl-c { display:inline; }
+  #root .cl-tool { position:absolute; left:0; display:flex; align-items:center; font-family:'KVRegular'; white-space:nowrap; }
+  #root .cl-ico { position:relative; flex:none; border-radius:50%; }
+  #root .cl-thumb { position:absolute; overflow:hidden; border-radius:12px; background:#000; }
+  #root .cl-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  #root .cl-input { position:absolute; border-radius:22px; }
+  #root .cl-caret { display:inline-block; width:3px; margin-left:3px; vertical-align:-4px; }
+  #root .cl-hero { position:absolute; left:0; top:0; transform-origin:0 0; overflow:hidden; border-radius:12px; }
+  #root .cl-hero video { width:100%; height:100%; object-fit:cover; display:block; }
+</style>
+<div id="root" data-composition-id="chat-live" data-width="1920" data-height="1080">
+  <div class="cl-ground"></div>
+  <div class="cl-cam"><div class="cl-win"><div class="cl-side"></div><div class="cl-main"><div class="cl-list"></div></div></div></div>
+  <div class="cl-hero"><video id="cl-hero" class="clip" src="assets/video/hero.mp4" data-var-src="heroVideo" muted playsinline data-start="0" data-track-index="1"></video></div>
+</div>
+<script>
+(function () {
+  // 配方：会动的对话界面（见同目录 README）。照真界面的配色、文字重做，内容满、字大、会动：
+  // 打字 → 发送 → 回答流式出现 → 每拍亮一行工具调用并打勾 → 结果缩略图 → （可选）最后一张长成满高的成片。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="chat-live"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const beat = 60 / (+V.bpm || 120);
+  const $ = (tag, cls, css, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (parent) parent.appendChild(e); return e; };
+  root.querySelector('.cl-ground').style.background = V.ground;
+
+  // ---- 窗口：一开始就占画面 92% 宽 ----
+  const WW = 1760, WH = 990, SIDE = 330, MAINW = WW - SIDE;
+  const cam = root.querySelector('.cl-cam'), win = root.querySelector('.cl-win');
+  Object.assign(win.style, { width: WW + 'px', height: WH + 'px', background: V.bg });
+  const side = root.querySelector('.cl-side'); Object.assign(side.style, { width: SIDE + 'px', background: V.side });
+  const main = root.querySelector('.cl-main'); main.style.width = MAINW + 'px';
+  // 侧栏：红黄绿 + 图标 + 应用名 + 新会话 + 会话列表
+  ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => $('div', '', { position: 'absolute', left: 26 + i * 26 + 'px', top: '24px', width: '15px', height: '15px', borderRadius: '50%', background: c }, side));
+  let sy = 78;
+  if (V.appIcon) { const im = $('img', '', { position: 'absolute', left: '28px', top: sy + 'px', width: '40px', height: '40px', borderRadius: '10px' }, side); im.src = V.appIcon; }
+  $('div', 'cl-t', { left: (V.appIcon ? 80 : 28) + 'px', top: sy + 4 + 'px', fontFamily: 'KVBold', fontSize: '28px', color: V.text }, side).textContent = V.appName;
+  sy += 76;
+  const nb = $('div', '', { position: 'absolute', left: '22px', top: sy + 'px', width: SIDE - 44 + 'px', height: '58px', borderRadius: '14px', background: 'rgba(255,255,255,.08)' }, side);
+  $('div', 'cl-t', { left: '0', width: '100%', textAlign: 'center', top: '14px', fontFamily: 'KVRegular', fontSize: '24px', color: V.text }, nb).textContent = '＋ 新会话';
+  sy += 96;
+  String(V.sessions).split('|').map(s => s.trim()).filter(Boolean).slice(0, 6).forEach((s, i) => {
+    if (i === 0) $('div', '', { position: 'absolute', left: '14px', top: sy - 10 + 'px', width: SIDE - 28 + 'px', height: '50px', borderRadius: '12px', background: 'rgba(255,255,255,.07)' }, side);
+    const t = $('div', 'cl-t', { left: '30px', top: sy + 'px', maxWidth: SIDE - 60 + 'px', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: 'KVRegular', fontSize: '23px', color: i === 0 ? V.text : V.muted }, side);
+    t.textContent = s; sy += 56;
+  });
+
+  // ---- 对话区 ----
+  const COLX = 90, COLW = MAINW - 180, FS = 30, LH = 1.45;
+  const list = root.querySelector('.cl-list');
+  const cpl = w => Math.max(1, Math.floor(w / FS + 0.6));               // 每行大约几个字（中文一格）
+  const lenOf = s => [...s].reduce((n, c) => n + (/[\u0000-ÿ]/.test(c) ? 0.55 : 1), 0);
+  const heightOf = (s, w) => Math.ceil(lenOf(s) / cpl(w)) * FS * LH;
+  // 输入框（固定在对话区底部）
+  const IH = 120, IY = WH - IH - 44;
+  const input = $('div', 'cl-input', { left: COLX + 'px', top: IY + 'px', width: COLW + 'px', height: IH + 'px', background: V.panel }, main);
+  const ph = $('div', 'cl-t', { left: '30px', top: '24px', fontFamily: 'KVRegular', fontSize: '24px', color: V.muted }, input); ph.textContent = '描述你想要做的片子…';
+  const typed = $('div', 'cl-t', { left: '30px', top: '22px', right: '120px', whiteSpace: 'normal', fontFamily: 'KVRegular', fontSize: FS + 'px', color: V.text }, input);
+  const userChars = [...String(V.userMsg)];
+  const tc = userChars.map(c => { const s = $('span', 'cl-c', { opacity: 0 }, typed); s.textContent = c; return s; });
+  const caret = $('span', 'cl-caret', { height: FS + 'px', background: V.accent }, typed);
+  const send = $('div', '', { position: 'absolute', right: '22px', bottom: '22px', width: '60px', height: '60px', borderRadius: '50%', background: V.accent, opacity: 0.35 }, input);
+  $('div', 'cl-t', { left: '0', width: '100%', textAlign: 'center', top: '8px', fontFamily: 'KVBold', fontSize: '34px', color: '#fff' }, send).textContent = '↑';
+
+  // 消息依次往下排；内容超出输入框上沿时整列往上滚
+  let y = 70; const items = [];
+  const add = (el, h, t) => { el.style.top = y + 'px'; items.push({ el, top: y, h, t }); y += h + 34; };
+  // 用户气泡（右对齐）
+  const ubW = Math.min(COLW * 0.72, lenOf(V.userMsg) * FS + 60);
+  const ubH = heightOf(V.userMsg, ubW - 60) + 40;
+  const ub = $('div', 'cl-item cl-bubble', { left: COLX + COLW - ubW + 'px', width: ubW + 'px', height: ubH + 'px', background: V.panel, color: V.text, fontSize: FS + 'px', lineHeight: LH, padding: '20px 30px', boxSizing: 'border-box' }, list);
+  ub.textContent = V.userMsg; add(ub, ubH);
+  // 助手回答（流式）
+  const rW = COLW - 70, rH = heightOf(V.reply, rW);
+  const rep = $('div', 'cl-item', { left: COLX + 'px', width: COLW + 'px', height: rH + 'px' }, list);
+  if (V.appIcon) { const av = $('img', '', { position: 'absolute', left: '0', top: '2px', width: '46px', height: '46px', borderRadius: '12px' }, rep); av.src = V.appIcon; }
+  else $('div', '', { position: 'absolute', left: '0', top: '6px', width: '40px', height: '40px', borderRadius: '50%', background: V.accent, opacity: 0.9 }, rep);
+  const rt = $('div', '', { position: 'absolute', left: '70px', top: '0', width: rW + 'px', fontFamily: 'KVRegular', fontSize: FS + 'px', lineHeight: LH, color: V.text }, rep);
+  const rc = [...String(V.reply)].map(c => { const s = $('span', 'cl-c', { opacity: 0 }, rt); s.textContent = c; return s; });
+  add(rep, rH);
+  // 工具调用：一个框里一行一行亮
+  const tools = String(V.tools).split('|').map(s => s.trim()).filter(Boolean).slice(0, 7);
+  const TR = 58, tbH = tools.length * TR + 36;
+  const tbox = $('div', 'cl-item', { left: COLX + 70 + 'px', width: COLW - 70 + 'px', height: tbH + 'px', borderRadius: '18px', border: '2px solid rgba(255,255,255,.1)', boxSizing: 'border-box' }, list);
+  const trows = tools.map((t, i) => {
+    const r = $('div', 'cl-tool', { top: 18 + i * TR + 'px', left: '26px', height: TR + 'px', fontSize: '27px', color: V.muted, gap: '18px' }, tbox);
+    const ic = $('div', 'cl-ico', { width: '26px', height: '26px', border: '3px solid ' + V.muted, borderTopColor: 'transparent', boxSizing: 'border-box' }, r);
+    const ok = $('div', 'cl-ico', { position: 'absolute', left: '0', top: (TR - 26) / 2 + 'px', width: '26px', height: '26px', background: V.accent, opacity: 0 }, r);
+    $('div', 'cl-t', { left: '0', width: '26px', textAlign: 'center', top: '-3px', fontFamily: 'KVBold', fontSize: '20px', color: '#fff' }, ok).textContent = '✓';
+    const tx = $('span', '', {}, r); tx.textContent = t;
+    return { r, ic, ok, tx };
+  });
+  add(tbox, tbH);
+  // 结果缩略图
+  const thumbs = String(V.thumbs).split('|').map(s => s.trim()).filter(Boolean).slice(0, 4);
+  const [ta, tb] = String(V.thumbAspect).split(':').map(Number);
+  const thH = ta < tb ? 250 : 170, thW = thH * ta / tb;
+  let thBox = null; const thEls = [];
+  if (thumbs.length) {
+    thBox = $('div', 'cl-item', { left: COLX + 70 + 'px', width: COLW - 70 + 'px', height: thH + 'px' }, list);
+    thumbs.forEach((src, i) => { const d = $('div', 'cl-thumb', { left: i * (thW + 20) + 'px', top: '0', width: thW + 'px', height: thH + 'px' }, thBox); const im = $('img', '', {}, d); im.src = src; thEls.push(d); });
+    add(thBox, thH);
+  }
+  const done = $('div', 'cl-item', { left: COLX + 70 + 'px', width: COLW - 70 + 'px', height: FS * LH + 'px', fontFamily: 'KVBold', fontSize: FS + 'px', color: V.text, whiteSpace: 'nowrap' }, list);
+  done.textContent = V.doneText; add(done, FS * LH);
+
+  const tl = gsap.timeline({ paused: true });
+  const hide = (el, from) => gsap.set(el, Object.assign({ opacity: 0 }, from || {}));
+  // ---- 时间（拍）----
+  const B = n => n * beat;
+  // 0：窗口稍大、模糊落定
+  const camS = { x: (W - WW) / 2, y: (H - WH) / 2, scale: 1 };
+  gsap.set(cam, { ...camS, scale: 1.05, x: camS.x - WW * 0.025, y: camS.y - WH * 0.025, filter: 'blur(12px)', opacity: 0 });
+  tl.to(cam, { ...camS, filter: 'blur(0px)', opacity: 1, duration: 0.6, ease: 'expo.out' }, 0);
+  // 1 拍起：逐字打字（每字 0.055 秒），光标闪
+  const t1 = B(1), CI = 0.055;
+  gsap.set(ph, { opacity: 1 });
+  tl.set(ph, { opacity: 0 }, t1);
+  tc.forEach((s, i) => tl.set(s, { opacity: 1 }, t1 + i * CI));
+  for (let t = 0; t < t1 + userChars.length * CI + beat; t += 0.5) tl.set(caret, { opacity: Math.round(t / 0.5) % 2 ? 0.15 : 1 }, t);
+  const typedEnd = t1 + userChars.length * CI;
+  tl.to(send, { opacity: 1, duration: 0.15 }, typedEnd);
+  // 发送：落在下一拍
+  const tSend = Math.ceil((typedEnd + 0.15) / beat) * beat;
+  tl.set([...tc, caret], { opacity: 0 }, tSend); tl.set(ph, { opacity: 1 }, tSend); tl.set(send, { opacity: 0.35 }, tSend);
+  hide(ub, { y: 40, scale: 0.97 });
+  tl.to(ub, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'expo.out' }, tSend);
+  // 镜头：发送后推近，侧栏整个推出画面，对话区铺满画宽（字放大到约 40px）
+  const s2 = W / MAINW, focusY = WH * 0.40;
+  const cam2 = { x: -SIDE * s2, y: H / 2 - focusY * s2, scale: s2 };
+  tl.to(cam, { ...cam2, duration: 0.8, ease: 'power3.inOut' }, tSend + 0.05);
+  // 回答：下一拍开始流式（每字 0.028 秒）
+  const tRep = tSend + beat;
+  hide(rep); tl.set(rep, { opacity: 1 }, tRep);
+  rc.forEach((s, i) => tl.set(s, { opacity: 1 }, tRep + i * 0.028));
+  const repEnd = tRep + rc.length * 0.028;
+  // 工具：每拍亮一行，下一拍打勾
+  const tTool = Math.ceil((repEnd + 0.1) / beat) * beat;
+  hide(tbox, { y: 20 }); tl.to(tbox, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, tTool);
+  trows.forEach((o, i) => {
+    const ti = tTool + i * beat;
+    hide(o.r, { x: -14 });
+    tl.to(o.r, { opacity: 1, x: 0, duration: 0.22, ease: 'expo.out' }, ti);
+    tl.fromTo(o.ic, { rotation: 0 }, { rotation: 360 * 1.5, duration: beat, ease: 'none', immediateRender: false }, ti);
+    tl.set(o.ic, { opacity: 0 }, ti + beat); tl.set(o.ok, { opacity: 1 }, ti + beat);
+    tl.set(o.tx, { color: V.text }, ti + beat);
+    tl.fromTo(o.ok, { scale: 0.6 }, { scale: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, ti + beat);
+  });
+  const tThumb = tTool + (trows.length + 1) * beat;
+  if (thBox) { hide(thBox); tl.set(thBox, { opacity: 1 }, tThumb); thEls.forEach((d, i) => { hide(d, { y: 30, scale: 0.94 }); tl.to(d, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'expo.out' }, tThumb + i * 0.08); }); }
+  const tDone = tThumb + (thBox ? beat : 0);
+  hide(done); tl.to(done, { opacity: 1, duration: 0.25 }, tDone);
+  // 自动滚动：每出现一项，若底部超过输入框上沿，就把整列往上滚
+  const visBottom = Math.min(IY - 40, (H - cam2.y) / s2 - 30);   // 推近后画面下沿能看到的位置
+  let scroll = 0;
+  const reveal = [[ub, tSend], [rep, tRep], [tbox, tTool], ...(thBox ? [[thBox, tThumb]] : []), [done, tDone]];
+  reveal.forEach(([el, t]) => {
+    const it = items.find(o => o.el === el); if (!it) return;
+    const need = it.top + it.h - visBottom;
+    if (need > scroll) { scroll = need; tl.to(list, { y: -scroll, duration: 0.45, ease: 'power3.out' }, t); }
+  });
+  // 工具行逐行出现时也要跟着滚
+  trows.forEach((o, i) => { const it = items.find(x => x.el === tbox); const need = it.top + 18 + (i + 1) * TR + 30 - visBottom; if (need > scroll) { scroll = need; tl.to(list, { y: -scroll, duration: 0.35, ease: 'power3.out' }, tTool + i * beat); } });
+  // 可选：最后一张缩略图长成画面正中满高的成片（接 reel-wall）
+  const heroWrap = root.querySelector('.cl-hero');
+  const wa = +V.worldAt || 0;
+  if (V.heroVideo && thEls.length && wa > 0) {
+    const tw = B(wa) - 0.65;
+    const last = thEls.length - 1, it = items.find(o => o.el === thBox);
+    // 缩略图在画面上的位置 = 镜头变换后的窗口坐标
+    const lx = SIDE + COLX + 70 + last * (thW + 20), ly = it.top - scroll;
+    const sx = cam2.x + lx * s2, sy2 = cam2.y + ly * s2;
+    Object.assign(heroWrap.style, { width: thW + 'px', height: thH + 'px' });
+    gsap.set(heroWrap, { x: sx, y: sy2, scale: s2, opacity: 0 });
+    tl.set(heroWrap, { opacity: 1 }, tw);
+    const sF = H / thH;
+    tl.to(heroWrap, { x: (W - thW * sF) / 2, y: 0, scale: sF, duration: 0.65, ease: 'power3.inOut' }, tw);
+    tl.to(cam, { scale: s2 * 1.3, x: cam2.x - (W / 2 - cam2.x) * 0.3, y: cam2.y - (H / 2 - cam2.y) * 0.3, filter: 'blur(16px)', opacity: 0, duration: 0.65, ease: 'power3.inOut' }, tw);
+  } else heroWrap.style.display = 'none';
+  tl.progress(1, true).progress(0, true);
+  window.__timelines["chat-live"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>

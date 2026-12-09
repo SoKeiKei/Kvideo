@@ -1,0 +1,17 @@
+{
+ "id": "motion-a09000a0-dc1b-47a8-a807-1ede9667e144",
+ "name": "Google Drive 接入 Figma agent",
+ "summary": "外部资料进入设计，设计变化再写回文档。用一次修改把资料连接、设计执行和变更说明串成闭环。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Connect Google Drive",
+  "summary": "Read external feedback, make design changes, then produce a document recording the reasons for those changes, completing a read/write loop."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

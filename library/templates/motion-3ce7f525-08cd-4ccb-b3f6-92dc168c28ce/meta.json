@@ -1,0 +1,17 @@
+{
+ "id": "motion-3ce7f525-08cd-4ccb-b3f6-92dc168c28ce",
+ "name": "产品演变回顾",
+ "summary": "固定品牌名的位置，让图标、版本号和产品后缀接力变化，最后回归纯粹的主品牌。",
+ "style": "Rounded sans-serif wordmark, with version numbers and suffixes sharing the main name's baseline",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Goodnotes — Goodnotes",
+  "summary": "Fix the brand name's position while icons, version numbers and product suffixes change in sequence, finally returning to the main brand alone."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}

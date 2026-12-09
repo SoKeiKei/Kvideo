@@ -1,0 +1,17 @@
+{
+ "id": "motion-8605acf7-c0e9-465b-858a-114c49764c3d",
+ "name": "Bolt Forge｜产品发布",
+ "summary": "用两轮具体需求证明制作范围：提示词先完整出现，随后进入可滚动的网页结果，最后把多个作品展开为空间拼图。",
+ "style": "Short sans-serif phrases with the product wordmark; resulting websites retain their own heading styles",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Prompt-to-website launch",
+  "summary": "Use two rounds of specific requests to demonstrate scope: show the full prompt first, enter a scrollable website result, then unfold multiple designs into a spatial mosaic."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

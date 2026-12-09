@@ -1,0 +1,17 @@
+{
+ "id": "motion-bb9fab32-b108-42a9-bb6d-f391b8d9f286",
+ "name": "Notion External Agents (Claude + Cursor integration)…",
+ "summary": "让同一张任务卡走完交付流程。状态和责任人持续变化，任务身份始终保持一致。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Notion — External Agents",
+  "summary": "The same task card persists while its status changes through Triage→Plan→Build→PR→Ship."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

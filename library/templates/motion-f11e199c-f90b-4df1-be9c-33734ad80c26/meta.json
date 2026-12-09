@@ -1,0 +1,17 @@
+{
+ "id": "motion-f11e199c-f90b-4df1-be9c-33734ad80c26",
+ "name": "适配 iPhone Duo",
+ "summary": "把屏幕展开当作布局变化，而不是切到另一项任务。设备形态变化，任务标题、结果与操作位置要能追得上。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Foldable device continuity",
+  "summary": "Keep the same task visible as device width changes rather than switching to a new task"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

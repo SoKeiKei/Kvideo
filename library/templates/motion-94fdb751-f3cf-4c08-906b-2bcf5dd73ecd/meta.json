@@ -1,0 +1,17 @@
+{
+ "id": "motion-94fdb751-f3cf-4c08-906b-2bcf5dd73ecd",
+ "name": "Gmail × Gemini",
+ "summary": "把邮件助手分成几个可独立理解的任务：整理重要事项、起草、回复和查找。每章都让操作回应具体邮件。",
+ "style": "Light blue and white email interface, colorful stars, local tilting and push-ins",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Mail tasks become actions",
+  "summary": "Advance each chapter through email context → interaction → result, maintaining subject and recipient continuity."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

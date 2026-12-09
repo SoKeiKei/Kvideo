@@ -1,0 +1,5 @@
+numpy
+scipy
+Pillow>=10.0
+opencv-python-headless
+fonttools

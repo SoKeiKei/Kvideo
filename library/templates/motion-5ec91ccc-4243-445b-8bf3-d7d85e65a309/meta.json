@@ -1,0 +1,17 @@
+{
+ "id": "motion-5ec91ccc-4243-445b-8bf3-d7d85e65a309",
+ "name": "新视觉｜折叠标语",
+ "summary": "把一句话做成有厚度的连通字块。正面用于阅读，侧面用于展示虹彩材质；循环回到同一正面姿态。",
+ "style": "Condensed bold black sans-serif, with three connected rounded word blocks forming one unit",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "Extruded manifesto loop",
+  "summary": "Turn a sentence into connected, thick word blocks. Use their fronts for reading and sides for iridescent material, looping back to the same front-facing pose."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

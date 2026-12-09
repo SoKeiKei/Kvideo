@@ -1,0 +1,156 @@
+<html data-composition-variables='[
+  {"id":"marks","type":"string","label":"标注点：每个写成 x,y,文字（x、y 是 0–1 的画面位置，指着东西的那一点）；多个用 | 隔开，最多 4 个；文字后面可加 ,l 或 ,r 指定标签放左边还是右边","default":"0.55,0.68,软皮不磨脚|0.18,0.45,后跟包裹,r"},
+  {"id":"marksAt","type":"string","label":"每个标注出现的秒数（相对这一镜开头，逗号隔开，对着口播填）；空 = 0.15 秒起每 0.6 秒一个","default":""},
+  {"id":"look","type":"string","label":"样子：pill 白色胶囊标签 + 细直线（干净、通用）/ gold 黑底金字小牌 + 金线（财经、高客单）/ hand 手绘弯箭头 + 黄油体大字（可爱、种草）","default":"pill"},
+  {"id":"sub","type":"string","label":"每个标签下面的一行小字（| 隔开，和标注点一一对应，可空）","default":""},
+  {"id":"accent","type":"string","label":"强调色（圆点、线、hand 的箭头）","default":"#FF5A3C"},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.25 秒；-1 = 不收）","default":0},
+  {"id":"video","type":"string","label":"背景视频（只给样片用；平时留空，叠在口播轨上）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVCute'; src:url('assets/fonts/kv-cute.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .co-full { position:absolute; inset:0; }
+  #root .co-full video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root svg.co-svg { position:absolute; left:0; top:0; overflow:visible; }
+  #root .co-dot { position:absolute; border-radius:50%; transform:translate(-50%,-50%); }
+  #root .co-ring { position:absolute; border-radius:50%; transform:translate(-50%,-50%); }
+  #root .co-tag { position:absolute; white-space:nowrap; line-height:1.15; }
+  #root .co-tag b { display:block; font-weight:normal; }
+  #root .co-tag i { display:block; font-style:normal; }
+</style>
+<div id="root" data-composition-id="callout" data-width="1920" data-height="1080">
+  <div class="co-full" id="co-bg">
+    <video id="co-video" class="clip" src="" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <svg class="co-svg" id="co-svg"></svg>
+  <div class="co-full" id="co-layer"></div>
+</div>
+<script>
+(function () {
+  // 配方：产品标注（见同目录 README）。口播里拿着产品讲到哪个部位，就在那里点一个圆点，
+  // 一根线画出去，末端擦出一个小标签。三种样子：pill 白胶囊 / gold 黑金小牌 / hand 手绘箭头。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="callout"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 3;
+  const vid = $('#co-video'); if (vid && !V.video) vid.remove();
+  const look = ['pill', 'gold', 'hand'].includes(String(V.look).trim()) ? String(V.look).trim() : 'pill';
+  const acc = String(V.accent || '#FF5A3C');
+  const U = portrait ? W : H * 0.62;
+  const svg = $('#co-svg'), layer = $('#co-layer');
+  svg.setAttribute('width', W); svg.setAttribute('height', H);   // 用像素尺寸，不用 viewBox（坐标和上面的 div 一一对应）
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const marks = String(V.marks || '').split('|').map((s) => s.split(',').map((x) => x.trim())).filter((a) => a.length >= 3).slice(0, 4);
+  const subs = String(V.sub || '').split('|').map((s) => s.trim());
+  const ats = String(V.marksAt || '').split(',').map((s) => parseFloat(s)).filter((x) => !isNaN(x));
+  const tOut = +V.outAt === -1 ? null : (+V.outAt > 0 ? +V.outAt : Math.max(0.8, D - 0.25));
+
+  const fs = Math.round(U * (look === 'hand' ? 0.072 : 0.06));          // 标签字号：竖屏画宽的 6%（hand 7%）
+  const made = [];
+  marks.forEach((m, i) => {
+    const px = +m[0] * W, py = +m[1] * H;
+    const txt = m[2];
+    let side = m[3] === 'l' ? -1 : m[3] === 'r' ? 1 : (+m[0] > 0.5 ? -1 : 1);   // 标签朝空的那边
+    const at = ats[i] !== undefined ? ats[i] : 0.15 + i * 0.6;
+
+    // 线：从点斜着出去一段，再横着走一段
+    const dx = side * U * 0.12, dy = -U * (look === 'hand' ? 0.1 : 0.08) * (+m[1] > 0.25 ? 1 : -1);
+    const ex = px + dx, ey = py + dy;
+    const hx = ex + side * U * (look === 'hand' ? 0.02 : 0.06);
+    const path = document.createElementNS(NS, 'path');
+    let d;
+    if (look === 'hand') {   // 手绘：一条弯弧，箭头指向点
+      const cx = px + dx * 0.15, cy = ey;
+      d = `M ${hx} ${ey} Q ${cx} ${cy} ${px + side * U * 0.012} ${py + (dy > 0 ? -1 : 1) * -U * 0.012}`;
+    } else d = `M ${px} ${py} L ${ex} ${ey} L ${hx} ${ey}`;
+    path.setAttribute('d', d);
+    Object.assign(path.style, { fill: 'none', stroke: look === 'gold' ? '#E8B860' : look === 'hand' ? acc : '#FFFFFF', strokeWidth: Math.max(2, U * (look === 'hand' ? 0.009 : 0.0045)), strokeLinecap: 'round', strokeLinejoin: 'round', filter: `drop-shadow(0 ${U * 0.002}px ${U * 0.006}px rgba(0,0,0,.45))` });
+    svg.appendChild(path);
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+    // 手绘的箭头头
+    let head = null;
+    if (look === 'hand') {
+      head = document.createElementNS(NS, 'path');
+      const p1 = path.getPointAtLength(len), p0 = path.getPointAtLength(Math.max(0, len - U * 0.03));
+      const ang = Math.atan2(p1.y - p0.y, p1.x - p0.x), L = U * 0.04;
+      const a1 = ang + Math.PI * 0.8, a2 = ang - Math.PI * 0.8;
+      head.setAttribute('d', `M ${p1.x + Math.cos(a1) * L} ${p1.y + Math.sin(a1) * L} L ${p1.x} ${p1.y} L ${p1.x + Math.cos(a2) * L} ${p1.y + Math.sin(a2) * L}`);
+      Object.assign(head.style, { fill: 'none', stroke: acc, strokeWidth: path.style.strokeWidth, strokeLinecap: 'round', strokeLinejoin: 'round', filter: path.style.filter });
+      svg.appendChild(head);
+    }
+    // 点：实心点 + 一圈往外扩的水波
+    let dot = null, ring = null;
+    if (look !== 'hand') {
+      const r = U * 0.022;
+      dot = document.createElement('div'); dot.className = 'co-dot';
+      Object.assign(dot.style, { left: px + 'px', top: py + 'px', width: r + 'px', height: r + 'px', background: look === 'gold' ? '#F5CF7A' : '#FFFFFF', border: `${Math.max(2, r * 0.22)}px solid ${look === 'gold' ? '#7A4A10' : acc}`, boxShadow: '0 2px 8px rgba(0,0,0,.4)' });
+      ring = document.createElement('div'); ring.className = 'co-ring';
+      Object.assign(ring.style, { left: px + 'px', top: py + 'px', width: r * 3 + 'px', height: r * 3 + 'px', border: `${Math.max(2, r * 0.12)}px solid ${look === 'gold' ? '#F5CF7A' : '#FFFFFF'}` });
+      layer.appendChild(ring); layer.appendChild(dot);
+    }
+    // 标签
+    const tag = document.createElement('div'); tag.className = 'co-tag';
+    const b = document.createElement('b'); b.textContent = txt; tag.appendChild(b);
+    const sub = subs[i];
+    if (sub) { const s = document.createElement('i'); s.textContent = sub; tag.appendChild(s); }
+    if (look === 'pill') {
+      Object.assign(tag.style, { fontFamily: 'KVHeavy', fontSize: fs + 'px', color: '#1A1A1A', background: '#FFFFFF', padding: `${fs * 0.28}px ${fs * 0.6}px`, borderRadius: fs + 'px', boxShadow: `0 ${fs * 0.12}px ${fs * 0.4}px rgba(0,0,0,.3)`, borderLeft: side > 0 ? `${fs * 0.16}px solid ${acc}` : 'none', borderRight: side < 0 ? `${fs * 0.16}px solid ${acc}` : 'none' });
+      if (sub) Object.assign(tag.lastChild.style, { fontFamily: 'KVBold', fontSize: fs * 0.55 + 'px', color: '#666' });
+    } else if (look === 'gold') {
+      Object.assign(tag.style, { fontFamily: 'KVHeavy', fontSize: fs + 'px', padding: `${fs * 0.3}px ${fs * 0.55}px`, borderRadius: fs * 0.12 + 'px', background: 'linear-gradient(180deg,#2A160C,#0D0604)', border: `${Math.max(1, fs * 0.04)}px solid #E8B860`, boxShadow: `0 ${fs * 0.12}px ${fs * 0.5}px rgba(0,0,0,.5), 0 0 ${fs * 0.4}px rgba(232,184,96,.35)` });
+      Object.assign(b.style, { backgroundImage: 'linear-gradient(180deg,#FFF3CF 0%,#F5CF7A 45%,#C8862E 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' });
+      if (sub) Object.assign(tag.lastChild.style, { fontFamily: 'KVBold', fontSize: fs * 0.46 + 'px', color: '#E8C890', letterSpacing: '.2em', marginTop: fs * 0.1 + 'px' });
+    } else {
+      Object.assign(tag.style, { fontFamily: 'KVCute', fontSize: fs + 'px', color: '#FFFFFF', WebkitTextStroke: `${fs * 0.1}px #2B1A10`, paintOrder: 'stroke fill', textShadow: `${fs * 0.04}px ${fs * 0.06}px 0 #2B1A10`, transform: `rotate(${side * -4}deg)` });
+      if (sub) Object.assign(tag.lastChild.style, { fontFamily: 'KVHeavy', fontSize: fs * 0.42 + 'px', color: '#2B1A10', background: '#FFE14D', WebkitTextStroke: '0', textShadow: 'none', padding: '.15em .5em', borderRadius: '.4em', display: 'inline-block', marginTop: fs * 0.1 + 'px' });
+    }
+    layer.appendChild(tag);
+    // 放到线的末端，上下居中；出画就往里收
+    const tw = tag.offsetWidth, th = tag.offsetHeight;
+    const gap = U * (look === 'hand' ? 0.01 : 0.012);
+    let lx = side > 0 ? hx + gap : hx - gap - tw;
+    lx = Math.max(W * 0.03, Math.min(W * 0.97 - tw, lx));
+    Object.assign(tag.style, { left: lx + 'px', top: (ey - th / 2) + 'px', transformOrigin: side > 0 ? '0 50%' : '100% 50%' });
+    made.push({ path, len, head, dot, ring, tag, at, side });
+  });
+
+  // ── 动：点弹出 + 水波 → 线画出去 → 标签从线那头擦出
+  made.forEach(({ path, len, head, dot, ring, tag, at, side }) => {
+    if (dot) {
+      gsap.set([dot, ring], { opacity: 0 });
+      tl.fromTo(dot, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(3)', immediateRender: false }, at);
+      tl.fromTo(ring, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.6, ease: 'power2.out', immediateRender: false }, at + 0.05);
+      tl.fromTo(ring, { opacity: 0.7, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.9, ease: 'power2.out', repeat: Math.max(0, Math.floor((D - at - 1) / 1.1)), repeatDelay: 0.2, immediateRender: false }, at + 0.9);
+    }
+    const lt = at + (dot ? 0.1 : 0);
+    tl.to(path, { strokeDashoffset: 0, duration: look === 'hand' ? 0.32 : 0.24, ease: 'power2.inOut' }, lt);
+    if (head) { gsap.set(head, { opacity: 0 }); tl.fromTo(head, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.14, ease: 'back.out(3)', immediateRender: false }, lt + 0.28); }
+    gsap.set(tag, { opacity: 0 });
+    const ins = side > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+    if (look === 'hand') tl.fromTo(tag, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.4)', immediateRender: false }, lt + 0.05);
+    else tl.fromTo(tag, { opacity: 1, clipPath: ins }, { opacity: 1, clipPath: 'inset(0 0% 0 0%)', duration: 0.28, ease: 'power3.out', immediateRender: false }, lt + 0.2);
+  });
+
+  if (tOut !== null && made.length) {
+    const all = made.flatMap((m) => [m.tag, m.dot, m.ring, m.head].filter(Boolean));
+    tl.to(all, { opacity: 0, duration: 0.2, ease: 'power2.in', stagger: 0.02 }, tOut - 0.05);
+    tl.to(made.map((m) => m.path), { opacity: 0, duration: 0.2, ease: 'power2.in' }, tOut - 0.05);
+  }
+
+  M.done('callout');
+})();
+</script>
+</template>
+</body>
+</html>

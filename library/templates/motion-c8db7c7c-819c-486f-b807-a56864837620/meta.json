@@ -1,0 +1,17 @@
+{
+ "id": "motion-c8db7c7c-819c-486f-b807-a56864837620",
+ "name": "Parallel Decisions API",
+ "summary": "从一个业务问题出发，拆成可查询的事实，再把事实拼成可行动的表格。橙色只标记问题焦点和最终优先级。",
+ "style": "Centered short sans-serif questions, with compact result tables and source labels",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Research to decision table",
+  "summary": "Start with a business question, break it into queryable facts, then assemble facts into an actionable table. Orange marks only the question focus and final priority."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-c1bd6fc5-060a-4807-82e3-d3b059a82f53",
+ "name": "Stripe Treasury",
+ "summary": "从通知进入余额，再发送付款、创建卡片、对话操作，最后回到总览。每次只让一张操作面板居中，确认后再移交给下一个场景。",
+ "style": "Light product background and purple action buttons; figures stand out more than explanatory text.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A treasury workflow in floating panels",
+  "summary": "Move from a notification into the balance, then send a payment, create a card and perform chat actions before returning to the overview. Center only one action panel at a time, handing off to the next scene after confirmation."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-5aff0bef-38fd-465c-b8d0-3b0c964d8149",
+ "name": "信息拼贴变为墨字",
+ "summary": "前半段用不同大小的字母、条带和几何铺满画面，整体缩小后，碎片向中央单词的基线靠拢。元素退出与新字母出现错开进行。",
+ "style": "Paper-white background, black letter fragments and sparse gray-purple geometry, resolving into a clear word.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Information fragments resolve into intelligence",
+  "summary": "Fill the first half with letters, strips and geometry of varied sizes; after the whole composition shrinks, move fragments toward the central word's baseline. Stagger outgoing elements and incoming letters."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

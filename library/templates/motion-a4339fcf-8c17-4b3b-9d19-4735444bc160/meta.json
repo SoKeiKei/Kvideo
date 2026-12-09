@@ -1,0 +1,17 @@
+{
+ "id": "motion-a4339fcf-8c17-4b3b-9d19-4735444bc160",
+ "name": "Cybersecurity Data",
+ "summary": "标题左对齐，Cybersecurity Data 使用橙色；下方点阵从局部亮起。随后整屏转橙色，白色大数字快速增长，再出现 vulnerabilities。",
+ "style": "Black text on white, orange capability names, full-screen numeric impact and supporting fine gray dots.",
+ "uses": "Milestones and results",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Security data from scale to result",
+  "summary": "Left-align the heading and color Cybersecurity Data orange; illuminate part of the dot matrix below. Then turn the full screen orange, rapidly increase a large white number and reveal vulnerabilities."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-82eeddc5-21ae-40f6-8a68-a7fd352ce92b",
+ "name": "Whop — Introducing Whop Treasury: Earn 6% Yield on…",
+ "summary": "一次余额转移动作改变账户构成，再用图表与入金菜单扩展产品说明。",
+ "style": "Sans-serif interface and large amounts, preserving currency units and distinguishing balance components with accent colors",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Whop — Move your balance",
+  "summary": "Change account composition through one balance transfer, then expand the product explanation with charts and a funding menu."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-e62d4e85-ccf4-4e3e-8388-ae70143cb3dc",
+ "name": "Creative Cloud｜标志主片",
+ "summary": "一条标志轮廓贯穿多种创作媒介：先是设计界面，再是涂鸦、图像和微景观。每次换材质都保留中心形状。",
+ "style": "Primarily logo contours and materials; text serves only collage or editing context",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Creative Cloud",
+  "summary": "Carry one logo contour across creative media: design interface, graffiti, images and miniature landscapes. Preserve the central shape at every material change."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

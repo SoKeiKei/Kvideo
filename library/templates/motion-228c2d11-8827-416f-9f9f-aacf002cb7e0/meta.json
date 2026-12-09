@@ -1,0 +1,17 @@
+{
+ "id": "motion-228c2d11-8827-416f-9f9f-aacf002cb7e0",
+ "name": "https://t.co/OVuIhnRm6v → https://t.co/kyKWp8myFL https://t.co/DHPzoRv6Oh",
+ "summary": "以一句质疑开场，用一次现场操作制造反转，再回到原来的社交对话。整段只讲清一个问题，不旁逸到产品功能合集。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Question-to-proof reveal",
+  "summary": "Open with skepticism to create an information gap, switch to the website to verify it firsthand, and return to the original post with a reply at the end"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

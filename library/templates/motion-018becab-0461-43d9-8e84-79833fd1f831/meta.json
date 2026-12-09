@@ -1,0 +1,17 @@
+{
+ "id": "motion-018becab-0461-43d9-8e84-79833fd1f831",
+ "name": "新产品新视觉",
+ "summary": "纹章、短句和链接保持居中，页面四角保留少量导航。蓝色光标划弧经过留白，再回到中心文字，形成单一的动态焦点。",
+ "style": "Cream-white webpage, thin italic serif main text, blue cursor trails and a soft-focus desktop outside.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "A quiet website with playful cursor trails",
+  "summary": "Keep the crest, short phrase and link centered, with sparse navigation in the page corners. Arc the blue cursor through negative space and return it to the central text as the sole moving focus."
+ },
+ "width": 1060,
+ "height": 720,
+ "editable": false
+}

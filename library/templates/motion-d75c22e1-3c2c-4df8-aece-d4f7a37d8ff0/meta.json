@@ -1,0 +1,17 @@
+{
+ "id": "motion-d75c22e1-3c2c-4df8-aece-d4f7a37d8ff0",
+ "name": "模型发布｜Fable 5",
+ "summary": "先用图册建立视觉语境，再让植物、版画和微观纹理组成同一个数字。材质快速变化，识别轮廓始终稳定。",
+ "style": "Beige natural-history atlas, engraving and paper textures; serif closing heading on brick red",
+ "uses": "Product launch",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Multi-material Numeral",
+  "summary": "Establish an atlas context first, then let different media share the silhouette of the number 5; recognition relies on a stable shape rather than fixed texture."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}

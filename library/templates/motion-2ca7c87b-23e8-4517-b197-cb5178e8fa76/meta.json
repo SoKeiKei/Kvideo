@@ -1,0 +1,17 @@
+{
+ "id": "motion-2ca7c87b-23e8-4517-b197-cb5178e8fa76",
+ "name": "Supabase Explorer and Notebooks",
+ "summary": "先用增长图打开产品，再逐项证明查询、保存、自然语言和本地工作流，短句始终与正在演示的功能并置。",
+ "style": "Sans-serif feature phrases and monospace SQL, subtle dividers on black interfaces and green charts emphasizing data",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Supabase — Explorer & Notebooks",
+  "summary": "Open the product through a growth chart, then demonstrate queries, saving, natural language and local workflows in turn, keeping short phrases beside the feature being shown."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

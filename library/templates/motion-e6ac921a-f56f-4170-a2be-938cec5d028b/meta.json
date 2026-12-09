@@ -1,0 +1,17 @@
+{
+ "id": "motion-e6ac921a-f56f-4170-a2be-938cec5d028b",
+ "name": "功能发布｜Config 2026 发布 Figma Motion",
+ "summary": "把动画结果与可编辑时间线放在一起，让观众既看到丰富的作品，也理解这些运动可以被直接控制。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Figma Motion",
+  "summary": "Synchronize the motion preview with the timeline so the playhead position matches the object's state."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

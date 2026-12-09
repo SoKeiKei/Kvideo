@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · Kvideo 剪辑台</title>
+<link rel="icon" href="/kv/logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #f6f4ee; --fg: #22211d; --dim: #77746b; --line: #e3e0d6; --card: #fff; --acc: #0e9f6e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141518; --fg: #e8e6e1; --dim: #9a978f; --line: #2d2f34; --card: #1d1f23; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .brand img { border-radius: 6px; }
+  .brand span { font-weight: 400; color: var(--dim); font-size: 14px; }
+  nav a { color: var(--dim); text-decoration: none; margin-right: 14px; }
+  nav a.on { color: var(--fg); font-weight: 600; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 24px 60px; }
+  .hero { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+  .hero img { width: 64px; height: 64px; border-radius: 14px; }
+  .hero h1 { margin: 0; font-size: 24px; }
+  .hero p { margin: 2px 0 0; color: var(--dim); }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 18px 0 26px; }
+  .facts dt { color: var(--dim); }
+  .facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  .notice { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; }
+  code { font: 12px ui-monospace, Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  a { color: var(--acc); }
+  .dim { color: var(--dim); }
+  .own { padding-left: 18px; margin: 6px 0; }
+  .own li { margin: 6px 0; }
+  footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; }
+  footer a { color: inherit; }
+  details summary { cursor: pointer; }
+  details[open] summary { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/kv/logo.svg" width="24" height="24" alt="">Kvideo<span>剪辑台</span></div><nav><a href="/kv/">工程</a><a href="/kv/templates">模板库</a><a href="/kv/about" class="on">关于</a></nav></header>
+<main>
+  <div class="hero">
+    <img src="/kv/logo.svg" alt="">
+    <div><h1>Kvideo</h1><p>用 AI 助手做视频的工作台：助手写工程，你在剪辑台里看、审、改。</p></div>
+  </div>
+  <dl class="facts" id="facts"><dt>版本</dt><dd>读取中…</dd></dl>
+  <h2>Kvideo 做了什么</h2>
+  <ul class="own">
+    <li><b>按阶段做片</b>：从选题、资料、文案、配音到制作、审改、封面、导出，每一步助手都知道该做什么、做到哪了。</li>
+    <li><b>动作库和镜头配方</b>：入场、推拉、转场、标注、数字滚动等现成动作，加上验过的镜头配方，换个助手也能做出像样的画面。</li>
+    <li><b>草稿体检</b>：一条命令查画面、动作、声音和工程错误，交片前把毛病拦下来。</li>
+    <li><b>配音和配乐</b>：本地或在线配音、逐句时间和短字幕；助手自己选曲、剪到片长、按人声压音量。</li>
+    <li><b>审片和字幕</b>：按 C 在当前画面记意见（自动截图），字幕行内改字、拆合、标重点。</li>
+    <li><b>风格包和频道</b>：每个号有自己的档案、风格和经验，越做越顺手。</li>
+  </ul>
+  <h2>怎么用</h2>
+  <p>做片、改片都跟助手说就行；剪辑台用来看预览、审片、改字幕。左上角点 logo 或工程名切换工程；顶栏“标准 / 竖屏”切换布局。</p>
+  <h2>反馈和建议</h2>
+  <p>遇到问题、想要新功能，对助手说<b>“反馈给作者”</b>：它会帮你把问题整理清楚，发之前先给你看会发出去的全部内容，你同意了才发。作者回复后，说<b>“看看反馈有没有回复”</b>就能看到。</p>
+  <p class="dim">只发你确认过的那段文字、Kvideo 版本和电脑系统；不发文件、素材和作品。没激活服务码也能发。</p>
+  <footer>
+    <p>视频引擎和剪辑台基于 <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a>；中文界面词典和部分模板来自 <a href="https://github.com/nexu-io/openmotion" target="_blank" rel="noopener">OpenMotion</a>。均为 Apache-2.0 许可。Kvideo 本身同样按 Apache-2.0 免费使用。</p>
+    <details><summary>第三方许可明细</summary><div class="notice" id="notice"></div></details>
+  </footer>
+</main>
+<script>
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // NOTICE.md 只用到标题、段落、表格、链接、行内代码，按这几种简单转一下
+  const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/&lt;(https?:\/\/[^&\s]+)&gt;/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  function md(text) {
+    const out = []; const lines = text.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      if (/^#\s/.test(l)) continue; // 大标题页面上已有
+      if (l.startsWith('|')) {
+        const rows = [];
+        while (i < lines.length && lines[i].startsWith('|')) { rows.push(lines[i]); i++; }
+        i--;
+        const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        const body = rows.filter((_, k) => k !== 1);
+        out.push('<table>' + body.map((r, k) => '<tr>' + cells(r).map(c => k ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join('') + '</tr>').join('') + '</table>');
+      } else if (l.trim()) out.push(`<p>${inline(l)}</p>`);
+    }
+    return out.join('');
+  }
+  fetch('/kv/api/about').then(r => r.json()).then(a => {
+    const row = (k, v) => `<dt>${k}</dt><dd>${esc(v || '—')}</dd>`;
+    document.getElementById('facts').innerHTML = row('Kvideo', a.version ? 'v' + a.version : '') + row('引擎', a.engine ? 'v' + a.engine : '没装（按阶段 0 装引擎）');
+    document.getElementById('notice').innerHTML = a.notice ? md(a.notice) : '<p class="dim">没找到 NOTICE.md</p>';
+  }).catch(e => { document.getElementById('facts').innerHTML = `<dt>出错</dt><dd>${esc(e.message)}</dd>`; });
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "id": "motion-12cf27b7-0c82-4ccc-8a9a-7eaed902ca19",
+ "name": "适配 iPhone Duo",
+ "summary": "竖屏手机居中进入，转向并展开为横向双栏；列表留在一侧，详情进入另一侧。保持同一条笔记内容贯穿两个画幅。",
+ "style": "Light paper tones, hand-drawn arrows and small collage pieces; the phone retains a black frame and pale interface.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "An unfolding device changes the note layout",
+  "summary": "Bring a portrait phone into the center, rotate and expand it into two landscape columns; keep the list on one side and move details into the other. Carry the same note content across both aspect ratios."
+ },
+ "width": 720,
+ "height": 900,
+ "editable": false
+}

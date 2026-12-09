@@ -1,0 +1,26 @@
+{
+ "id": "motion-dac924da-010f-4445-baf3-a39cb033e48f",
+ "name": "功能更新｜Voice mode",
+ "summary": "用同一个圆心串起按钮、画面和收尾。场景展开后降低背景细节，让一句逐词出现的对话成为视觉中心。",
+ "style": "Warm white negative space, black circular voice button, lifestyle photos and white serif captions",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Voice Circle Reveal",
+  "summary": "Expand the same central circle from a button into an image window, then contract it back into a button, preserving spatial identity."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/Inter-variable-latin.woff2",
+  "assets/OFL-inter.txt",
+  "assets/gsap.min.js",
+  "assets/motion.js",
+  "assets/lfs/original-audio.m4a",
+  "assets/style.css",
+  "index.html"
+ ]
+}

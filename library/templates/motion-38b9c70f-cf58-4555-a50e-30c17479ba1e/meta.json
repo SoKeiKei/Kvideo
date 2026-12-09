@@ -1,0 +1,17 @@
+{
+ "id": "motion-38b9c70f-cf58-4555-a50e-30c17479ba1e",
+ "name": "Qwen3.8-Max：材质标志与模型公告",
+ "summary": "保持同一三瓣标志，先切换内部材质，再在蓝色背景上放大移位，把空间让给产品名称与参数。",
+ "style": "Bold white sans-serif heading with compact side-by-side parameter labels",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "Material-shifting model mark",
+  "summary": "Preserve the same three-petal mark, switching internal materials first, then enlarging and shifting it on blue to make room for the product name and parameters."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

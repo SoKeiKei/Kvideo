@@ -1,0 +1,17 @@
+{
+ "id": "motion-e2b86338-8508-40c5-ba89-084eca9e0f25",
+ "name": "Cursor 能操控电脑",
+ "summary": "用同屏关系说明谁在控制、谁在响应。左侧代理接收任务，右侧手机模拟器完成一组可追踪的操作。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Agent-controlled simulator",
+  "summary": "Keep the agent on the left and simulator on the right in the same view, with results occurring inside the controlled app"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

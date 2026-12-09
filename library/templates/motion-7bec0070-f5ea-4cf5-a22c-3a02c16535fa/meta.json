@@ -1,0 +1,17 @@
+{
+ "id": "motion-7bec0070-f5ea-4cf5-a22c-3a02c16535fa",
+ "name": "The web wasn’t built for AI agents",
+ "summary": "网页堆叠代表输入复杂度，橙色模块把流程接向结构化内容。网页和代码用相邻或连续镜头对应，形成可读的输入输出关系。",
+ "style": "Light grid, orange geometric modules and black-and-white webpage/code comparisons.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "The web becomes structured input",
+  "summary": "Stacked webpages represent input complexity, with orange modules connecting the flow to structured content. Match webpages and code through adjacent or consecutive shots to make input-output relationships readable."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

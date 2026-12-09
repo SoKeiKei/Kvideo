@@ -1,0 +1,17 @@
+{
+ "id": "motion-0e3488b3-db0b-4058-b70e-b58ac6213105",
+ "name": "Fable 5｜像素角色回归",
+ "summary": "让一个像素角色完成产品名的安装。角色的行动决定字母何时出现，灯牌点亮后再退出。",
+ "style": "Dot matrix on black, pixel character and cinema marquee",
+ "uses": "Product launch",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Installing the product name",
+  "summary": "Reveal the product name letter by letter only after the character reaches the sign, establishing cause and effect between movement and letters."
+ },
+ "width": 1080,
+ "height": 1080,
+ "editable": false
+}

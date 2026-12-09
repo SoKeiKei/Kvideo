@@ -1,0 +1,17 @@
+{
+ "id": "motion-feeeda96-c525-4c1c-889b-98774759ecfc",
+ "name": "Claude Haiku 5.5 发布",
+ "summary": "保持三列构图，用纹理快切制造变化。细弧线先承接图块，再承接产品名，最后回到开场图形。",
+ "style": "Medium-weight serif product name, thin black arcs, three collage columns and ample negative space",
+ "uses": "Product launch",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Triptych on an Arc",
+  "summary": "Keep the three column positions fixed while changing internal textures and L-shape orientations in discrete steps; switching assets does not mean translating the entire tile."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

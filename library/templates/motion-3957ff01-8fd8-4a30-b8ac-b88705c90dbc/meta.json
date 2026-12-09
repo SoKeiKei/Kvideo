@@ -1,0 +1,17 @@
+{
+ "id": "motion-3957ff01-8fd8-4a30-b8ac-b88705c90dbc",
+ "name": "Linear Diffs — code review inside Linear",
+ "summary": "把评审演成四个有因果的动作：选择变更、比较差异、留下评论、提交评审。代码归属和评论位置必须清楚。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Linear — Experience the diff",
+  "summary": "Select a change before viewing its diff, anchor the comment to a code line, and explicitly submit the review at the end."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

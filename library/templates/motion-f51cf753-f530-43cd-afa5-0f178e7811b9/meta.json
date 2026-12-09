@@ -1,0 +1,17 @@
+{
+ "id": "motion-f51cf753-f530-43cd-afa5-0f178e7811b9",
+ "name": "幕后内容上线｜The making of Claude Code",
+ "summary": "让历史资料逐层占据画面，最后放入主标题。标题停留时，周围窗口保留少量内部运动；结尾逐层撤去，回到档案。",
+ "style": "Monospace archival text, pixel heading and dark windows; central stacking in portrait format",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Making-of Window Collage",
+  "summary": "Layer windows in sequence, with the central heading covering the top layer last; retain recognizable edges of surrounding content."
+ },
+ "width": 720,
+ "height": 900,
+ "editable": false
+}

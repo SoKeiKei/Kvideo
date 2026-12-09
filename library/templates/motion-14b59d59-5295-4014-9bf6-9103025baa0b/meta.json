@@ -1,0 +1,17 @@
+{
+ "id": "motion-14b59d59-5295-4014-9bf6-9103025baa0b",
+ "name": "Claude Duet｜主动式助手预览",
+ "summary": "从主动提醒开始，依次展示用户授权、任务结果、修改和确认。大字主张与手机错开，始终给当前内容留出阅读空间。",
+ "style": "Gray-purple background, warm white phone, serif messages and sans-serif chat content",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Proactive Assistant Conversation",
+  "summary": "Establish agent capabilities through proactive reminder → user authorization → task result rather than simply scrolling chat."
+ },
+ "width": 640,
+ "height": 360,
+ "editable": false
+}

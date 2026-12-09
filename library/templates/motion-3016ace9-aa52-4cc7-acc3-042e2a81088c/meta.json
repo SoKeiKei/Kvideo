@@ -1,0 +1,17 @@
+{
+ "id": "motion-3016ace9-aa52-4cc7-acc3-042e2a81088c",
+ "name": "Grok — one prompt to a published app",
+ "summary": "让一句要求经过可操作的预览和局部修改，最后成为能发布的应用。手机与桌面分别承担不同使用场景。",
+ "style": "Extensive white negative space, phone and desktop product recordings and short black phrases",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "From prompt to a published app",
+  "summary": "Demonstrate actual interaction after generation first, then switch to desktop to show another type of publishable application."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

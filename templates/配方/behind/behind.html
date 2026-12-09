@@ -1,0 +1,125 @@
+<html data-composition-variables='[
+  {"id":"cut","type":"string","label":"口播人物的抠像视频（透明底 .webm，remove-background 抠出来的）","default":"assets/video/talk-cut.webm"},
+  {"id":"cutStart","type":"number","label":"这一镜开始时，抠像视频应该播到第几秒（算法同 sticker-card）","default":0},
+  {"id":"words","type":"string","label":"大字：layout=sides 时 | 分左右两组（每组 1–3 字，竖排）；layout=top 时一行 2–5 字","default":"不漏|保温"},
+  {"id":"layout","type":"string","label":"sides 头两边竖排 / top 头顶后面一行","default":"sides"},
+  {"id":"look","type":"string","label":"字的样子：gold 金属 / white 白字 / outline 空心描边","default":"white"},
+  {"id":"mist","type":"number","label":"字底下飘一层雾（1 开 0 关）","default":1},
+  {"id":"shade","type":"number","label":"把背后压暗一点让字更显（0–0.6）","default":0.25},
+  {"id":"at","type":"number","label":"第几秒出现","default":0.1},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.35 秒；-1 = 不收）","default":0},
+  {"id":"video","type":"string","label":"口播原片（只给样片用；平时留空）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .bh-src, #root .bh-person { position:absolute; inset:0; }
+  #root .bh-src video, #root .bh-person video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .bh-shade { position:absolute; inset:0; }
+  #root .bh-words { position:absolute; inset:0; }
+  #root .bh-g { position:absolute; font-family:'KVHeavy'; line-height:.98; white-space:nowrap; }
+  #root .bh-g span { display:inline-block; position:relative; }
+  #root .bh-mist { position:absolute; border-radius:50%; filter:blur(30px); }
+</style>
+<div id="root" data-composition-id="behind" data-width="1920" data-height="1080">
+  <div class="bh-src" id="bh-src">
+    <video id="bh-video" class="clip" src="" data-var-src="video" data-media-start="0" data-var-media-start="cutStart" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="bh-shade" id="bh-shade"></div>
+  <div class="bh-words" id="bh-words"></div>
+  <div class="bh-person" id="bh-person">
+    <video id="bh-cut" class="clip" src="assets/video/talk-cut.webm" data-var-src="cut" data-media-start="0" data-var-media-start="cutStart" muted playsinline data-start="0" data-track-index="2"></video>
+  </div>
+</div>
+<script>
+(function () {
+  // 配方：字在人后（见同目录 README）。一句话里最狠的两个词，做成巨大的字压在人身后：人在前、字在后，有纵深。
+  // 层次：下面主轨的口播 → 压暗 → 大字（+ 雾）→ 抠像（同一时刻的人，盖在字上）。首尾都是原画面。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="behind"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 3;
+  const t0 = Math.max(0, +V.at || 0);
+  const out = +V.outAt;
+  const tOut = out === -1 ? null : (out > 0 ? out : Math.max(t0 + 1, D - 0.35));
+  const src = $('#bh-video'); if (src && !V.video) src.remove();
+  const layout = String(V.layout || '').trim() === 'top' ? 'top' : 'sides';
+  const look = ['gold', 'white', 'outline'].includes(String(V.look).trim()) ? String(V.look).trim() : 'white';
+
+  const sh = Math.max(0, Math.min(0.7, +V.shade || 0));
+  $('#bh-shade').style.background = `radial-gradient(ellipse 80% 60% at 50% 35%, rgba(0,0,0,${sh * 0.6}) 0%, rgba(0,0,0,${sh}) 100%)`;
+
+  const paint = (el, px) => {
+    if (look === 'gold') Object.assign(el.style, { backgroundImage: 'linear-gradient(180deg,#FFF8E0 0%,#FFD978 30%,#E79A22 52%,#8C4504 56%,#F2B648 75%,#FFF0C0 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: `drop-shadow(0 ${px * 0.02}px ${px * 0.06}px rgba(0,0,0,.45)) drop-shadow(0 0 ${px * 0.2}px rgba(255,150,40,.35))` });
+    else if (look === 'outline') Object.assign(el.style, { color: 'rgba(255,255,255,.06)', WebkitTextStroke: `${Math.max(3, px * 0.025)}px rgba(255,255,255,.92)`, filter: `drop-shadow(0 0 ${px * 0.06}px rgba(0,0,0,.35))` });
+    else Object.assign(el.style, { color: 'rgba(255,255,255,.96)', textShadow: `0 ${px * 0.03}px ${px * 0.12}px rgba(0,0,0,.28)` });
+  };
+
+  // ── 字：竖屏 sides 每个字约画宽 0.3；top 一行铺满画宽
+  const box = $('#bh-words');
+  const groups = String(V.words || '').split('|').map((s) => s.trim()).filter(Boolean);
+  const made = [];
+  if (layout === 'sides') {
+    const g2 = [groups[0] || '', groups[1] || ''];
+    const n = Math.max(1, ...g2.map((g) => [...g].length));
+    const px = Math.round(Math.min(portrait ? W * 0.3 : H * 0.36, (portrait ? H * 0.5 : H * 0.8) / n));
+    g2.forEach((g, i) => {
+      if (!g) return;
+      const el = document.createElement('div'); el.className = 'bh-g';
+      Object.assign(el.style, { fontSize: px + 'px', writingMode: 'vertical-rl', top: Math.round(H * (portrait ? 0.1 : 0.08)) + 'px' });
+      el.style[i ? 'right' : 'left'] = Math.round(W * (portrait ? 0.1 : 0.2)) + 'px';   // 往里收，让人的头发、肩膀压住字的一角
+      for (const c of g) { const s = document.createElement('span'); s.textContent = c; paint(s, px); el.appendChild(s); }
+      box.appendChild(el); made.push({ el, px });
+    });
+  } else {
+    const g = groups.join('');
+    const px = Math.round(Math.min(portrait ? W * 0.34 : H * 0.42, W * 0.94 / Math.max(1, [...g].length)));
+    const el = document.createElement('div'); el.className = 'bh-g';
+    Object.assign(el.style, { fontSize: px + 'px', left: '0', right: '0', textAlign: 'center', top: Math.round(H * (portrait ? 0.08 : 0.06)) + 'px', letterSpacing: '-.02em' });
+    for (const c of g) { const s = document.createElement('span'); s.textContent = c; paint(s, px); el.appendChild(s); }
+    box.appendChild(el); made.push({ el, px });
+  }
+
+  // 雾：字的下沿几团白雾，左右慢慢飘
+  if (+V.mist === 1) {
+    for (let i = 0; i < 5; i++) {
+      const m = document.createElement('div'); m.className = 'bh-mist';
+      const w = W * (0.35 + (i % 3) * 0.1), h = w * 0.35;
+      Object.assign(m.style, { width: w + 'px', height: h + 'px', left: (W * (i / 4) - w / 2) + 'px', top: (H * (layout === 'top' ? 0.24 : 0.42) + (i % 2) * h * 0.4) + 'px', background: 'radial-gradient(closest-side, rgba(255,255,255,.5), rgba(255,255,255,0))' });
+      box.appendChild(m);
+      gsap.set(m, { opacity: 0 });
+      tl.fromTo(m, { opacity: 0, x: -W * 0.03 }, { opacity: 0.8, x: 0, duration: 0.8, ease: 'power2.out', immediateRender: false }, t0 + 0.2 + i * 0.05);
+      tl.to(m, { x: (i % 2 ? 1 : -1) * W * 0.06, duration: Math.max(1, D - t0), ease: 'none', data: 'constant' }, t0 + 1);
+    }
+  }
+
+  // ── 动：压暗先来；字一个个从放大+模糊里落下来，左右两组错开；之后整体极慢地往上漂
+  gsap.set('#bh-shade', { opacity: 0 });
+  tl.fromTo('#bh-shade', { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out', immediateRender: false }, t0);
+  made.forEach(({ el, px }, gi) => {
+    const cs = [...el.querySelectorAll('span')];
+    cs.forEach((c, i) => {
+      gsap.set(c, { opacity: 0 });
+      tl.fromTo(c, { opacity: 0, scale: 1.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'power4.out', immediateRender: false }, t0 + 0.05 + gi * 0.14 + i * 0.08);
+    });
+    tl.fromTo(el, { y: 0 }, { y: -px * 0.12, duration: Math.max(1, D - t0), ease: 'none', data: 'constant', immediateRender: false }, t0);
+  });
+  // 人：整段都在（和下面的原片重合，看不出来；字出来时才显出“在字前面”）
+
+  if (tOut !== null) {
+    tl.to(box.children, { opacity: 0, filter: 'blur(14px)', duration: 0.28, ease: 'power2.in', stagger: 0.02 }, tOut);
+    tl.to('#bh-shade', { opacity: 0, duration: 0.3, ease: 'power2.inOut' }, tOut + 0.05);
+  }
+
+  M.done('behind');
+})();
+</script>
+</template>
+</body>
+</html>

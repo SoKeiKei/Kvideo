@@ -1,0 +1,17 @@
+{
+ "id": "motion-80640920-4ab0-4ac0-b66e-3b64726e7960",
+ "name": "Figma｜画布中的 Agent",
+ "summary": "对同一产品连续完成建议、样式应用和内容扩展。协作指针说明多人在场，统一设计系统让变化仍属于一个产品。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Agents on the canvas",
+  "summary": "Make suggestions, apply styles and expand content for the same product; do not treat each result as an unrelated artwork."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

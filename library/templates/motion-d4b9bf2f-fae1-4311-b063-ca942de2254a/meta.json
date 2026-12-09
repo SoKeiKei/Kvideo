@@ -1,0 +1,17 @@
+{
+ "id": "motion-d4b9bf2f-fae1-4311-b063-ca942de2254a",
+ "name": "Framer Skills",
+ "summary": "开场在输入框中接连输入字体和引号规则；接着展示已完成页面，使观众知道这些规则影响的是整套页面。",
+ "style": "Dark editor with white sans-serif; command fragments use bright blue backgrounds or blue glow.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Teach the agent a reusable style",
+  "summary": "Open by typing font and quotation-mark rules into the input field, then show completed pages so viewers understand the rules affect the full page set."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

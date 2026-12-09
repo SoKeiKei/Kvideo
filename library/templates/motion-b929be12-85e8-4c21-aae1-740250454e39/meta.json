@@ -1,0 +1,17 @@
+{
+ "id": "motion-b929be12-85e8-4c21-aae1-740250454e39",
+ "name": "Databricks — GLM 5.3 Flash on the Lakehouse",
+ "summary": "让新模型从现有列表中被选中，并把同一名称同步到品牌公告位置。",
+ "style": "Medium-weight sans-serif, with different sizes for list text and the announcement name",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Model availability announcement",
+  "summary": "Select the new model from an existing list and synchronize its name with the brand announcement area."
+ },
+ "width": 1200,
+ "height": 628,
+ "editable": false
+}

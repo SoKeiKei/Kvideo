@@ -1,0 +1,17 @@
+{
+ "id": "motion-a6f31f7b-f6af-44be-8bf4-881e70057f63",
+ "name": "Higgsfield API｜返现活动",
+ "summary": "用余额变化解释返现，而不只把优惠数字做大。醒目的利益点之后，立即交代额度、范围与期限。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Event promotion",
+ "tags": [
+  "Interface animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "Cashback offer mechanics",
+  "summary": "Coins emphasize the benefit, then a decreasing and replenished balance explains the cashback mechanism"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,101 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920">
+    <!-- S1 开场手写标题 -->
+    <div id="fx-title" class="cnv-htitle" style="top:220px">
+      <span class="cnv-htitle-line small">藏在巷尾的</span>
+      <span class="cnv-htitle-line">一碗<em>牛肉面</em></span>
+      <svg class="cnv-uline" viewBox="0 0 560 54"><path d="M250 30 C 320 14, 400 40, 470 22 S 540 26, 552 18" style="stroke:var(--cnv-marker);stroke-width:12;fill:none;stroke-linecap:round"/></svg>
+    </div>
+    <!-- S1 热气手绘 -->
+    <div id="fx-steam" class="cnv-scrib" style="left:120px;top:640px;width:260px;height:360px">
+      <svg width="260" height="360" viewBox="0 0 260 360">
+        <path d="M60 330 C 20 280, 100 250, 60 200 S 30 120, 70 70"/>
+        <path d="M130 300 C 90 250, 170 220, 130 170 S 100 90, 140 40" data-dur="0.42"/>
+        <path d="M200 330 C 160 280, 240 250, 200 200 S 170 120, 210 80"/>
+      </svg>
+    </div>
+
+    <!-- S3 时间 / 路线小条 -->
+    <div id="fx-route" class="cnv-route">
+      <span class="cnv-rt-node"><i></i><b>11:40</b>出发</span><span class="cnv-rt-seg"></span>
+      <span class="cnv-rt-node"><i></i>步行 6 分钟</span><span class="cnv-rt-seg"></span>
+      <span class="cnv-rt-node end"><i></i>到店</span>
+    </div>
+    <!-- S3 地点定位标签 -->
+    <div id="fx-loc" class="cnv-loc" style="left:60px;top:780px">
+      <div class="cnv-loc-pin"><svg viewBox="0 0 120 150"><path d="M60 146 C 60 146, 10 88, 10 56 A 50 50 0 1 1 110 56 C 110 88, 60 146, 60 146 Z" fill="var(--cnv-primary)"/><circle cx="60" cy="56" r="20" fill="#FFFBF3"/></svg></div>
+      <div class="cnv-loc-card">
+        <div class="cnv-loc-name">巷尾牛肉面</div>
+        <div class="cnv-loc-addr">东门老巷 12 号 · 示范店铺</div>
+        <div class="cnv-loc-meta"><span class="cnv-chip">人均 ¥28</span><span class="cnv-chip ok">营业中</span><span class="cnv-chip line">10:00–20:00</span></div>
+      </div>
+      <div class="cnv-tape" data-rot="12" style="left:600px;top:-26px;width:170px;height:54px"></div>
+    </div>
+
+    <!-- S4 菜单小票 -->
+    <div id="fx-menu" class="cnv-menu-wrap" style="left:70px;top:430px">
+      <div class="cnv-menu">
+        <div class="cnv-menu-head"><b>点单 · 两人</b><span>11:52</span></div>
+        <div class="cnv-menu-row"><svg class="tick" viewBox="0 0 46 46"><path d="M6 24 L18 36 L42 6" fill="none" stroke="var(--cnv-second)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">红烧牛肉面</span><span class="d"></span><span class="p">¥22</span></div>
+        <div class="cnv-menu-row"><svg class="tick" viewBox="0 0 46 46"><path d="M6 24 L18 36 L42 6" fill="none" stroke="var(--cnv-second)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">溏心卤蛋</span><span class="d"></span><span class="p">¥3</span></div>
+        <div class="cnv-menu-row"><span class="n">拍黄瓜</span><span class="d"></span><span class="p">¥8</span></div>
+        <div class="cnv-menu-row"><svg class="tick" viewBox="0 0 46 46"><path d="M6 24 L18 36 L42 6" fill="none" stroke="var(--cnv-second)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">红糖冰粉</span><span class="d"></span><span class="p">¥6</span></div>
+        <div class="cnv-menu-total"><span>合计</span><b><i></i>¥56</b></div>
+        <div class="cnv-menu-note">示范价格</div>
+      </div>
+    </div>
+
+    <!-- S5 手写批注：圈出卤蛋 -->
+    <div id="fx-egg" class="cnv-scrib marker" style="left:0px;top:950px;width:600px;height:520px">
+      <svg width="600" height="520" viewBox="0 0 600 520">
+        <path d="M330 70 C 160 55, 20 150, 30 280 C 40 420, 240 505, 400 455 C 545 405, 565 230, 475 130 C 425 80, 365 62, 290 78"/>
+        <path d="M470 -40 C 480 0, 470 30, 440 62" data-dur="0.22"/>
+        <path d="M418 30 L 440 64 L 478 50" data-dur="0.12"/>
+      </svg>
+      <div class="cnv-scrib-note marker" style="left:390px;top:-150px">溏心的！</div>
+    </div>
+
+    <!-- S7 结尾页脚手绘（装饰，在平台文案区，不放要读的字） -->
+    <div id="fx-doodle" class="cnv-scrib pri" style="left:110px;top:1440px;width:520px;height:200px">
+      <svg width="520" height="200" viewBox="0 0 520 200">
+        <path d="M70 150 C 20 110, 20 60, 60 55 C 85 52, 95 75, 100 85 C 105 72, 120 50, 145 58 C 180 70, 160 120, 100 160" style="stroke-width:9"/>
+        <path d="M230 60 L 230 140 M190 100 L 270 100 M205 75 L 255 125 M255 75 L 205 125" style="stroke:var(--cnv-marker);stroke-width:8"/>
+        <path d="M320 120 C 350 90, 380 150, 410 120 S 470 90, 500 120" style="stroke:var(--cnv-second);stroke-width:8"/>
+      </svg>
+    </div>
+
+    <!-- S7 结尾 -->
+    <div id="fx-outro" class="cnv-outro">
+      <div class="cnv-outro-title">下次<em>还来</em>！</div>
+      <div class="cnv-save" style="left:110px;top:1218px"><svg viewBox="0 0 64 64"><path d="M14 6 H50 V58 L32 44 L14 58 Z" fill="#FFFBF3"/></svg>先收藏 周末去</div>
+      <div class="cnv-outro-arrow cnv-scrib pri" style="left:560px;top:1180px;width:420px;height:360px">
+        <svg width="420" height="360" viewBox="0 0 420 360">
+          <path d="M20 90 C 160 40, 320 90, 380 290" style="stroke-width:12"/>
+          <path d="M330 262 L 382 298 L 400 236" style="stroke-width:12" data-dur="0.14"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true }), END = 17;
+      CNV.title(tl, '#fx-title', 0.0, { hold: 2.45, stagger: 0.06 });
+      CNV.scribble(tl, '#fx-steam', 0.9, { dur: 0.42, hold: 1.7 });
+
+      CNV.route(tl, '#fx-route', 5.25, { hold: 2.75 });
+      CNV.loc(tl, '#fx-loc', 6.0, { rot: -2, hold: 2.3 });
+
+      CNV.menu(tl, '#fx-menu', 8.4, { rot: -3, hold: 2.0 });
+
+      CNV.scribble(tl, '#fx-egg', 11.85, { dur: 0.42, hold: 1.1 });
+
+      CNV.outro(tl, '#fx-outro', 14.9, { end: END });
+      CNV.scribble(tl, '#fx-doodle', 15.9, { dur: 0.3 });
+      tl.set({}, {}, END);
+      window.__timelines['fx'] = tl;
+    })();
+  </script>
+</template>

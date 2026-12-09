@@ -1,0 +1,80 @@
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; background:#1A1410;
+          --kv-accent:#D9381E; --kv-ink:#1A1410; --kv-paper:#F6F0E6; --kv-font:'KVBold'; }
+  #root .layer { position:absolute; inset:0; overflow:hidden; }
+  #root video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .shade { position:absolute; left:0; right:0; bottom:0; height:62%; background:linear-gradient(to top, rgba(18,12,8,.82), rgba(18,12,8,0)); }
+  #root .kick { position:absolute; left:84px; top:1180px; font:44px 'KVBold'; color:#F6F0E6; letter-spacing:.04em; }
+  #root .title { position:absolute; left:76px; top:1250px; font:190px/1 'KVHeavy'; color:#F6F0E6; letter-spacing:-.03em; white-space:nowrap; }
+  #root .sub { position:absolute; left:84px; top:1500px; font:64px 'KVBold'; color:#F6F0E6; }
+  #root .sub b { font-weight:inherit; position:relative; color:#1A1410; padding:0 .12em; }
+  #root .card { position:absolute; left:72px; right:72px; bottom:150px; padding:40px 48px; border-radius:28px; background:rgba(246,240,230,.95); font:56px 'KVBold'; color:#1A1410; }
+  #root .card .num { font:120px/1 'KVHeavy'; color:#D9381E; margin:0 .08em; }
+  #root .paper { background:#F3EDE3; }
+  #root .li { position:absolute; left:96px; font:84px/1.15 'KVHeavy'; color:#1A1410; white-space:nowrap; }
+  #root .li small { display:block; font:40px 'KVBold'; color:#8A7A6A; margin-top:14px; letter-spacing:.02em; }
+  #root .rule { position:absolute; left:96px; right:96px; height:4px; background:#D9381E; transform-origin:0 50%; }
+  #root .endname { position:absolute; left:0; right:0; top:760px; text-align:center; font:150px/1 'KVHeavy'; color:#1A1410; }
+  #root .endinfo { position:absolute; left:0; right:0; top:960px; text-align:center; font:54px/1.5 'KVBold'; color:#1A1410; }
+  #root .stamp { position:absolute; left:50%; top:560px; width:150px; height:150px; margin-left:-75px; border-radius:50%; background:#D9381E; color:#F6F0E6; font:56px/150px 'KVHeavy'; text-align:center; }
+</style>
+<div id="root" data-composition-id="shop" data-width="1080" data-height="1920">
+  <div class="layer" id="sA">
+    <div class="layer" id="sAbg"><video id="v-alley" class="clip" src="assets/video/alley.mp4" muted playsinline data-start="0" data-duration="4.7" data-track-index="1"></video></div>
+    <div class="shade"></div>
+    <div class="kick" id="a-kick">东门老巷 12 号 · 开了 20 年</div>
+    <div class="title" id="a-title">巷尾牛肉面</div>
+    <div class="sub" id="a-sub">一大碗 <b id="a-price">28 元</b></div>
+  </div>
+  <div class="layer" id="sB">
+    <div class="layer" id="camB"><video id="v-noodle" class="clip" src="assets/video/noodle.mp4" muted playsinline data-start="3.9" data-duration="5.4" data-track-index="2"></video></div>
+    <div class="card" id="b-card">每天卖出<span class="num" id="b-num">0</span>碗</div>
+  </div>
+  <div class="layer paper" id="sC">
+    <div class="li" id="c1" style="top:520px">早上 7 点开门<small>卖完 600 碗就收</small></div>
+    <div class="rule" id="r1" style="top:760px"></div>
+    <div class="li" id="c2" style="top:840px">现拉面 · 熬骨汤<small>汤底每天凌晨 3 点开始熬</small></div>
+    <div class="rule" id="r2" style="top:1080px"></div>
+    <div class="li" id="c3" style="top:1160px">堂食 / 外卖都行<small>美团、饿了么搜“巷尾牛肉面”</small></div>
+  </div>
+  <div class="layer paper" id="sD">
+    <div class="stamp" id="d-stamp">面</div>
+    <div class="endname" id="d-name">巷尾牛肉面</div>
+    <div class="endinfo" id="d-info">东门老巷 12 号<br>每天 7:00 – 14:00</div>
+  </div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root: '[data-composition-id="shop"]' });
+  const B = M.beat;
+  // ① 巷子：画面慢推；小字模糊显现 → 店名逐字升起 → 价格打荧光笔
+  M.kenburns('#sAbg', 0, 4.6, { scale: 1 }, { scale: 1.08 });
+  M.enter('#a-kick', B(1), 'blur');
+  M.enter(M.chars('#a-title', { mask: true }), B(2), 'rise');
+  M.enter('#a-sub', B(4), 'slide');
+  M.marker('#a-price', B(5), { color: '#F2C14E', height: 0.62 });
+  // ② 从灯笼那里圆形展开到面条特写；两个标注跟着画面一起推；底部卡片数字滚动
+  M.cross('#sA', '#sB', B(8), 'iris', { at: [540, 720] });
+  M.kenburns('#camB', B(8), 5, { scale: 1.0 }, { scale: 1.12, x: -30, y: -60 });
+  M.callout('#camB', B(10), { at: [760, 1020], to: [-170, -330], label: '手工现拉', size: 52 });
+  M.callout('#camB', B(12), { at: [640, 1380], to: [150, -150], label: '牛骨汤熬 8 小时', size: 52 });
+  M.enter('#b-card', B(13), 'slide');
+  M.count('#b-num', B(13) + 0.2, 1.4, 0, 600, { ease: 'power3.out' });
+  // ③ 甩到信息页：三条逐条进来，分隔线划出
+  M.cross('#sB', '#sC', B(18), 'whip');
+  M.drift('#sC', B(18.5), B(24) - B(18.5), { y: -40, scale: 1.05 });   // 信息页慢慢推近，不静止
+  M.enter(['#c1', '#c2', '#c3'], B(18.5), 'slide', { each: 0.12 });
+  M.enter(['#r1', '#r2'], B(19), 'wipe', { each: 0.12 });
+  // ④ 扎进落版：印章压下、店名落定、地址划出，停 2 秒以上
+  M.cross('#sC', '#sD', B(24), 'zoom', { at: [540, 900] });
+  M.enter('#d-stamp', B(24.6), 'slam');
+  M.enter('#d-name', B(25), 'settle');
+  M.enter('#d-info', B(26), 'wipe');
+  M.done('shop');
+})();
+</script>
+</template>

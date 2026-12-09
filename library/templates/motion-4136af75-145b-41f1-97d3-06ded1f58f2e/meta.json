@@ -1,0 +1,17 @@
+{
+ "id": "motion-4136af75-145b-41f1-97d3-06ded1f58f2e",
+ "name": "Google Search (AI upgrade) — At #GoogleIO last month,…",
+ "summary": "让一个熟悉的搜索框逐渐容纳完整问题。文字变多时，界面用空间增长来回应。",
+ "style": "Ample white negative space, a subtly shadowed capsule and four-color edge light",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A search box for fuller intent",
+  "summary": "Expand a short search bar into a multiline question field, expressing a shift from keywords to complete intent."
+ },
+ "width": 750,
+ "height": 420,
+ "editable": false
+}

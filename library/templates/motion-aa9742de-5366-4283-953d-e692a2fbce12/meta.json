@@ -1,0 +1,17 @@
+{
+ "id": "motion-aa9742de-5366-4283-953d-e692a2fbce12",
+ "name": "Computer 上线 Automations",
+ "summary": "把自动化拆成两个看得懂的故事：外部事件触发一次，时间计划再触发一次；每个故事都交代条件、执行过程和结果。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Automate anything",
+  "summary": "Separate event triggers and scheduled triggers into two complete examples, each with condition → execution → output."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

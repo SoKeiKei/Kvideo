@@ -1,0 +1,17 @@
+{
+ "id": "motion-60243f44-70ea-4715-b987-e10ee543887c",
+ "name": "Manus Agents — your personal Manus, now inside your…",
+ "summary": "让助手待在用户熟悉的聊天里。先通过对话建立关系，再发送参考素材、接收成果，并短暂走出聊天窗口看完整结果。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Chat-to-generated result",
+  "summary": "Keep the assistant within the original chat container and return a result card after assets are sent"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

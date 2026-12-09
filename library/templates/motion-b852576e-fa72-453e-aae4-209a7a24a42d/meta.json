@@ -1,0 +1,17 @@
+{
+ "id": "motion-b852576e-fa72-453e-aae4-209a7a24a42d",
+ "name": "Introducing Loops",
+ "summary": "把工作流画成闭合轨道。光点逐个激活动作节点，多个环路再组成系统，最后收束为产品标志。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Linear — Loops",
+  "summary": "A glowing point activates action labels sequentially along a loop; each complete loop represents one workflow."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

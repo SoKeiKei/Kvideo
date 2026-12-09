@@ -1,0 +1,17 @@
+{
+ "id": "motion-68d80741-c336-41ca-848e-7e6103e021e6",
+ "name": "图标动效 · 10.3 秒",
+ "summary": "围绕同一个中心把符号连续改形，靠凹口、孔洞和分块改变含义，而不是让不同图标逐个淡入。",
+ "style": "Rounded vector forms as the subject, with clear negative space and no reliance on body text",
+ "uses": "Brand promotion",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "Continuous symbol morphing",
+  "summary": "Continuously reshape symbols around one center, changing meaning through notches, holes and subdivisions rather than fading separate icons in one by one."
+ },
+ "width": 1080,
+ "height": 1350,
+ "editable": false
+}

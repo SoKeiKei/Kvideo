@@ -1,0 +1,17 @@
+{
+ "id": "motion-65aa721c-db2c-49e1-a84f-1917cd0d1c1e",
+ "name": "GLM-5V-Turbo — vision coding model",
+ "summary": "保持输入材料和生成结果同时可见，让草图、图片和录屏分别证明不同的视觉输入能力。",
+ "style": "Monospace status labels and code, italic sans-serif messages and a fine grid on black",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Z.ai — Sketch = Code",
+  "summary": "Keep input materials and generated results visible together, using sketches, images and screen recordings to demonstrate distinct visual-input capabilities."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

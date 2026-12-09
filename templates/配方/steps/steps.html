@@ -1,0 +1,164 @@
+<html data-composition-variables='[
+  {"id":"bgVideo","type":"string","label":"背景视频（assets 下）；和 bgImage 二选一，都空 = 透明叠加层","default":"assets/video/bg.mp4"},
+  {"id":"bgImage","type":"string","label":"背景图片（assets 下）；用视频就留空","default":""},
+  {"id":"title","type":"string","label":"标题（4–12 字）","default":"挑保温杯 看三处"},
+  {"id":"items","type":"string","label":"步骤，| 分隔（2–5 条，每条 2–8 字）；冒号后面是一句小字说明，可不写","default":"看内胆：有没有焊点|拧杯盖：拧三圈不松|倒热水：一小时摸外壁"},
+  {"id":"every","type":"number","label":"每条之间隔几拍（不填 at 时用；带小字说明的至少 4 拍，读得完）","default":4},
+  {"id":"at","type":"string","label":"每条出现的秒数，逗号隔开，对着口播填（空 = 按 every）","default":""},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"accent","type":"color","label":"强调色（序号、进度线、当前这条的标记）","default":"#E8B04B"},
+  {"id":"ink","type":"color","label":"字色","default":"#FFFFFF"},
+  {"id":"shade","type":"number","label":"背景压暗（0–0.85）","default":0.48}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .sp-bg { position:absolute; inset:0; overflow:hidden; }
+  #root .sp-bg video, #root .sp-bg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .sp-shade { position:absolute; inset:0; }
+  #root .sp-title { position:absolute; font-family:'KVHeavy'; line-height:1.1; white-space:nowrap; }
+  #root .sp-tbar { position:absolute; left:0; border-radius:4px; transform-origin:0 50%; }
+  #root .sp-rail { position:absolute; border-radius:3px; background:rgba(255,255,255,.22); }
+  #root .sp-fill { position:absolute; left:0; top:0; right:0; border-radius:3px; transform-origin:50% 0; }
+  #root .sp-item { position:absolute; display:flex; align-items:flex-start; }
+  #root .sp-node { position:absolute; border-radius:50%; box-sizing:border-box; }
+  #root .sp-num { font-family:'KVHeavy'; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  #root .sp-txt { font-family:'KVHeavy'; line-height:1.1; white-space:nowrap; }
+  #root .sp-note { font-family:'KVBold'; line-height:1.2; white-space:nowrap; opacity:.78; margin-top:.35em; }
+</style>
+<div id="root" data-composition-id="steps" data-width="1920" data-height="1080">
+  <div class="sp-bg" id="sp-bg">
+    <video id="sp-video" class="clip" src="assets/video/bg.mp4" data-var-src="bgVideo" muted playsinline data-start="0" data-track-index="1"></video>
+    <img id="sp-image" src="" data-var-src="bgImage" alt="">
+  </div>
+  <div class="sp-shade" id="sp-shade"></div>
+  <div class="sp-title" id="sp-title"><i class="sp-tbar" id="sp-tbar"></i><span id="sp-ttext"></span></div>
+  <div class="sp-rail" id="sp-rail"><i class="sp-fill" id="sp-fill"></i></div>
+  <div id="sp-list"></div>
+</div>
+<script>
+(function () {
+  // 配方：步骤清单（见同目录 README）。教程、“三个方法”“四步搞定”这类一条条说的段落。
+  // 第 0.5 拍标题划出 → 每隔 every 拍来一条：进度线长到这一条、圆点亮起、序号压下、字逐字升起、小字说明跟上，
+  // 上一条变暗退到后面 → 最后一条停着，全部列出（结尾状态 = 整张清单，可以直接硬切到下一镜）。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="steps"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: +V.bpm || 120, root });
+  const B = M.beat;
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || B(14);
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+  // 背景
+  const vid = $('#sp-video'), img = $('#sp-image');
+  if (vid && !V.bgVideo) vid.remove();
+  if (V.bgImage) img.src = V.bgImage; else img.remove();
+  const hasBg = !!(V.bgVideo || V.bgImage);
+  const sh = Math.max(0, Math.min(0.9, +V.shade || 0));
+  $('#sp-shade').style.background = portrait
+    ? `linear-gradient(180deg, rgba(0,0,0,${sh * 0.8}) 0%, rgba(0,0,0,${sh}) 30%, rgba(0,0,0,${sh}) 75%, rgba(0,0,0,${sh * 0.7}) 100%)`
+    : `linear-gradient(90deg, rgba(0,0,0,${sh + 0.1}) 0%, rgba(0,0,0,${sh}) 50%, rgba(0,0,0,${sh * 0.35}) 100%)`;
+  if (hasBg) M.drift('#sp-bg', 0, D, { scale: 1.07 });
+
+  // 条目
+  const items = String(V.items || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 5).map((s) => {
+    const m = s.split(/[:：]/); return { t: m[0].trim(), n: m.slice(1).join('：').trim() };
+  });
+  const n = Math.max(1, items.length);
+  const hasNote = items.some((it) => it.n);
+
+  // 尺寸：竖屏条目字约画宽 1/11；条目间距按条数摊开
+  const U = portrait ? W : H * 1.15;
+  const longest = Math.max(1, ...items.map((it) => [...it.t].length));
+  const x0 = Math.round(portrait ? W * 0.08 : W * 0.075);
+  const nodeX = x0;                                   // 进度线所在的 x
+  const textX = x0 + Math.round(U * 0.22);
+  let tsz = Math.round(U * (portrait ? 0.112 : 0.074));
+  const availW = (portrait ? W * 0.92 : W * 0.6) - textX;
+  if (longest * tsz * 1.02 > availW) tsz = Math.floor(availW / (longest * 1.02));
+  const nsz = Math.round(tsz * 0.62);
+  const nosz = Math.round(tsz * 0.42);
+  // 整张清单在画面里上下居中（竖屏略偏下，给标题留位置）
+  const gap0 = Math.round(tsz * (hasNote ? 2.7 : 1.9));
+  const gap = Math.min(gap0, Math.round((portrait ? H * 0.46 : H * 0.66) / n));
+  const blockH = (n - 1) * gap + Math.round(tsz * (hasNote ? 1.9 : 1.15));
+  const top = Math.max(Math.round(H * (portrait ? 0.3 : 0.3)), Math.round(H * (portrait ? 0.54 : 0.58) - blockH / 2));
+  const ttsz = Math.round(tsz * 0.82);
+
+  const title = $('#sp-title');
+  Object.assign(title.style, { left: x0 + 'px', top: Math.round(top - ttsz * 2.3) + 'px', fontSize: ttsz + 'px', color: V.ink, paddingLeft: '0' });
+  $('#sp-ttext').textContent = V.title || '';
+  Object.assign($('#sp-tbar').style, { top: '110%', width: Math.round(ttsz * 1.6) + 'px', height: Math.max(6, Math.round(ttsz * 0.1)) + 'px', background: V.accent });
+
+  // 进度线：从第一个圆点到最后一个圆点
+  const dot = Math.round(tsz * 0.36);
+  const cy = (i) => top + i * gap + Math.round(tsz * 0.55);
+  const rail = $('#sp-rail');
+  const rw = Math.max(4, Math.round(dot * 0.16));
+  Object.assign(rail.style, { left: Math.round(nodeX + dot / 2 - rw / 2) + 'px', top: cy(0) + 'px', width: rw + 'px', height: Math.max(1, cy(n - 1) - cy(0)) + 'px' });
+  if (n < 2) rail.style.display = 'none';
+  $('#sp-fill').style.background = V.accent;
+  $('#sp-fill').style.height = '100%';
+
+  const list = $('#sp-list');
+  const els = items.map((it, i) => {
+    const node = document.createElement('div'); node.className = 'sp-node';
+    Object.assign(node.style, { left: nodeX + 'px', top: Math.round(cy(i) - dot / 2) + 'px', width: dot + 'px', height: dot + 'px', background: V.accent, boxShadow: `0 0 0 ${Math.round(dot * 0.28)}px rgba(255,255,255,.14)` });
+    const row = document.createElement('div'); row.className = 'sp-item';
+    Object.assign(row.style, { left: Math.round(nodeX + dot + U * 0.04) + 'px', top: top + i * gap + 'px', color: V.ink });
+    const num = document.createElement('div'); num.className = 'sp-num';
+    Object.assign(num.style, { fontSize: nsz + 'px', color: V.accent, width: Math.round(textX - (nodeX + dot + U * 0.04)) + 'px', paddingTop: Math.round(tsz * 0.2) + 'px' });
+    num.textContent = String(i + 1).padStart(2, '0');
+    const col = document.createElement('div');
+    const txt = document.createElement('div'); txt.className = 'sp-txt'; txt.style.fontSize = tsz + 'px'; txt.textContent = it.t;
+    col.appendChild(txt);
+    let note = null;
+    if (it.n) { note = document.createElement('div'); note.className = 'sp-note'; note.style.fontSize = nosz + 'px'; note.innerHTML = esc(it.n); col.appendChild(note); }
+    row.appendChild(num); row.appendChild(col);
+    list.appendChild(node); list.appendChild(row);
+    return { node, row, num, txt, note };
+  });
+
+  // 时间：填了 at 就按口播，否则第 2 拍起每 every 拍一条
+  const ats = String(V.at || '').split(',').map((x) => parseFloat(x)).filter((x) => !isNaN(x));
+  const ev = Math.max(1, +V.every || 4);
+  const tItem = (i) => (ats[i] !== undefined ? ats[i] : B(2 + i * ev));
+
+  // ① 标题
+  M.enter('#sp-ttext', B(0.5), 'wipe');
+  M.enter('#sp-tbar', B(0.5) + 0.15, 'wipe', { dur: 0.4 });
+  // 进度线底槽淡入，填充一段段长
+  if (n > 1) {
+    M.enter(rail, B(1), 'fade', { dur: 0.4 });
+    gsap.set('#sp-fill', { scaleY: 0 });
+  }
+  // ② 每一条
+  els.forEach((e, i) => {
+    const t = M.hit(tItem(i));
+    gsap.set(e.row, { opacity: 0 }); tl.set(e.row, { opacity: 1 }, t);   // 没轮到的整条先藏起来（不只是藏在裁切框下面）
+    if (i > 0) tl.to('#sp-fill', { scaleY: i / (n - 1), duration: 0.45, ease: 'power3.inOut' }, t - 0.3);
+    M.enter(e.node, t, 'pop');
+    tl.fromTo(e.node, { boxShadow: `0 0 0 0px ${V.accent}` }, { boxShadow: `0 0 0 ${Math.round(dot * 0.9)}px rgba(0,0,0,0)`, duration: 0.6, ease: 'power2.out', immediateRender: false }, t + 0.05);
+    M.enter(e.num, t + 0.04, 'slam');
+    M.enter(M.chars(e.txt, { mask: true }), t + 0.08, 'rise', { each: 0.035 });
+    if (e.note) M.enter(e.note, t + 0.35, 'slide');
+    // 上一条退到后面：变暗、序号变灰
+    if (i > 0) {
+      const p = els[i - 1];
+      tl.to(p.row, { opacity: 0.42, duration: 0.35, ease: 'power2.out' }, t);
+      tl.to(p.node, { scale: 0.7, duration: 0.35, ease: 'power2.out' }, t);
+    }
+  });
+
+  M.done('steps');
+})();
+</script>
+</template>
+</body>
+</html>

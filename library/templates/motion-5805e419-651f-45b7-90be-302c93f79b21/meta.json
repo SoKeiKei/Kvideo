@@ -1,0 +1,17 @@
+{
+ "id": "motion-5805e419-651f-45b7-90be-302c93f79b21",
+ "name": "Framer 3.0｜品牌与产品发布",
+ "summary": "开场光线引出分支和发布操作，中段放具体编辑结果，后段再把界面语言抽象成玻璃符号。蓝色既是选中状态，也是全片材质线索。",
+ "style": "Blue light on black connects product interfaces with glass symbols; text uses white sans-serif.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A product launch connected by blue light",
+  "summary": "Opening light introduces branching and publishing, the middle shows specific editing results, and the later section abstracts interface language into glass symbols. Blue serves as both selection state and a material motif throughout."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

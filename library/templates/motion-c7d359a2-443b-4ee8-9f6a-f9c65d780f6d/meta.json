@@ -1,0 +1,17 @@
+{
+ "id": "motion-c7d359a2-443b-4ee8-9f6a-f9c65d780f6d",
+ "name": "ChatGPT Desktop — now in preview on Linux",
+ "summary": "沿用一个代码任务，把它整理成可分享的文档，再打开到日常使用的编辑器中。",
+ "style": "White workspace, blue-purple desktop edges, monospace code and documents",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Code becomes a shared document",
+  "summary": "Show the coding task first, then request that the code be organized into a document; open the result to verify cross-application delivery."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

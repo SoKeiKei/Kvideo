@@ -1,0 +1,17 @@
+{
+ "id": "motion-f53dad52-9f20-42c5-b5c3-00743ea475b3",
+ "name": "Jitter Superagents｜产品能力展示",
+ "summary": "把一句操作要求与画布上的变化放在一起：重混模板、排列圆点、偏移轨道，最后扩展到不同尺寸和语言。",
+ "style": "Compact bold headings, template-specific canvas lettering and small tooltips",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Agent-assisted motion editing",
+  "summary": "Pair each instruction with its canvas change: remix a template, arrange dots, offset tracks, then expand into different sizes and languages."
+ },
+ "width": 1152,
+ "height": 720,
+ "editable": false
+}

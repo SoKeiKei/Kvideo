@@ -1,0 +1,17 @@
+{
+ "id": "motion-9cb4728d-4bb7-4b85-bcf9-9abd33006649",
+ "name": "用 AI 创建演示文稿",
+ "summary": "先把主题变成可编辑大纲，再把大纲变成一组完整幻灯片，让两次生成各有清楚结果。",
+ "style": "Sans-serif input and lists, with finished slides carrying their own heading hierarchy in a concentrated portrait layout",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Beautiful.ai — Build your presentation",
+  "summary": "Turn a topic into an editable outline, then the outline into a complete slide set, giving each generation step a clear result."
+ },
+ "width": 720,
+ "height": 1280,
+ "editable": false
+}

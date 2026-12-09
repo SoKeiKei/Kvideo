@@ -1,0 +1,17 @@
+{
+ "id": "motion-d214ebc1-b1cd-4615-8d40-d580632e8f29",
+ "name": "Figma AI Image Editing",
+ "summary": "用三个短例子区分主体调整、删除物体和移除背景。每个例子都完整展示选区、操作和最终结果。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Image editing",
+  "summary": "Present every example as selection → operation → result; highlighting the subject is only an intermediate state."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

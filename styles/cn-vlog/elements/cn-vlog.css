@@ -1,0 +1,203 @@
+/* cn-vlog 探店种草 / 生活 Vlog 默认风格包 · 样式和配色变量
+ * 用法见 elements/README.md。画布 1080×1920（竖屏），所有尺寸按这个画布写。
+ * 配色：在任一祖先元素上写 data-cnv-palette="tomato|matcha|soda"，不写等于 tomato。
+ * 气质：手账 / 拍立得 / 便签。纸、胶带、手写、墨章；软投影，不用粗黑描边和硬投影（那是 cn-promo）。
+ */
+@font-face { font-family: "CNV Hand"; src: url("fonts/ZCOOLKuaiLe-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "CNV Body"; src: url("fonts/LXGWWenKai-Medium-GB.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+
+:root, [data-cnv-palette="tomato"] {
+  --cnv-primary: #F2552C;   /* 主色：定位针、必点章、合计、路线点 */
+  --cnv-deep:    #C43C17;   /* 主色压暗：字边、阴影里的色 */
+  --cnv-marker:  #FFD84D;   /* 荧光笔黄：关键词高亮、胶带、星星 */
+  --cnv-second:  #2E9E6A;   /* 第二色：勾选、营业中、路线终点 */
+  --cnv-paper:   #FFFBF3;   /* 纸白：卡片、拍立得边 */
+  --cnv-page:    #FFF4E2;   /* 手账页底（只在拼贴段用，不铺满全片） */
+  --cnv-ink:     #2B1D14;   /* 暖墨色：正文、描边 */
+  --cnv-meh:     #55697B;   /* 踩雷章：灰蓝，三套共用 */
+  --cnv-date:    #FF8A1F;   /* 相机日期戳橙，三套共用 */
+}
+[data-cnv-palette="matcha"] {
+  --cnv-primary: #3A9A5B; --cnv-deep: #24713F; --cnv-marker: #FFE36A; --cnv-second: #F07A35; --cnv-page: #FBF5E6;
+}
+[data-cnv-palette="soda"] {
+  --cnv-primary: #2F7BF5; --cnv-deep: #1B57C4; --cnv-marker: #FFE14D; --cnv-second: #FF6A8E; --cnv-page: #F4F7FF;
+}
+
+/* ---------- 通用 ---------- */
+.cnv-hand { font-family: "CNV Hand", sans-serif; }
+.cnv-body { font-family: "CNV Body", serif; font-weight: 500; }
+.cnv-ch { display: inline-block; }
+/* 软纸影：卡片、照片统一用这一种 */
+.cnv-soft { box-shadow: 0 14px 30px rgba(43, 29, 20, .30), 0 2px 6px rgba(43, 29, 20, .18); }
+
+/* ---------- 手账页底（拼贴段、结尾） ---------- */
+.cnv-page { position: absolute; inset: 0; overflow: hidden; background-color: var(--cnv-page);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--cnv-primary) 13%, transparent) 2px, transparent 2px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cnv-primary) 13%, transparent) 2px, transparent 2px);
+  background-size: 60px 60px; background-position: 30px 12px; }
+.cnv-page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 96px; width: 3px; background: color-mix(in srgb, var(--cnv-primary) 45%, transparent); }
+.cnv-page::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 45%, transparent 55%, rgba(150, 90, 40, .16) 100%); }
+
+/* ---------- 主字幕 ---------- */
+.cnv-caps { position: absolute; inset: 0; }
+.cnv-cap { position: absolute; left: 40px; right: 40px; top: 1210px; text-align: center; opacity: 0; }
+.cnv-cap .cnv-cap-line { display: inline-block; font-family: "CNV Body", serif; font-weight: 500; font-size: 70px; line-height: 1.2;
+  color: #FFFFFF; -webkit-text-stroke: 10px var(--cnv-ink); paint-order: stroke fill; white-space: nowrap;
+  text-shadow: 0 5px 16px rgba(30, 15, 5, .45); }
+/* 关键词：荧光笔从左往右划过，墨色字 */
+.cnv-cap .cnv-kw { position: relative; display: inline-block; margin: 0 4px; padding: 0 10px; color: var(--cnv-ink);
+  -webkit-text-stroke: 0; text-shadow: none; isolation: isolate; }
+.cnv-cap .cnv-kw > i { position: absolute; left: -2px; right: -2px; top: 10%; bottom: 2%; z-index: -1; background: var(--cnv-marker);
+  border-radius: 10px 22px 12px 26px; transform-origin: 0 50%; box-shadow: 0 4px 12px rgba(30, 15, 5, .25); }
+/* 括号小字：画外音、吐槽（cue 里写 note） */
+.cnv-cap .cnv-cap-note { display: block; margin-top: 6px; font-family: "CNV Hand", sans-serif; font-size: 52px; line-height: 1.1;
+  color: var(--cnv-marker); -webkit-text-stroke: 8px var(--cnv-ink); paint-order: stroke fill; white-space: nowrap; }
+
+/* ---------- 手写标题（开场钩子、段落名） ---------- */
+.cnv-htitle { position: absolute; left: 0; width: 1080px; top: 230px; text-align: center; transform-origin: 50% 0%; }
+.cnv-htitle .cnv-htitle-line { display: block; font-family: "CNV Hand", sans-serif; font-size: 128px; line-height: 1.12; white-space: nowrap;
+  color: #FFFFFF; -webkit-text-stroke: 13px var(--cnv-ink); paint-order: stroke fill; text-shadow: 0 8px 22px rgba(30, 15, 5, .45); }
+.cnv-htitle .cnv-htitle-line.small { font-size: 72px; -webkit-text-stroke: 9px var(--cnv-ink); }
+.cnv-htitle em { font-style: normal; color: var(--cnv-marker); }
+.cnv-htitle .cnv-uline { display: block; width: 560px; height: 54px; margin: -8px auto 0; overflow: visible; }
+
+/* ---------- 地点定位标签 ---------- */
+.cnv-loc { position: absolute; width: 860px; }
+.cnv-loc .cnv-loc-pin { position: absolute; left: -14px; top: -38px; width: 120px; height: 150px; z-index: 2; transform-origin: 50% 100%; }
+.cnv-loc .cnv-loc-pin svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(43, 29, 20, .35)); }
+.cnv-loc .cnv-loc-card { position: relative; margin-left: 40px; padding: 26px 36px 30px 92px; background: var(--cnv-paper); border-radius: 28px;
+  box-shadow: 0 14px 30px rgba(43, 29, 20, .30), 0 2px 6px rgba(43, 29, 20, .18); }
+.cnv-loc .cnv-loc-name { font-family: "CNV Hand", sans-serif; font-size: 78px; line-height: 1.05; color: var(--cnv-ink); white-space: nowrap; }
+.cnv-loc .cnv-loc-addr { margin-top: 10px; font-family: "CNV Body", serif; font-weight: 500; font-size: 38px; line-height: 1.2; color: color-mix(in srgb, var(--cnv-ink) 72%, transparent); white-space: nowrap; }
+.cnv-loc .cnv-loc-meta { margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
+.cnv-chip { display: inline-block; padding: 6px 22px 10px; border-radius: 40px; background: var(--cnv-primary); color: #FFFFFF;
+  font-family: "CNV Body", serif; font-weight: 500; font-size: 38px; line-height: 1.15; white-space: nowrap; }
+.cnv-chip.alt { background: var(--cnv-marker); color: var(--cnv-ink); }
+.cnv-chip.ok { background: var(--cnv-second); }
+.cnv-chip.line { background: transparent; color: var(--cnv-ink); box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--cnv-ink) 35%, transparent); }
+
+/* 和纸胶带：半透明、两端锯齿 */
+.cnv-tape { position: absolute; width: 210px; height: 62px; background: color-mix(in srgb, var(--cnv-marker) 78%, transparent);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 12px, transparent 12px 24px);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 9%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 91%, 4% 100%, 0 92%);
+  transform-origin: 50% 50%; }
+.cnv-tape.pink { background-color: color-mix(in srgb, var(--cnv-second) 55%, transparent); }
+.cnv-tape.pri { background-color: color-mix(in srgb, var(--cnv-primary) 62%, transparent); }
+
+/* ---------- 时间 / 路线小条 ---------- */
+.cnv-route { position: absolute; left: 50%; top: 196px; display: flex; align-items: center; gap: 0; padding: 16px 34px 20px;
+  background: color-mix(in srgb, var(--cnv-paper) 94%, transparent); border-radius: 60px; white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(43, 29, 20, .28); transform-origin: 50% 50%; }
+.cnv-route .cnv-rt-node { display: flex; align-items: center; gap: 12px; font-family: "CNV Body", serif; font-weight: 500; font-size: 38px; line-height: 1.1; color: var(--cnv-ink); }
+.cnv-route .cnv-rt-node b { font-family: "CNV Hand", sans-serif; font-weight: 400; color: var(--cnv-primary); font-size: 44px; }
+.cnv-route .cnv-rt-node i { display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--cnv-primary); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cnv-primary) 25%, transparent); }
+.cnv-route .cnv-rt-node.end i { background: var(--cnv-second); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cnv-second) 25%, transparent); }
+.cnv-route .cnv-rt-seg { position: relative; width: 74px; height: 6px; margin: 0 14px; transform-origin: 0 50%;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--cnv-ink) 55%, transparent) 0 12px, transparent 12px 22px); }
+
+/* ---------- 菜单 / 价格小票 ---------- */
+.cnv-menu-wrap { position: absolute; filter: drop-shadow(0 16px 22px rgba(43, 29, 20, .32)); }
+.cnv-menu { position: relative; width: 600px; padding: 34px 40px 64px; background-color: var(--cnv-paper);
+  background-image: repeating-linear-gradient(180deg, transparent 0 75px, color-mix(in srgb, var(--cnv-primary) 16%, transparent) 75px 78px);
+  background-position: 0 98px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 44px 22px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 44px 22px repeat-x; }
+.cnv-menu .cnv-menu-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; margin-bottom: 6px;
+  border-bottom: 4px dashed color-mix(in srgb, var(--cnv-ink) 40%, transparent); }
+.cnv-menu .cnv-menu-head b { font-family: "CNV Hand", sans-serif; font-weight: 400; font-size: 64px; line-height: 1.1; color: var(--cnv-ink); }
+.cnv-menu .cnv-menu-head span { font-family: "CNV Body", serif; font-weight: 500; font-size: 32px; color: color-mix(in srgb, var(--cnv-ink) 60%, transparent); }
+.cnv-menu .cnv-menu-row { position: relative; display: flex; align-items: baseline; gap: 12px; height: 78px; padding-left: 58px; }
+.cnv-menu .cnv-menu-row .n { font-family: "CNV Body", serif; font-weight: 500; font-size: 44px; color: var(--cnv-ink); white-space: nowrap; }
+.cnv-menu .cnv-menu-row .d { flex: 1; border-bottom: 5px dotted color-mix(in srgb, var(--cnv-ink) 30%, transparent); transform: translateY(-10px); }
+.cnv-menu .cnv-menu-row .p { font-family: "CNV Hand", sans-serif; font-size: 50px; color: var(--cnv-ink); white-space: nowrap; }
+.cnv-menu .cnv-menu-row svg.tick { position: absolute; left: 0; top: 14px; width: 46px; height: 46px; overflow: visible; }
+.cnv-menu .cnv-menu-total { position: relative; display: flex; justify-content: flex-end; align-items: baseline; gap: 16px; margin-top: 14px; padding-top: 12px;
+  border-top: 4px dashed color-mix(in srgb, var(--cnv-ink) 40%, transparent); }
+.cnv-menu .cnv-menu-total span { font-family: "CNV Body", serif; font-weight: 500; font-size: 38px; color: var(--cnv-ink); }
+.cnv-menu .cnv-menu-total b { position: relative; font-family: "CNV Hand", sans-serif; font-weight: 400; font-size: 84px; line-height: 1; color: var(--cnv-deep); isolation: isolate; padding: 0 8px; }
+.cnv-menu .cnv-menu-total b > i { position: absolute; left: -4px; right: -4px; top: 48%; bottom: -2%; z-index: -1; background: var(--cnv-marker); border-radius: 8px 18px 10px 20px; transform-origin: 0 50%; }
+.cnv-menu .cnv-menu-note { position: absolute; left: 40px; bottom: 36px; font-family: "CNV Body", serif; font-weight: 500; font-size: 30px; color: color-mix(in srgb, var(--cnv-ink) 55%, transparent); }
+
+/* ---------- 墨章：必点 / 踩雷 ---------- */
+.cnv-stamp { position: absolute; width: 270px; height: 270px; border-radius: 50%; color: var(--cnv-primary);
+  border: 10px solid currentColor; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: color-mix(in srgb, var(--cnv-paper) 82%, transparent); box-shadow: 0 6px 16px rgba(43, 29, 20, .25); }
+.cnv-stamp::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; border: 3px solid currentColor; }
+.cnv-stamp b { font-family: "CNV Hand", sans-serif; font-weight: 400; font-size: 104px; line-height: .95; letter-spacing: 2px; }
+.cnv-stamp small { margin-top: 6px; font-family: "CNV Body", serif; font-weight: 500; font-size: 28px; letter-spacing: 4px; }
+.cnv-stamp small { color: var(--cnv-deep); }
+.cnv-stamp.meh { color: var(--cnv-meh); }
+.cnv-stamp.meh small { color: #3B4C5B; }
+.cnv-stamp.ok small { color: color-mix(in srgb, var(--cnv-second) 70%, #000); }
+.cnv-stamp.ok { color: var(--cnv-second); }
+/* 盖章时溅开的一圈墨 */
+.cnv-stamp .cnv-stamp-ring { position: absolute; inset: -10px; border-radius: 50%; border: 6px solid currentColor; opacity: 0; }
+
+/* ---------- 评分星 ---------- */
+.cnv-stars { position: absolute; display: inline-flex; align-items: center; gap: 4px; padding: 12px 30px 14px 22px; border-radius: 60px;
+  background: var(--cnv-paper); box-shadow: 0 10px 24px rgba(43, 29, 20, .28); white-space: nowrap; }
+.cnv-stars svg { width: 70px; height: 70px; overflow: visible; }
+.cnv-stars .cnv-star-fill { fill: var(--cnv-marker); }
+.cnv-stars .cnv-star-line { fill: none; stroke: var(--cnv-ink); stroke-width: 5; stroke-linejoin: round; }
+.cnv-stars .cnv-score { margin-left: 14px; font-family: "CNV Hand", sans-serif; font-size: 64px; line-height: 1; color: var(--cnv-ink); }
+.cnv-stars .cnv-score small { font-size: 36px; color: color-mix(in srgb, var(--cnv-ink) 60%, transparent); }
+
+/* ---------- 手写批注：箭头、圈、波浪线、热气、闪光 ---------- */
+.cnv-scrib { position: absolute; overflow: visible; }
+.cnv-scrib svg { position: absolute; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 3px 5px rgba(30, 15, 5, .45)); }
+.cnv-scrib path, .cnv-scrib ellipse { fill: none; stroke: var(--cnv-scrib, #FFFFFF); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.cnv-scrib.marker path, .cnv-scrib.marker ellipse { stroke: var(--cnv-marker); }
+.cnv-scrib.pri path, .cnv-scrib.pri ellipse { stroke: var(--cnv-primary); }
+.cnv-scrib.ink path, .cnv-scrib.ink ellipse { stroke: var(--cnv-ink); }
+.cnv-scrib .cnv-scrib-note { position: absolute; white-space: nowrap; font-family: "CNV Hand", sans-serif; font-size: 66px; line-height: 1.1;
+  color: #FFFFFF; -webkit-text-stroke: 9px var(--cnv-ink); paint-order: stroke fill; text-shadow: 0 5px 14px rgba(30, 15, 5, .4); }
+.cnv-scrib .cnv-scrib-note.marker { color: var(--cnv-marker); }
+.cnv-scrib.ink .cnv-scrib-note { color: var(--cnv-ink); -webkit-text-stroke: 0; text-shadow: none; }
+
+/* ---------- 拍立得照片卡 ---------- */
+.cnv-pol { position: absolute; width: var(--cnv-pol-w, 520px); padding: var(--cnv-pol-pad, 26px) var(--cnv-pol-pad, 26px) var(--cnv-pol-bottom, 120px);
+  background: #FFFEFA; border-radius: 6px; box-shadow: 0 18px 40px rgba(43, 29, 20, .34), 0 3px 8px rgba(43, 29, 20, .2); }
+.cnv-pol .cnv-pol-photo { position: relative; width: 100%; height: var(--cnv-pol-h, 600px); overflow: hidden; background: #2B1D14; }
+.cnv-pol .cnv-pol-photo > img, .cnv-pol .cnv-pol-photo > video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 显影：一层奶白从不透明退到透明 */
+.cnv-pol .cnv-pol-dev { position: absolute; inset: 0; background: #FFF8EC; opacity: 0; }
+.cnv-pol .cnv-pol-cap { position: absolute; left: 0; right: 0; bottom: 0; height: var(--cnv-pol-bottom, 120px); display: flex; align-items: center; justify-content: center;
+  font-family: "CNV Hand", sans-serif; font-size: var(--cnv-pol-cap, 58px); line-height: 1; color: var(--cnv-ink); white-space: nowrap; }
+.cnv-pol .cnv-tape { z-index: 3; }
+
+/* 相机日期戳（橙色数字） */
+.cnv-date { position: absolute; font-family: "CNV Body", serif; font-weight: 500; font-size: 46px; letter-spacing: 3px; line-height: 1; white-space: nowrap;
+  color: var(--cnv-date); text-shadow: 0 0 2px #FFB15C, 0 0 10px rgba(255, 110, 0, .7); }
+
+/* 全屏镜头的“拍立得框”：镜头层在 1 倍时框在画外，缩小后露出来（定格成照片、照片飞入展开都用它） */
+.cnv-pframe { position: absolute; left: -64px; top: -64px; right: -64px; bottom: -300px; background: #FFFEFA; border-radius: 10px;
+  box-shadow: 0 30px 70px rgba(43, 29, 20, .45), 0 6px 14px rgba(43, 29, 20, .25); }
+.cnv-pframe .cnv-pframe-cap { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; display: flex; align-items: center; justify-content: center;
+  font-family: "CNV Hand", sans-serif; font-size: 128px; line-height: 1; color: var(--cnv-ink); white-space: nowrap; }
+
+/* ---------- 结尾：收藏提示 ---------- */
+.cnv-outro { position: absolute; inset: 0; }
+.cnv-outro .cnv-outro-title { position: absolute; left: 0; width: 1080px; top: 200px; text-align: center; font-family: "CNV Hand", sans-serif;
+  font-size: 150px; line-height: 1.05; color: var(--cnv-ink); white-space: nowrap; }
+.cnv-outro .cnv-outro-title em { position: relative; font-style: normal; color: var(--cnv-primary); }
+.cnv-save { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 34px 20px 24px; border-radius: 22px;
+  background: var(--cnv-primary); color: #FFFFFF; font-family: "CNV Hand", sans-serif; font-size: 62px; line-height: 1; white-space: nowrap;
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--cnv-deep) 45%, transparent); }
+.cnv-save svg { width: 64px; height: 64px; }
+
+/* ---------- 转场遮罩 ---------- */
+.cnv-flash { position: absolute; inset: 0; background: #FFFDF6; opacity: 0; }
+.cnv-shutter { position: absolute; inset: 0; pointer-events: none; }
+.cnv-shutter i { position: absolute; left: 0; width: 1080px; height: 980px; background: #17100B; }
+.cnv-shutter i:nth-child(1) { top: -980px; } .cnv-shutter i:nth-child(2) { top: 1920px; }
+/* 撕纸：上下两条撕边的整张纸，从下往上扫过（平时停在画面下方） */
+.cnv-tear { position: absolute; left: -40px; top: 1980px; width: 1160px; height: 2500px; pointer-events: none; filter: drop-shadow(0 -14px 22px rgba(43, 29, 20, .35)) drop-shadow(0 14px 22px rgba(43, 29, 20, .35)); }
+.cnv-tear .cnv-tear-paper { position: absolute; inset: 0; background-color: var(--cnv-page);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--cnv-primary) 13%, transparent) 2px, transparent 2px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cnv-primary) 13%, transparent) 2px, transparent 2px);
+  background-size: 60px 60px;
+  clip-path: polygon(0% 2.4%, 4% 1.2%, 9% 2.8%, 14% 0.9%, 19% 2.2%, 25% 0.6%, 31% 2.5%, 36% 1.1%, 42% 2.9%, 48% 0.8%, 53% 2.3%, 59% 1.0%, 65% 2.7%, 70% 0.7%, 76% 2.1%, 82% 0.9%, 87% 2.6%, 93% 1.0%, 100% 2.2%,
+    100% 97.8%, 95% 99.1%, 90% 97.4%, 84% 99.3%, 78% 97.7%, 72% 99.4%, 66% 97.5%, 61% 99.0%, 55% 97.2%, 49% 99.3%, 43% 97.8%, 37% 99.2%, 31% 97.4%, 25% 99.1%, 19% 97.6%, 13% 99.4%, 7% 97.7%, 0% 99.0%); }

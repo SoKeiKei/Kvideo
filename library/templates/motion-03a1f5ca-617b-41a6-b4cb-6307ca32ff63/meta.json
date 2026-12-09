@@ -1,0 +1,17 @@
+{
+ "id": "motion-03a1f5ca-617b-41a6-b4cb-6307ca32ff63",
+ "name": "Perplexity Computer now works in email",
+ "summary": "把邮件作为任务入口，也作为结果出口。一次发送开启工作，一次回复带回可打开的文件。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Computer works wherever you do",
+  "summary": "Trigger the task by email and return results to the same thread; attachments are input dependencies."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

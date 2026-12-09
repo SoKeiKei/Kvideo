@@ -1,0 +1,17 @@
+{
+ "id": "motion-6a90052f-c0f7-4a05-9a21-0a84a341af46",
+ "name": "Emergent｜移动应用发布",
+ "summary": "前几秒只交代应用如何产生，后面把时间留给实际使用。通过一次连贯的手机操作，说明生成的并非一张静态页面。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Generated budget app walkthrough",
+  "summary": "Follow a short building section with a longer phone interaction to demonstrate the result's usability"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

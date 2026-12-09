@@ -1,0 +1,33 @@
+{
+ "id": "motion-1e48dea5-903d-48f6-b10e-99a70f1c183d",
+ "name": "Magic Share",
+ "summary": "同一份工作在桌面、平板与手机之间流动；把文档、图表和协作者保留在转场中，最后收成品牌纸飞机。",
+ "style": "Simple sans-serif interfaces, with avatars and window titles more prominent than body text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Collaboration across devices",
+  "summary": "Move the same work among desktop, tablet and phone, carrying documents, charts and collaborators through transitions before condensing into a branded paper plane."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/ASSETS.txt",
+  "assets/GSAP-LICENSE.txt",
+  "assets/fonts/Inter-400.woff2",
+  "assets/fonts/Inter-700.woff2",
+  "assets/fonts/Inter-OFL.txt",
+  "assets/gsap.min.js",
+  "assets/lfs/original-audio.m4a",
+  "assets/magic-share.js",
+  "assets/ui.js",
+  "assets/vendor/THREE-LICENSE.txt",
+  "assets/vendor/three.core.js",
+  "assets/vendor/three.module.js",
+  "compositions/catalog-scene.html",
+  "index.html"
+ ]
+}

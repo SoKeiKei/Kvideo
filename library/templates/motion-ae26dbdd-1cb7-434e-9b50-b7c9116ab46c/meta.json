@@ -1,0 +1,17 @@
+{
+ "id": "motion-ae26dbdd-1cb7-434e-9b50-b7c9116ab46c",
+ "name": "AI Mode Home Services",
+ "summary": "让一句带条件的请求变成一组可以联系的服务结果。手机始终居中，重点在内容推进与列表滚动。",
+ "style": "White phone, diagonal pastel background and service result list",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Search for available services",
+  "summary": "The question includes a task and time constraints, and results address each constraint in turn."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

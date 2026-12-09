@@ -1,0 +1,17 @@
+{
+ "id": "motion-a653c6bb-3e85-420c-8b4a-3353b8fd8fbf",
+ "name": "Pond｜系统发布",
+ "summary": "用花园与蜂群比喻计算系统：大字给主张，彩色微型进程块在周围持续活动。",
+ "style": "Italic serif main words with tiny monospace system labels; use square-cornered color blocks",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Butterfly — Pond",
+  "summary": "Use a garden and bee swarm as metaphors for computing: large text states the message while tiny colored process blocks remain active around it."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

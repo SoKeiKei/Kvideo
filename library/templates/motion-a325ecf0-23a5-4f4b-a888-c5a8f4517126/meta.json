@@ -1,0 +1,17 @@
+{
+ "id": "motion-a325ecf0-23a5-4f4b-a888-c5a8f4517126",
+ "name": "Notion AI 大升级（Agents 等）",
+ "summary": "先展示代理完成任务，再交代模型与订阅如何配置。能力和使用方式分成三段，依次回答不同问题。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Notion — Your agents. Now doing more.",
+  "summary": "The capability showcase has three sections: execution, model switching and connecting an existing subscription."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

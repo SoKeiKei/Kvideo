@@ -1,0 +1,173 @@
+<html data-composition-variables='[
+  {"id":"phrases","type":"string","label":"每句用 | 分开；句内“小字/大字”；[ ] 里是强调字（第二拍打上色带）","default":"做一条片/要多久|[一杯咖啡]"},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120,"min":60,"max":200},
+  {"id":"beatsEach","type":"number","label":"每句占几拍","default":2,"min":1,"max":8},
+  {"id":"layouts","type":"string","label":"每句版式，逗号分开：fill 满宽 / stack 两行靠左 / invert 反色 / knock 镂空透出视频（要填 plate）；不写自动轮换","default":""},
+  {"id":"plate","type":"string","label":"knock 版式透出的视频（assets 下），可空","default":""},
+  {"id":"ground","type":"color","label":"底色","default":"#F2EFE9"},
+  {"id":"ink","type":"color","label":"字色","default":"#111111"},
+  {"id":"accent","type":"color","label":"强调色","default":"#FF5A1F"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .tb-ground { position:absolute; inset:0; }
+  #root .tb-card { position:absolute; inset:0; opacity:0; overflow:hidden; }
+  #root .tb-plate { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .tb-knocksvg { position:absolute; left:0; top:0; }
+  #root .tb-line { position:absolute; white-space:nowrap; line-height:1; font-family:'KVHeavy'; letter-spacing:-0.035em; }
+  #root .tb-kick { position:absolute; white-space:nowrap; line-height:1; font-family:'KVBold'; letter-spacing:0.02em; }
+  #root .tb-ch { display:inline-block; position:relative; }
+  #root .tb-mask { display:inline-block; overflow:hidden; vertical-align:top; padding:0.08em 0 0.04em; margin:-0.08em 0 -0.04em; }
+  #root .tb-acc { position:relative; display:inline-block; }
+  #root .tb-band { position:absolute; left:-0.05em; right:-0.05em; top:0.04em; bottom:-0.02em; transform-origin:0 50%; }
+</style>
+<div id="root" data-composition-id="type-beat" data-width="1920" data-height="1080">
+  <div class="tb-ground"></div>
+  <video id="tb-plate" class="clip tb-plate" src="assets/video/plate.mp4" data-var-src="plate" muted playsinline data-start="0" data-track-index="1"></video>
+  <div class="tb-stage"></div>
+</div>
+<script>
+(function () {
+  // 配方：大字卡点（见同目录 README）。每句占 beatsEach 拍，到拍硬切；
+  // 落定后大字完全静止。句内第二拍“再打一下”：强调字铺上色带、字反白。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="type-beat"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const beat = 60 / (+V.bpm || 120), each = Math.max(1, Math.round(+V.beatsEach || 2));
+
+  const plateEl = root.querySelector('#tb-plate');
+  const hasPlate = !!(V.plate && plateEl);
+  if (plateEl && !hasPlate) plateEl.style.display = 'none';
+  const phrases = String(V.phrases).split('|').map(s => s.trim()).filter(Boolean);
+  const given = String(V.layouts || '').split(',').map(s => s.trim()).filter(Boolean);
+  const autoSeq = hasPlate ? ['fill', 'knock', 'stack', 'invert'] : ['fill', 'stack', 'invert'];
+  root.querySelector('.tb-ground').style.background = V.ground;
+  const stage = root.querySelector('.tb-stage');
+
+  function parse(p) {               // → [{ch, acc}]
+    const out = []; let acc = false;
+    for (const c of p) { if (c === '[') acc = true; else if (c === ']') acc = false; else out.push({ ch: c, acc }); }
+    return out;
+  }
+  const unitW = c => (/[\u0000-ÿ]/.test(c) ? 0.56 : 1) * 0.965;   // 不量 DOM：中文按方块算
+  const widthOf = a => a.reduce((s, o) => s + unitW(o.ch), 0);
+
+  const tl = gsap.timeline({ paused: true });
+  const cards = [];
+  phrases.forEach((raw, i) => {
+    const parts = raw.split('/');
+    const kick = parts.length > 1 ? parts[0].trim() : '';
+    const chars = parse(parts.length > 1 ? parts.slice(1).join('/') : raw);
+    let lay = given[i] || autoSeq[i % autoSeq.length];
+    if (lay === 'knock' && !hasPlate) lay = 'invert';
+    if (lay === 'stack' && chars.length < 4) lay = 'fill';
+
+    const card = document.createElement('div'); card.className = 'tb-card';
+    let host = card, bg = V.ground, fg = V.ink;
+    if (lay === 'invert') { bg = V.ink; fg = V.ground; }
+    if (lay === 'knock') bg = 'transparent';   // 镂空：底色那层用 SVG 遮罩把字挖掉，透出下面的视频，深浅底色都行
+    host.style.background = bg;
+
+    const lines = lay === 'stack' ? [chars.slice(0, Math.ceil(chars.length / 2)), chars.slice(Math.ceil(chars.length / 2))] : [chars];
+    const maxW = lay === 'stack' ? 0.66 : (lay === 'knock' ? 0.9 : 0.84);
+    const size = Math.round(Math.min(W * maxW / Math.max(...lines.map(widthOf)), H * (lay === 'stack' ? 0.34 : (lay === 'knock' ? 0.52 : 0.44))));
+    const left0 = lay === 'stack' ? Math.round(W * 0.08) : Math.round((W - widthOf(lines[0]) * size) / 2);
+    const blockH = lines.length * size * 1.0 + (kick ? size * 0.42 : 0);
+    let y = Math.round(H * 0.5 - blockH / 2 - size * 0.04);
+
+    const accEls = [];
+    if (kick) {                     // 小字：贴着大字左缘，字号约大字的 0.2，最小 40px
+      const k = document.createElement('div'); k.className = 'tb-kick';
+      const ks = Math.max(40, Math.round(size * 0.2));
+      k.style.fontSize = ks + 'px'; k.style.color = V.accent;
+      k.style.left = (lay === 'stack' ? left0 : Math.round((W - widthOf(lines[0]) * size) / 2) + size * 0.04) + 'px';
+      k.style.top = y + 'px'; k.textContent = kick; y += Math.round(size * 0.42);
+      host.appendChild(k);
+      card._kick = k;
+    }
+    if (lay === 'knock') {
+      // 整块底色铺满，用遮罩在字的位置挖洞；字形位置和普通版式一样算（行高 1，中文基线约在 0.88 字高处）
+      const NS = 'http://www.w3.org/2000/svg', uid = 'tbk-' + (root.getAttribute('data-composition-id') || 'tb') + '-' + i;
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('class', 'tb-knocksvg');
+      const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+      const defs = mk('defs', {}), mask = mk('mask', { id: uid, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H });
+      mask.appendChild(mk('rect', { x: 0, y: 0, width: W, height: H, fill: '#fff' }));
+      const g = mk('g', {});
+      lines.forEach((ln, li) => {
+        const t = mk('text', { x: Math.round((W - widthOf(ln) * size) / 2), y: Math.round(y + li * size + size * 0.88),
+          'font-family': 'KVHeavy', 'font-size': size, 'letter-spacing': (-0.035 * size).toFixed(1), fill: '#000' });
+        t.textContent = ln.map(o => o.ch).join(''); g.appendChild(t);
+      });
+      mask.appendChild(g); defs.appendChild(mask); svg.appendChild(defs);
+      svg.appendChild(mk('rect', { x: 0, y: 0, width: W, height: H, fill: V.ground, mask: `url(#${uid})` }));
+      card.insertBefore(svg, card.firstChild); card._knockG = g;
+    }
+    if (lay !== 'knock') lines.forEach((ln, li) => {
+      const el = document.createElement('div'); el.className = 'tb-line';
+      el.style.fontSize = size + 'px'; el.style.color = fg;
+      el.style.left = (lay === 'stack' ? left0 : Math.round((W - widthOf(ln) * size) / 2)) + 'px';
+      el.style.top = Math.round(y + li * size) + 'px';
+      let grp = null;
+      ln.forEach(o => {
+        const m = document.createElement('span'); m.className = 'tb-mask';
+        const s = document.createElement('span'); s.className = 'tb-ch'; s.textContent = o.ch; m.appendChild(s);
+        if (o.acc && lay !== 'knock') {
+          if (!grp) {
+            grp = document.createElement('span'); grp.className = 'tb-acc';
+            const band = document.createElement('span'); band.className = 'tb-band';
+            band.style.background = V.accent; grp.appendChild(band); el.appendChild(grp);
+            accEls.push({ band, chars: [] });
+          }
+          grp.appendChild(m); accEls[accEls.length - 1].chars.push(s);
+        } else { grp = null; el.appendChild(m); }
+      });
+      host.appendChild(el);
+    });
+    stage.appendChild(card); cards.push(card);
+
+    // ---- 时间 ----
+    const t0 = i * each * beat;
+    const chs = card.querySelectorAll('.tb-ch');
+    gsap.set(card, { opacity: 0 });
+    tl.set(card, { opacity: 1 }, t0);
+    if (i > 0) tl.set(cards[i - 1], { opacity: 0 }, t0);
+    const mode = i % 3;
+    if (card._knockG) {        // 镂空：挖洞的字整体从稍大落定
+      gsap.set(card._knockG, { scale: 1.1, svgOrigin: `${W / 2} ${H / 2}` });
+      tl.fromTo(card._knockG, { scale: 1.1 }, { scale: 1, svgOrigin: `${W / 2} ${H / 2}`, duration: 0.3, ease: 'expo.out', immediateRender: false }, t0);
+    } else if (mode === 0) {          // 整句稍大落定
+      const lns = card.querySelectorAll('.tb-line');   // 整行作为一个整体落定（不是逐字做同一个动作）
+      gsap.set(lns, { scale: 1.12, filter: 'blur(12px)', transformOrigin: '50% 55%' });
+      tl.fromTo(lns, { scale: 1.12, filter: 'blur(12px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.24, ease: 'expo.out', immediateRender: false, stagger: 0.05 }, t0);
+    } else if (mode === 1) {   // 逐字从遮罩下升起
+      gsap.set(chs, { yPercent: 108 });
+      tl.fromTo(chs, { yPercent: 108 }, { yPercent: 0, duration: 0.36, ease: 'expo.out', stagger: 0.04, immediateRender: false }, t0);
+    } else {                   // 逐字模糊显现，不位移
+      gsap.set(chs, { filter: 'blur(10px)', opacity: 0 });
+      tl.fromTo(chs, { filter: 'blur(10px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.16, ease: 'power2.out', stagger: 0.033, immediateRender: false }, t0);
+    }
+    if (card._kick) {
+      gsap.set(card._kick, { opacity: 0, filter: 'blur(6px)' });
+      tl.fromTo(card._kick, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out', immediateRender: false }, t0 + 0.1);
+    }
+    // 第二拍：色带从左铺开（0.16 秒），强调字同一帧反白
+    accEls.forEach(a => {
+      const hit = t0 + (each >= 2 ? beat : beat * 0.5);
+      gsap.set(a.band, { scaleX: 0 });
+      tl.fromTo(a.band, { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: 'expo.out', immediateRender: false }, hit - 0.04);
+      tl.set(a.chars, { color: lay === 'invert' ? V.ink : V.ground }, hit);
+    });
+  });
+  tl.progress(1, true).progress(0, true);
+  window.__timelines["type-beat"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>

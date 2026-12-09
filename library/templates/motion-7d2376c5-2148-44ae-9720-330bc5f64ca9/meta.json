@@ -1,0 +1,17 @@
+{
+ "id": "motion-7d2376c5-2148-44ae-9720-330bc5f64ca9",
+ "name": "Bolt Template Marketplace｜模板市场",
+ "summary": "先展示可选模板的范围，再放大一个能浏览的完整网站，最后用提示词把模板改成另一个业务。",
+ "style": "White sans-serif explanations, with templates retaining their own heading and image styles",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Template browsing and remixing",
+  "summary": "Show the range of available templates, enlarge one complete browsable website, then use a prompt to adapt it to another business."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

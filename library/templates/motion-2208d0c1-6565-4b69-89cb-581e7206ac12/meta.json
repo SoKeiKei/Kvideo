@@ -1,0 +1,17 @@
+{
+ "id": "motion-2208d0c1-6565-4b69-89cb-581e7206ac12",
+ "name": "紫框中的五个组件",
+ "summary": "固定紫色描边与组件名称，使五段快速演示看起来属于同一套工具。每次切换只更换内部对象，不移动展示舞台。",
+ "style": "Black display area with a thin purple frame and very small purple component names.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Five components in one viewport",
+  "summary": "Keep the purple outline and component names fixed to make five rapid demonstrations feel like one toolkit. Change only internal objects between segments, not the presentation stage."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

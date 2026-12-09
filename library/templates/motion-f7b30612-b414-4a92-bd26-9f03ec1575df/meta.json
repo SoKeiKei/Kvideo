@@ -1,0 +1,17 @@
+{
+ "id": "motion-f7b30612-b414-4a92-bd26-9f03ec1575df",
+ "name": "design mode 新增 Annotate",
+ "summary": "围绕同一个网页完成选择、批注、样式调整、草图补充和多尺寸检查。每个修改都要有明确的目标位置与反馈。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Annotated visual editing",
+  "summary": "Attach annotations to target elements, keeping numbers and comments in one-to-one correspondence"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

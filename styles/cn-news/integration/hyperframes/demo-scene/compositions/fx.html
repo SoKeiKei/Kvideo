@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920">
+    <!-- 标题底板：标题停靠后挡住推上来的内容 -->
+    <div id="fx-plate" class="cnw-head-plate"></div>
+    <!-- 频道条：全片常驻，快讯一直滚、时钟一直走 -->
+    <div id="fx-band" class="cnw-band">
+      <span class="cnw-tag"><i class="cnw-dot"></i>今日热点</span>
+      <span class="cnw-clock">21:30:00</span>
+      <div class="cnw-crawl-box"><div class="cnw-crawl">AI 抢电：多地数据中心用电走高<b>/</b>示范内容 非真实报道<b>/</b>算力扩张 电网扩容提速<b>/</b>热点追踪 持续更新<b>/</b>AI 抢电：多地数据中心用电走高<b>/</b>示范内容 非真实报道<b>/</b>算力扩张 电网扩容提速<b>/</b>热点追踪 持续更新</div></div>
+    </div>
+
+    <!-- 热点标题：钩子全尺寸，3.40 缩小停靠，全片常驻 -->
+    <div id="fx-head" class="cnw-head on-media">
+      <div class="cnw-kicker">数据中心 · 用电</div>
+      <div class="cnw-head-line"><span>AI 开始</span></div>
+      <div class="cnw-head-line"><span><em>抢电</em>了</span></div>
+    </div>
+
+    <!-- 人物名条：放在下巴（y≈1344）下面的胸口，字幕再在它下面 -->
+    <div id="fx-name" class="cnw-name">
+      <span class="cnw-name-k">林舟<small>LIN ZHOU</small></span>
+      <span class="cnw-name-v">能源行业观察 · 虚构人物</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true }), END = 21.0;
+      CNW.band(tl, '#fx-band', 0, END, { clock: [21, 30, 0], speed: 110 });
+      CNW.headline(tl, '#fx-head', 0.0, { compactAt: 3.40, compactScale: 0.5, compactY: -40, plate: '#fx-plate' });
+      CNW.nameplate(tl, '#fx-name', 3.78, { hold: 3.9, chin: 1344 });
+      tl.set({}, {}, END);
+      window.__timelines['fx'] = tl;
+    })();
+  </script>
+</template>

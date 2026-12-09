@@ -1,0 +1,17 @@
+{
+ "id": "motion-c8f1a735-2a04-44c0-b2bb-fa40bbcbbf09",
+ "name": "Grok — 21 brand-new voices",
+ "summary": "一行功能公告持续停留，背景用柔软的色彩褶皱缓慢流动。",
+ "style": "Soft fluid background in purple-brown and orange light, with fixed white text",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation"
+ ],
+ "en": {
+  "name": "A voice announcement over moving color",
+  "summary": "Keep the heading's position and size fixed, with motion coming primarily from the continuously flowing background."
+ },
+ "width": 1370,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-23671bf9-0ae8-49d4-be77-62949eaef616",
+ "name": "SUNO 版本开关",
+ "summary": "V 在上，6 在下，橙色边缘与粉色内部形成多层光泽。中间品牌名保持小而稳定，版本字向上下离开后才露出控件。",
+ "style": "Dark red-black background, giant glowing orange-pink 3D version lettering and a small switch.",
+ "uses": "Product launch",
+ "tags": [
+  "Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A large version reveal becomes a toggle",
+  "summary": "Place V above and 6 below, with orange edges and pink interiors creating layered gloss. Keep the central brand name small and stable, revealing the control only after the version letters exit upward and downward."
+ },
+ "width": 406,
+ "height": 720,
+ "editable": false
+}

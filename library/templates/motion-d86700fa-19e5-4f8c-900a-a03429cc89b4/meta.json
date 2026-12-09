@@ -1,0 +1,17 @@
+{
+ "id": "motion-d86700fa-19e5-4f8c-900a-a03429cc89b4",
+ "name": "ElevenLabs｜Scribe v2",
+ "summary": "把转录能力讲成具体的文本操作。每项能力都有一个清楚的输入和变化：时间定位、说话人、专有词纠正、实体分类。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Structured transcription features",
+  "summary": "Introduce measurement dimensions first, then explain capabilities through specific text changes"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

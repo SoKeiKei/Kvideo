@@ -1,0 +1,17 @@
+{
+ "id": "motion-36220499-8ac9-4a39-afb9-35bfba462abb",
+ "name": "数字动效 · 6.1 秒",
+ "summary": "先用三个大数字连续倒计时，再拉开成为一套九宫格数字，展示同一家族的折线与圆角。",
+ "style": "Heavy custom numerals combining rounded corners and angular strokes, with strong black-white contrast",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Countdown numeral system",
+  "summary": "Count down through three large numerals, then pull back into a nine-cell set, showing a shared family of angular strokes and rounded corners."
+ },
+ "width": 1080,
+ "height": 1350,
+ "editable": false
+}

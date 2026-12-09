@@ -1,0 +1,17 @@
+{
+ "id": "motion-f8941c74-b760-411c-b92f-6d838250ecc9",
+ "name": "九十年代浏览器拼贴",
+ "summary": "用一句关于网络记忆的短句作为中轴，先叠入知识插画，再叠入早期网页，让内容积累自然过渡到浏览器时代。",
+ "style": "Typewriter phrase at the opening; later, early-browser small text, blue links and gray beveled borders",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "The web as living memory",
+  "summary": "Use a short phrase about the web's memory as the central axis, layering knowledge illustrations before early webpages so accumulated content naturally leads into the browser era."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

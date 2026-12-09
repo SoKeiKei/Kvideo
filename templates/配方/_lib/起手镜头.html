@@ -1,0 +1,51 @@
+<template>
+<!-- 起手镜头：python3 tools/recipe.py scene 生成。改内容、改位置、换动作都行，三条别丢：
+     ① 画面一直在动（背景慢推 kenburns / drift）；② 字和画面跟着拍点进来（M.beat）；③ 最后一行 M.done。
+     动作库的全部调用见 templates/配方/_lib/README.md。改完跑 python3 tools/check_draft.py <工程目录>。 -->
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; background:#111;
+          --kv-accent:#E0592A; --kv-ink:#111111; --kv-paper:#FFFFFF; --kv-font:'KVBold'; }
+  #root .layer { position:absolute; inset:0; overflow:hidden; }
+  #root .layer video, #root .layer img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* 压暗：字放在画面上要读得清。字在下面就底部压暗，字在上面就把渐变方向反过来 */
+  #root .shade { position:absolute; left:0; right:0; bottom:0; height:60%; background:linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0)); }
+  /* 字号按 __W__×__H__ 定：竖屏主标题 120–200px、说明 56–72px，最小的字也别小于 40px（手机上看得清） */
+  #root .kick  { position:absolute; left:__X__px; top:__KY__px; font:__KS__px 'KVBold'; color:#fff; letter-spacing:.04em; white-space:nowrap; }
+  #root .title { position:absolute; left:__X__px; top:__TY__px; font:__TS__px/1.05 'KVHeavy'; color:#fff; letter-spacing:-.02em; white-space:nowrap; }
+  #root .sub   { position:absolute; left:__X__px; top:__SY__px; font:__SS__px 'KVBold'; color:#fff; white-space:nowrap; }
+  #root .sub b { font-weight:inherit; position:relative; padding:0 .1em; color:#fff; }
+</style>
+<div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__">
+  <div class="layer" id="__ID__-bg">
+    <!-- 素材：视频写死在这里（不能用脚本创建）。data-duration 填这一镜的时长；data-media-start 是从素材第几秒开始用 -->
+    __MEDIA__
+  </div>
+  <div class="shade"></div>
+  <div class="kick" id="__ID__-kick">一句小标题</div>
+  <div class="title" id="__ID__-title">主标题</div>
+  <div class="sub" id="__ID__-sub">一句说明 <b id="__ID__-hl">关键词</b></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: __BPM__, root: '[data-composition-id="__ID__"]' });
+  const B = M.beat;                     // B(2) = 第 2 拍的秒数；这一镜在宿主里的开始时间要放在小节头上
+  const D = __DUR__;                    // 这一镜的时长（秒），和 index.html 里宿主的 data-duration 一样
+
+  // ① 背景整段慢推（两头缓）。换法：M.drift 匀速漂、M.camera 推近到某一块（产品、界面）
+  M.kenburns('#__ID__-bg', 0, D, { scale: 1.02 }, { scale: 1.12 });
+  // ② 字：一句一种入场，别全用同一种。可选 settle rise blur slam wipe pop slide fade
+  M.enter('#__ID__-kick', B(0.5), 'wipe');
+  M.enter(M.chars('#__ID__-title', { mask: true }), B(1), 'rise');
+  M.enter('#__ID__-sub', B(2.5), 'slide');
+  M.marker('#__ID__-hl', B(3.5), { height: 0.55 });   // 关键词刷荧光笔
+  tl.to('#__ID__-hl', { color: '#111', duration: 0.2, ease: 'power2.out' }, B(3.5) + 0.12);   // 刷上之后字变深色，读得清
+  // ③ 数字滚动的写法：M.count('#某个元素', B(1), 1.4, 0, 20000)
+  // ④ 标注的写法（标在画面里的东西上，放在会被推拉的那一层）：M.callout('#__ID__-bg', B(3), { at: [540, 900], to: [160, -200], label: '316 内胆', size: 52 })
+  // ⑤ 和下一镜的衔接：在宿主之间用配方或同一个场景里两层 M.cross(A, B, t, 'iris' | 'wipe' | 'zoom' | 'whip')
+  M.done('__ID__');
+})();
+</script>
+</template>

@@ -1,0 +1,17 @@
+{
+ "id": "motion-de5c331a-48e6-4bdb-98da-597d76fa3d77",
+ "name": "Uniqode｜点阵文字聚散",
+ "summary": "让零散颗粒拼成一句可阅读的话，再用同一批颗粒拆开。",
+ "style": "Three-line dot-matrix sans-serif phrase, near-black background, pale blue micro-symbols and stable particle sizes",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Particle phrase",
+  "summary": "Assemble scattered particles into a readable sentence, then disassemble it using the same particles."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-82aab926-a9a1-4f08-835f-4e9089877ef9",
+ "name": "Magistral 发布",
+ "summary": "先交代程序要完成的具体要求，再让代码旁边出现连续运行的结果。整个画面围绕同一个编程任务推进。",
+ "style": "Dark chat recording, dense monospace code and a nine-cell physics example grid",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Code is tested by a visible simulation",
+  "summary": "Show specific constraints first, then explanations and code, and finally the running results side by side."
+ },
+ "width": 1274,
+ "height": 720,
+ "editable": false
+}

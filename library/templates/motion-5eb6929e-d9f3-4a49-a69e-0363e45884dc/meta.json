@@ -1,0 +1,27 @@
+{
+ "id": "motion-5eb6929e-d9f3-4a49-a69e-0363e45884dc",
+ "name": "Salsa｜音乐主题 Doodle",
+ "summary": "用乐器、花瓣和舞步把音乐连成一串形状。镜头从局部动作逐渐走向街头群舞。",
+ "style": "Highly saturated flat illustrations, geometric petals, dancing figures and instrument close-ups",
+ "uses": "Brand promotion",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "Salsa through instruments and dance",
+  "summary": "Connect musical performance and dance steps through circular records, horn bells and petals."
+ },
+ "width": 406,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/as-code.js",
+  "assets/fonts/Inter-400.woff2",
+  "assets/fonts/Inter-700.woff2",
+  "assets/gsap.min.js",
+  "assets/lfs/original-audio.m4a",
+  "assets/styles.css",
+  "index.html",
+  "assets/fonts/OFL-inter.txt"
+ ]
+}

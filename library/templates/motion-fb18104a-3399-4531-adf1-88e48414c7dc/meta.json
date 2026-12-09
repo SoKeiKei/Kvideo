@@ -1,0 +1,17 @@
+{
+ "id": "motion-fb18104a-3399-4531-adf1-88e48414c7dc",
+ "name": "Notion Skills — teach agents how your team works",
+ "summary": "从已有工作中生成技能，再分别展示团队共享与本地导出。两条分发路径围绕同一份文档展开。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Notion — Turn your best work into a skill",
+  "summary": "Team sharing and local export are two distribution paths, each explained through a dialog before converging on usage."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-2b0dd9d6-eea1-46a7-9c02-bcbef4782e18",
+ "name": "Computer 能生成交互图表",
+ "summary": "用统一提问入口串起不同的可交互答案：问题负责设定任务，图表里的具体反馈负责证明答案可以继续探索。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Explore your answers visually",
+  "summary": "Results include interactive charts whose data tooltips respond to the pointer, rather than merely scaling the entire chart."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

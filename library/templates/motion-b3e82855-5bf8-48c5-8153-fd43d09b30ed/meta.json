@@ -1,0 +1,17 @@
+{
+ "id": "motion-b3e82855-5bf8-48c5-8153-fd43d09b30ed",
+ "name": "Linear Agent — ask anything, command everything",
+ "summary": "让代理在项目上下文里回答问题，再走到具体操作结果。镜头在项目、依据和对话之间移动，而不是不断更换工作场景。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Linear — At your command",
+  "summary": "Move an angled camera between the project and agent, using documents and relationship diagrams as evidence for the answers."
+ },
+ "width": 2160,
+ "height": 1080,
+ "editable": false
+}

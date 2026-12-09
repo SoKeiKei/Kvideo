@@ -1,0 +1,17 @@
+{
+ "id": "motion-4aaa2afc-a75f-4ce4-a3c5-eb620ed706e5",
+ "name": "Miro｜产品发布合集",
+ "summary": "用同一个产品项目贯穿目标、研究、设计与开发。每次换视图都保留项目名称或关键问题，让长片读成一个持续推进的工作流程。",
+ "style": "Bold sans-serif large headings; limit table, note and phone body text to two size levels",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Product acceleration workflow",
+  "summary": "Carry one product project through goals, research, design and development. Preserve its name or key question at every view change so the long video reads as one advancing workflow."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

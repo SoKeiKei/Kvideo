@@ -1,0 +1,17 @@
+{
+ "id": "motion-c14908dc-a53c-4f6b-a97d-a4904219902d",
+ "name": "Notion Skills API — skills for ChatGPT and Claude",
+ "summary": "用三段对应关系演示共享知识如何流转：一起编辑，进入仓库，再被不同代理使用。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Notion — Edit skills together",
+  "summary": "The same skill moves from document editing to repository synchronization to use by multiple agents, retaining its identity across containers."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

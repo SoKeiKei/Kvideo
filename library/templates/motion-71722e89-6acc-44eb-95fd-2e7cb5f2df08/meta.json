@@ -1,0 +1,17 @@
+{
+ "id": "motion-71722e89-6acc-44eb-95fd-2e7cb5f2df08",
+ "name": "QuiverAI Arrow 2｜矢量生成",
+ "summary": "让矢量生成的价值从路径可编辑性、作品类别和真实载体三个尺度展开，最后回到同风格的变体生成。",
+ "style": "Sans-serif category headings, small monospace editing labels, vector control points and extremely fine paths",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "QuiverAI — Arrow 2.0",
+  "summary": "Demonstrate vector generation's value at three scales: editable paths, work categories and real applications, then return to generating stylistically consistent variants."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

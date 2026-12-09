@@ -1,0 +1,15 @@
+{
+ "id": "studio-nyt-graph",
+ "name": "NYT Graph",
+ "summary": "Animated data chart in print editorial style",
+ "style": "",
+ "uses": "",
+ "tags": [],
+ "en": {
+  "name": "",
+  "summary": ""
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": true
+}

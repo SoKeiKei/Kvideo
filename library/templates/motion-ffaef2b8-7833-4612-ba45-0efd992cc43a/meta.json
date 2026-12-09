@@ -1,0 +1,17 @@
+{
+ "id": "motion-ffaef2b8-7833-4612-ba45-0efd992cc43a",
+ "name": "Emergent｜手机端构建应用",
+ "summary": "从增长背景引出一个新的使用场景：把原先在电脑上完成的构建，带到手机上。数据负责开场，实际移动操作负责后半段。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Mobile building launch",
+  "summary": "Establish context through growth first, then move the building entry point from computer to phone"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

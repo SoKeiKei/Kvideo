@@ -1,0 +1,17 @@
+{
+ "id": "motion-478a2c75-2a13-435a-9b44-d730aca6c67c",
+ "name": "Factory｜2.0 发布",
+ "summary": "先把软件生产拆成一组工序，再进入同样顺序的指标工作台。开场的工序词必须在后面的真实界面里找到对应。",
+ "style": "Bold sans-serif slogans with monospace process labels, tightly aligned figures and chart labels",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Software factory overview",
+  "summary": "Break software production into stages first, then enter a metrics workbench in the same order. Every opening stage word must have a counterpart in the actual interface later."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

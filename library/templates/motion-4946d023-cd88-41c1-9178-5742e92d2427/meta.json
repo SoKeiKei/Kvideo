@@ -1,0 +1,17 @@
+{
+ "id": "motion-4946d023-cd88-41c1-9178-5742e92d2427",
+ "name": "Cursor · 从手机控制电脑代理",
+ "summary": "用手机与电脑并排说明远程协作：先建立授权，再同步上下文，最后从手机发起下一项工作。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Phone-to-desktop agent sync",
+  "summary": "Authorize pairing first, then show the same message and result at both ends"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

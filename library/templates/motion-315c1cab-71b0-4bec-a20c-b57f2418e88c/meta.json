@@ -1,0 +1,17 @@
+{
+ "id": "motion-315c1cab-71b0-4bec-a20c-b57f2418e88c",
+ "name": "网站、deck、发布图讲同一个故事",
+ "summary": "输入创建咖啡网站后，继续要求演示稿和发布图。三类成果共享照片、褐色色盘与衬线标题，用内容一致性说明上下文复用。",
+ "style": "Warm off-white background, brown coffee-brand photography and serif type, with an orange-red platform mark.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "One conversation produces several formats",
+  "summary": "After requesting a coffee website, ask for a presentation and launch graphics. All three outputs share photography, a brown palette and serif headings, demonstrating context reuse through content consistency."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,162 @@
+<html data-composition-variables='[
+  {"id":"cut","type":"string","label":"口播人物的抠像视频（透明底 .webm，用 remove-background 从口播原片抠出来）","default":"assets/video/talk-cut.webm"},
+  {"id":"cutStart","type":"number","label":"这一镜开始时，抠像视频应该播到第几秒（= 这一镜在时间线上的开始秒 − 口播片段的开始秒 + 口播片段的入点）","default":0},
+  {"id":"board","type":"string","label":"人缩下去以后的底：blur 原画面虚化 / paper 奶油点点纸 / pink 粉色渐变 / image 换成一张图","default":"blur"},
+  {"id":"boardImage","type":"string","label":"board=image 时的底图（assets 下）","default":""},
+  {"id":"corner","type":"string","label":"人缩到哪个角（left / right）","default":"left"},
+  {"id":"title","type":"string","label":"卡片标题（4–12 字），可空","default":"一按就开 倒着不漏"},
+  {"id":"image","type":"string","label":"卡片里的图（产品、示意图、截图，assets 下），可空","default":""},
+  {"id":"items","type":"string","label":"卡片里的几条（| 分隔，最多 4 条，每条 2–10 字）；后面加 :ok 打勾、:no 打叉，不加是圆点","default":"单手按键开盖:ok|硅胶圈双重密封:ok|倒放 24 小时不渗:ok"},
+  {"id":"itemsAt","type":"string","label":"每条出现的秒数（相对这一镜开头，逗号隔开，对着口播填）；空 = 卡片出来后每 0.5 秒一条","default":""},
+  {"id":"stickers","type":"string","label":"卡片边上的小贴纸（表情，| 分隔，最多 3 个），可空","default":"✨|👍"},
+  {"id":"inAt","type":"number","label":"第几秒开始缩（秒）","default":0.1},
+  {"id":"outAt","type":"number","label":"第几秒放回去（0 = 结尾前 0.55 秒；-1 = 不放回，停在讲解状态）","default":0},
+  {"id":"accent","type":"color","label":"强调色（标题底条、圆点）","default":"#FF7A45"},
+  {"id":"video","type":"string","label":"口播原片（只给样片用；平时留空，原片在下面的主轨上）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVCute'; src:url('assets/fonts/kv-cute.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .sk-src { position:absolute; inset:0; }
+  #root .sk-src video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .sk-board { position:absolute; inset:0; }
+  #root .sk-person { position:absolute; inset:0; }
+  #root .sk-person video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .sk-card { position:absolute; background:#FFFDF8; border-radius:.9em; box-shadow:0 .5em 1.6em rgba(60,30,10,.18), 0 0 0 .14em rgba(255,255,255,.9); padding:1.1em 1.2em 1.2em; box-sizing:border-box; }
+  #root .sk-title { font-family:'KVCute'; line-height:1.1; color:#2B1A10; display:inline-block; position:relative; z-index:0; isolation:isolate; }
+  #root .sk-title u { position:absolute; left:-.1em; right:-.1em; bottom:.02em; height:.38em; border-radius:.2em; z-index:-1; text-decoration:none; transform-origin:0 50%; }
+  #root .sk-img { display:block; width:100%; object-fit:cover; border-radius:.55em; margin-top:.7em; }
+  #root .sk-items { margin-top:.6em; }
+  #root .sk-item { display:flex; align-items:center; font-family:'KVBold'; color:#2B1A10; line-height:1.2; margin-top:.5em; white-space:nowrap; }
+  #root .sk-ic { flex:none; width:1.25em; height:1.25em; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:.5em; color:#fff; font-family:'KVHeavy'; font-size:.9em; }
+  #root .sk-stk { position:absolute; line-height:1; filter:drop-shadow(0 .06em .1em rgba(0,0,0,.25)); }
+</style>
+<div id="root" data-composition-id="sticker-card" data-width="1920" data-height="1080">
+  <div class="sk-src" id="sk-src">
+    <video id="sk-video" class="clip" src="" data-var-src="video" data-media-start="0" data-var-media-start="cutStart" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="sk-board" id="sk-board"></div>
+  <div class="sk-person" id="sk-person">
+    <video id="sk-cut" class="clip" src="assets/video/talk-cut.webm" data-var-src="cut" data-media-start="0" data-var-media-start="cutStart" muted playsinline data-start="0" data-track-index="2"></video>
+  </div>
+  <div id="sk-card-host"></div>
+</div>
+<script>
+(function () {
+  // 配方：人物缩成贴纸 + 讲解卡（见同目录 README）。口播讲到要“看东西”的地方（成分、原理、步骤、对比）用。
+  // 开头和结尾都是原口播画面，中间：底换掉（虚化/点点纸/粉色/图）→ 人带着白边缩到下角 → 卡片弹出、一条条打勾 → 人放回去、底退掉。
+  // 叠在口播主轨上面用：抠像和原片同一时刻，缩之前那一帧和原画面完全重合，所以看不出接缝。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="sticker-card"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 5;
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const right = String(V.corner || '').trim() === 'right';
+  const t0 = Math.max(0, +V.inAt || 0);
+  const out = +V.outAt;
+  const tOut = out === -1 ? null : (out > 0 ? out : Math.max(t0 + 2, D - 0.7));
+
+  const src = $('#sk-video'); if (src && !V.video) src.remove();
+
+  // ── 底
+  const board = $('#sk-board');
+  const kind = String(V.board || 'blur').trim();
+  if (kind === 'paper') board.style.background = `radial-gradient(circle, rgba(120,90,60,.22) 1.6px, rgba(0,0,0,0) 2.2px) 0 0 / ${Math.round(W * 0.034)}px ${Math.round(W * 0.034)}px, radial-gradient(ellipse at 50% 40%, #FFFBF1 0%, #F7EEDB 100%)`;
+  else if (kind === 'pink') board.style.background = 'linear-gradient(165deg,#FFF1F4 0%,#FFD3DE 55%,#F6A9BC 100%)';
+  else if (kind === 'image' && V.boardImage) {
+    const im = document.createElement('img'); im.src = V.boardImage;
+    Object.assign(im.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover' });
+    board.appendChild(im);
+  } else {                     // blur：把下面那条口播轨虚化 + 提亮一点
+    Object.assign(board.style, { backdropFilter: 'blur(34px) saturate(1.15) brightness(1.06)', WebkitBackdropFilter: 'blur(34px) saturate(1.15) brightness(1.06)', background: 'rgba(255,255,255,.14)' });
+  }
+
+  // ── 人：缩到下角（以那个角为圆心缩，脚下始终贴着画面底边），带白边
+  const person = $('#sk-person');
+  const sc = portrait ? 0.48 : 0.6;
+  person.style.transformOrigin = right ? `${W * 0.98}px ${H}px` : `${W * 0.02}px ${H}px`;
+  const r = Math.max(5, Math.round(W * 0.009));
+  const edge = (a) => `drop-shadow(${r}px 0 0 rgba(255,255,255,${a})) drop-shadow(-${r}px 0 0 rgba(255,255,255,${a})) drop-shadow(0 ${r}px 0 rgba(255,255,255,${a})) drop-shadow(0 -${r}px 0 rgba(255,255,255,${a})) drop-shadow(0 0 ${Math.max(1, r * 0.3)}px rgba(60,30,10,${a * 0.35})) drop-shadow(0 ${r * 2}px ${r * 3}px rgba(0,0,0,${a * 0.22}))`;
+  gsap.set(person, { opacity: 0, filter: edge(0) });
+  tl.set(person, { opacity: 1 }, t0);
+  gsap.set(board, { opacity: 0 });
+  tl.fromTo(board, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, t0);
+  tl.fromTo(person, { scale: 1 }, { scale: sc, duration: 0.55, ease: 'expo.inOut', immediateRender: false }, t0 + 0.05);
+  tl.fromTo(person, { filter: edge(0) }, { filter: edge(1), duration: 0.3, ease: 'power2.out', immediateRender: false }, t0 + 0.3);
+  // 缩到位后轻轻晃（像贴纸），画面不死
+  tl.to(person, { rotation: right ? 1.2 : -1.2, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 5 }, t0 + 0.6);
+
+  // ── 卡片：占上半部分，人在下角露出来
+  const host = $('#sk-card-host');
+  const card = document.createElement('div'); card.className = 'sk-card';
+  const fs = Math.round(portrait ? W * 0.05 : H * 0.052);
+  const maxW = Math.round(portrait ? W * 0.86 : W * 0.46);
+  Object.assign(card.style, { fontSize: fs + 'px', width: 'max-content', minWidth: Math.round(portrait ? W * 0.56 : W * 0.3) + 'px', maxWidth: maxW + 'px', top: Math.round(H * (portrait ? 0.1 : 0.12)) + 'px', visibility: 'hidden' });
+  if (V.title) card.innerHTML += `<div class="sk-title" style="font-size:1.45em"><u style="background:${V.accent};opacity:.55"></u>${esc(V.title)}</div>`;
+  if (V.image) card.innerHTML += `<img class="sk-img" src="${esc(V.image)}" style="width:${Math.round(maxW * 0.88)}px" alt="">`;
+  const items = String(V.items || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 4).map((s) => {
+    const m = s.match(/^(.*?)(?::(ok|no))?$/); return { t: m[1], k: m[2] || '' };
+  });
+  if (items.length) {
+    const box = document.createElement('div'); box.className = 'sk-items';
+    items.forEach((it) => {
+      const row = document.createElement('div'); row.className = 'sk-item';
+      const ic = it.k === 'ok' ? ['✓', '#2FBF71'] : it.k === 'no' ? ['✕', '#F0524F'] : ['', V.accent];
+      row.innerHTML = `<span class="sk-ic" style="background:${ic[1]}">${ic[0]}</span><span>${esc(it.t)}</span>`;
+      box.appendChild(row);
+    });
+    card.appendChild(box);
+  }
+  host.appendChild(card);
+  // 量出卡片宽度再放：靠人那一边的对侧，留边
+  const cw = Math.min(maxW, card.offsetWidth || maxW);
+  if (V.image) card.querySelector('.sk-img').style.height = Math.round(cw * 0.56) + 'px';
+  Object.assign(card.style, { left: Math.round(right ? W * 0.07 : W - cw - W * 0.07) + 'px', visibility: 'visible' });
+  gsap.set(card, { rotation: right ? 1.5 : -1.5, transformOrigin: '50% 100%' });
+  const tCard = t0 + 0.4;
+  M.enter(card, tCard, 'pop', { from: { scale: 0.55, opacity: 0, y: fs * 2 }, to: { scale: 1, opacity: 1, y: 0 }, dur: 0.45, ease: 'back.out(1.7)' });
+  const tu = card.querySelector('.sk-title u');
+  if (tu) { gsap.set(tu, { scaleX: 0 }); tl.fromTo(tu, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power3.out', immediateRender: false }, tCard + 0.3); }
+  const ats = String(V.itemsAt || '').split(',').map(parseFloat).filter((x) => !isNaN(x));
+  card.querySelectorAll('.sk-item').forEach((row, i) => {
+    const t = ats[i] !== undefined ? ats[i] : tCard + 0.45 + i * 0.5;
+    gsap.set(row, { opacity: 0 }); tl.set(row, { opacity: 1 }, t);
+    M.enter(row.querySelector('.sk-ic'), t, 'pop', { from: { scale: 0, rotation: -90 }, to: { scale: 1, rotation: 0 }, dur: 0.3, ease: 'back.out(2.5)' });
+    M.enter(row.lastChild, t + 0.05, 'wipe', { dur: 0.35 });
+  });
+
+  // 小贴纸：卡片角上，弹出来后上下飘
+  String(V.stickers || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 3).forEach((e, i) => {
+    const st = document.createElement('div'); st.className = 'sk-stk'; st.textContent = e;
+    const cl = parseFloat(card.style.left), ct = parseFloat(card.style.top);
+    const spots = [[cl + cw - fs * 0.9, ct - fs * 1.1], [cl - fs * 1.5, ct + fs * 2.6], [cl + cw * 0.55, ct - fs * 1.4]];
+    Object.assign(st.style, { fontSize: Math.round(fs * 1.9) + 'px', left: spots[i][0] + 'px', top: spots[i][1] + 'px' });
+    host.appendChild(st);
+    M.enter(st, tCard + 0.35 + i * 0.15, 'pop', { from: { scale: 0, rotation: -30 }, to: { scale: 1, rotation: i % 2 ? 8 : -8 }, dur: 0.35, ease: 'back.out(2.5)' });
+    tl.to(st, { y: -fs * 0.3, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: 5 }, tCard + 0.8 + i * 0.2);
+  });
+
+  // ── 放回去：卡片和贴纸先走，人长回原位，底退掉，最后一帧和原画面重合
+  if (tOut !== null) {
+    tl.to([card, ...host.querySelectorAll('.sk-stk')], { scale: 0.6, opacity: 0, duration: 0.22, ease: 'power3.in', stagger: 0.03 }, tOut);
+    tl.to(person, { scale: 1, rotation: 0, duration: 0.42, ease: 'expo.inOut' }, tOut + 0.05);
+    tl.to(person, { filter: edge(0), duration: 0.2, ease: 'power2.in' }, tOut + 0.22);
+    // 人完全长回原位以后底才退：退的时候抠像和下面的原片重合，看不出重影
+    tl.to(board, { opacity: 0, duration: 0.2, ease: 'power2.inOut' }, tOut + 0.46);
+    tl.set(person, { opacity: 0 }, tOut + 0.66);
+  }
+
+  M.done('sticker-card');
+})();
+</script>
+</template>
+</body>
+</html>

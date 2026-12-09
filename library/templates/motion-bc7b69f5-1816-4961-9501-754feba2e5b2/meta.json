@@ -1,0 +1,17 @@
+{
+ "id": "motion-bc7b69f5-1816-4961-9501-754feba2e5b2",
+ "name": "Lovable｜Google 连接器",
+ "summary": "把连接器从图标变成可执行任务：每个工具先进入请求，再产生相应应用，最后把成果汇成一组。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Connector-to-app cases",
+  "summary": "Multiple tool icons gather first, then become connector tags in the prompt field one by one"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,31 @@
+{
+ "id": "motion-664184d9-593e-4984-b473-701248b69cfe",
+ "name": "Bolt Skills｜团队能力展示",
+ "summary": "把重复交代的要求变成可调用的技能；用一次配色变化证明技能真正作用于页面。",
+ "style": "Conversational sans-serif phrases, with form text arranged by input hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Reusable skills in a builder",
+  "summary": "Turn repeated requirements into an invocable skill, using one palette change to prove it actually affects the page."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/as-code.js",
+  "assets/fonts/Inter-variable-latin.woff2",
+  "assets/fonts/JetBrainsMono-400.woff2",
+  "assets/fonts/OFL-inter.txt",
+  "assets/fonts/OFL-jetbrains-mono.txt",
+  "assets/gsap.min.js",
+  "assets/lfs/original-audio.m4a",
+  "assets/media/meal-bowl.jpg",
+  "assets/media/meal-steak.jpg",
+  "assets/styles.css",
+  "compositions/catalog-scene.html",
+  "index.html"
+ ]
+}

@@ -1,0 +1,941 @@
+{
+ "说明": "镜头配方可用的字体。tools/fonts.py 读这份清单：list 查、get 下载到 local/fonts/、use 给工程定默认。授权写在 license，商用前请自己确认。",
+ "fonts": [
+  {
+   "id": "ysbth",
+   "name": "优设标题黑",
+   "kind": "cn",
+   "tones": [
+    "财经",
+    "干货",
+    "带货",
+    "促销",
+    "综艺"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "窄长有力的标题黑，比思源更有冲击力，抖音标题最常见",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/ysbth",
+   "source": {
+    "npm": "@chinese-fonts/ysbth",
+    "dir": "dist/优设标题黑"
+   }
+  },
+  {
+   "id": "dymh",
+   "name": "抖音美好体",
+   "kind": "cn",
+   "tones": [
+    "带货",
+    "生活",
+    "种草",
+    "通用"
+   ],
+   "roles": [
+    "标题",
+    "正文"
+   ],
+   "look": "圆润现代的粗黑体，抖音官方字体，亲和、好读",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/dymh",
+   "source": {
+    "npm": "@chinese-fonts/dymh",
+    "dir": "dist/DouyinSansBold"
+   }
+  },
+  {
+   "id": "dyh",
+   "name": "得意黑",
+   "kind": "cn",
+   "tones": [
+    "带货",
+    "综艺",
+    "科技",
+    "潮流"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "斜体窄黑，有速度感和网感",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-promo/elements/fonts/SmileySans-Oblique.woff2"
+   }
+  },
+  {
+   "id": "cezkzdbs",
+   "name": "仓耳周珂正大榜书",
+   "kind": "cn",
+   "tones": [
+    "财经",
+    "国风",
+    "干货",
+    "品牌"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "厚重的毛笔榜书，大气、有分量，适合金字标题",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/cezkzdbs",
+   "source": {
+    "npm": "@chinese-fonts/cezkzdbs",
+    "dir": "dist/仓耳周珂正大榜书"
+   }
+  },
+  {
+   "id": "mksjh",
+   "name": "猫啃什锦黑",
+   "kind": "cn",
+   "tones": [
+    "综艺",
+    "可爱",
+    "带货",
+    "种草"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "笔画俏皮的粗黑体，活泼不幼稚",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/mksjh",
+   "source": {
+    "npm": "@chinese-fonts/mksjh",
+    "dir": "dist/MaokenAssortedSans"
+   }
+  },
+  {
+   "id": "dyzgt",
+   "name": "斗鱼追光体",
+   "kind": "cn",
+   "tones": [
+    "科技",
+    "游戏",
+    "潮流",
+    "综艺"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "斜切硬朗的标题字，有速度和科技感",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/dyzgt",
+   "source": {
+    "npm": "@chinese-fonts/dyzgt",
+    "dir": "dist/斗鱼追光体"
+   }
+  },
+  {
+   "id": "zhbtt",
+   "name": "字魂扁桃体",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "综艺",
+    "种草"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "圆胖的卡通标题字",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/zhbtt",
+   "source": {
+    "npm": "@chinese-fonts/zhbtt",
+    "dir": "dist/字魂扁桃体"
+   }
+  },
+  {
+   "id": "syftjkt",
+   "name": "鲨鱼菲特健康体",
+   "kind": "cn",
+   "tones": [
+    "健身",
+    "运动",
+    "带货",
+    "促销"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "粗壮方正、略带倾斜，有力量感",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/syftjkt",
+   "source": {
+    "npm": "@chinese-fonts/syftjkt",
+    "dir": "dist/优设鲨鱼菲特健康体"
+   }
+  },
+  {
+   "id": "bxzlzt",
+   "name": "标小智龙珠体",
+   "kind": "cn",
+   "tones": [
+    "综艺",
+    "游戏",
+    "可爱"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "漫画感的粗圆体",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/bxzlzt",
+   "source": {
+    "npm": "@chinese-fonts/bxzlzt",
+    "dir": "dist/标小智龙珠体"
+   }
+  },
+  {
+   "id": "kksjt",
+   "name": "快看世界体",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "综艺",
+    "漫画"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "漫画对白感的手绘粗体",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/kksjt",
+   "source": {
+    "npm": "@chinese-fonts/kksjt",
+    "dir": "dist/kuaikanshijieti20231213"
+   }
+  },
+  {
+   "id": "lxgwmanhei",
+   "name": "霞鹜漫黑",
+   "kind": "cn",
+   "tones": [
+    "知识",
+    "手账",
+    "生活"
+   ],
+   "roles": [
+    "标题",
+    "正文"
+   ],
+   "look": "马克笔写出来的黑体，手写感但工整",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/lxgwmanhei",
+   "source": {
+    "npm": "@chinese-fonts/lxgwmanhei",
+    "dir": "dist/LXGWMarkerGothic"
+   }
+  },
+  {
+   "id": "stmdxf",
+   "name": "摄图摩登小方体",
+   "kind": "cn",
+   "tones": [
+    "潮流",
+    "科技",
+    "设计"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "方正几何的现代标题字",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/stmdxf",
+   "source": {
+    "npm": "@chinese-fonts/stmdxf",
+    "dir": "dist/摄图摩登小方体"
+   }
+  },
+  {
+   "id": "scjssh",
+   "name": "素材集市社会体",
+   "kind": "cn",
+   "tones": [
+    "综艺",
+    "搞笑",
+    "潮流"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "粗犷“社会”风的标题字",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/scjssh",
+   "source": {
+    "npm": "@chinese-fonts/scjssh",
+    "dir": "dist/素材集市社会体"
+   }
+  },
+  {
+   "id": "zcool-huangyou",
+   "name": "站酷庆科黄油体",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "带货",
+    "综艺"
+   ],
+   "roles": [
+    "标题",
+    "可爱"
+   ],
+   "look": "胖乎乎的立体卡通字（配方 pop 花字的默认字）",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-tagpop/elements/fonts/ZCOOLQingKeHuangYou-Regular.woff2"
+   }
+  },
+  {
+   "id": "zcool-kuaile",
+   "name": "站酷快乐体",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "生活",
+    "手账"
+   ],
+   "roles": [
+    "标题",
+    "可爱"
+   ],
+   "look": "手写感的快乐圆字",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-vlog/elements/fonts/ZCOOLKuaiLe-Regular.woff2"
+   }
+  },
+  {
+   "id": "mkzyt",
+   "name": "猫啃珠圆体",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "母婴",
+    "生活",
+    "种草"
+   ],
+   "roles": [
+    "标题",
+    "正文",
+    "可爱"
+   ],
+   "look": "柔和的圆体，温柔可爱",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/mkzyt",
+   "source": {
+    "npm": "@chinese-fonts/mkzyt",
+    "dir": "dist/猫啃珠圆体"
+   }
+  },
+  {
+   "id": "mkwtyt",
+   "name": "猫啃网糖圆体",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "美食",
+    "母婴"
+   ],
+   "roles": [
+    "标题",
+    "可爱"
+   ],
+   "look": "糖果一样的胖圆字",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/mkwtyt",
+   "source": {
+    "npm": "@chinese-fonts/mkwtyt",
+    "dir": "dist/MaoKenTangYuan"
+   }
+  },
+  {
+   "id": "pfmmd",
+   "name": "平方萌萌哒",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "少女",
+    "手账"
+   ],
+   "roles": [
+    "可爱"
+   ],
+   "look": "手写萌系字",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/pfmmd",
+   "source": {
+    "npm": "@chinese-fonts/pfmmd",
+    "dir": "dist/平方萌萌哒"
+   }
+  },
+  {
+   "id": "yzgcxst",
+   "name": "也字工厂小石头",
+   "kind": "cn",
+   "tones": [
+    "可爱",
+    "手账",
+    "生活"
+   ],
+   "roles": [
+    "可爱"
+   ],
+   "look": "圆润稚拙的手写字",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/yzgcxst",
+   "source": {
+    "npm": "@chinese-fonts/yzgcxst",
+    "dir": "dist/也字工厂小石头"
+   }
+  },
+  {
+   "id": "xiaolai",
+   "name": "小赖体",
+   "kind": "cn",
+   "tones": [
+    "手账",
+    "生活",
+    "知识"
+   ],
+   "roles": [
+    "正文",
+    "可爱"
+   ],
+   "look": "日系手写风，清新",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/xiaolai",
+   "source": {
+    "npm": "@chinese-fonts/xiaolai",
+    "dir": "dist/Xiaolai"
+   }
+  },
+  {
+   "id": "source-han-serif",
+   "name": "思源宋体 Heavy",
+   "kind": "cn",
+   "tones": [
+    "美妆",
+    "文艺",
+    "知识"
+   ],
+   "roles": [
+    "标题",
+    "宋体"
+   ],
+   "look": "粗宋体（配方 serif 花字的默认字）",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-knowledge/elements/fonts/SourceHanSerifSC-Heavy.woff2"
+   }
+  },
+  {
+   "id": "jhlst",
+   "name": "京華老宋体",
+   "kind": "cn",
+   "tones": [
+    "文艺",
+    "国风",
+    "美妆",
+    "复古"
+   ],
+   "roles": [
+    "宋体",
+    "标题"
+   ],
+   "look": "带老印刷味道的宋体，复古、有温度",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/jhlst",
+   "source": {
+    "npm": "@chinese-fonts/jhlst",
+    "dir": "dist/京華老宋体v1_007"
+   }
+  },
+  {
+   "id": "hwmct",
+   "name": "汇文明朝体",
+   "kind": "cn",
+   "tones": [
+    "文艺",
+    "复古",
+    "美妆"
+   ],
+   "roles": [
+    "宋体"
+   ],
+   "look": "日系明朝体，清秀",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/hwmct",
+   "source": {
+    "npm": "@chinese-fonts/hwmct",
+    "dir": "dist/汇文明朝体"
+   }
+  },
+  {
+   "id": "fhst",
+   "name": "飞花宋体",
+   "kind": "cn",
+   "tones": [
+    "文艺",
+    "美妆",
+    "国风"
+   ],
+   "roles": [
+    "宋体"
+   ],
+   "look": "笔画舒展的宋体",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/fhst",
+   "source": {
+    "npm": "@chinese-fonts/fhst",
+    "dir": "dist/飞花宋体"
+   }
+  },
+  {
+   "id": "zqfs",
+   "name": "朱雀仿宋",
+   "kind": "cn",
+   "tones": [
+    "文艺",
+    "国风",
+    "知识"
+   ],
+   "roles": [
+    "宋体",
+    "正文"
+   ],
+   "look": "清雅的仿宋",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/zqfs",
+   "source": {
+    "npm": "@chinese-fonts/zqfs",
+    "dir": "dist/ZhuqueFangsong-Regular"
+   }
+  },
+  {
+   "id": "lxgw-wenkai",
+   "name": "霞鹜文楷",
+   "kind": "cn",
+   "tones": [
+    "知识",
+    "文艺",
+    "生活"
+   ],
+   "roles": [
+    "正文",
+    "宋体"
+   ],
+   "look": "清秀好读的楷体，讲解、字幕都好用",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-knowledge/elements/fonts/LXGWWenKai-Medium.woff2"
+   }
+  },
+  {
+   "id": "ysyrxk",
+   "name": "演示悠然小楷",
+   "kind": "cn",
+   "tones": [
+    "文艺",
+    "国风",
+    "美妆"
+   ],
+   "roles": [
+    "宋体",
+    "正文"
+   ],
+   "look": "秀气的小楷",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/ysyrxk",
+   "source": {
+    "npm": "@chinese-fonts/ysyrxk",
+    "dir": "dist/slideyouran-Regular2_0"
+   }
+  },
+  {
+   "id": "zqzmxs",
+   "name": "钟齐志莽行书",
+   "kind": "cn",
+   "tones": [
+    "国风",
+    "财经",
+    "励志"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "奔放的毛笔行书，大字有气势",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/zqzmxs",
+   "source": {
+    "npm": "@chinese-fonts/zqzmxs",
+    "dir": "dist/钟齐志莽行书"
+   }
+  },
+  {
+   "id": "qtbfsxt",
+   "name": "千图笔锋手写体",
+   "kind": "cn",
+   "tones": [
+    "生活",
+    "情感",
+    "文艺"
+   ],
+   "roles": [
+    "标题",
+    "可爱"
+   ],
+   "look": "带笔锋的硬笔手写",
+   "license": "中文网字计划收录，标称免费商用；正式商用前看一眼字体官方的授权说明",
+   "home": "https://www.npmjs.com/package/@chinese-fonts/qtbfsxt",
+   "source": {
+    "npm": "@chinese-fonts/qtbfsxt",
+    "dir": "dist/千图笔锋手写体"
+   }
+  },
+  {
+   "id": "source-han-sans-heavy",
+   "name": "思源黑体 Heavy",
+   "kind": "cn",
+   "tones": [
+    "通用"
+   ],
+   "roles": [
+    "标题"
+   ],
+   "look": "配方默认标题字；稳但普通",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-promo/elements/fonts/SourceHanSansCN-Heavy.woff2"
+   }
+  },
+  {
+   "id": "source-han-sans-bold",
+   "name": "思源黑体 Bold",
+   "kind": "cn",
+   "tones": [
+    "通用"
+   ],
+   "roles": [
+    "正文"
+   ],
+   "look": "配方默认正文字；最好读",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-news/elements/fonts/SourceHanSansCN-Bold.woff2"
+   }
+  },
+  {
+   "id": "anton",
+   "name": "Anton",
+   "kind": "en",
+   "tones": [
+    "财经",
+    "带货",
+    "潮流"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "窄高粗体，海报感（配方默认英文）",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-tagpop/elements/fonts/Anton-Regular.woff2"
+   }
+  },
+  {
+   "id": "barlow-condensed",
+   "name": "Barlow Condensed ExtraBold",
+   "kind": "en",
+   "tones": [
+    "新闻",
+    "科技",
+    "运动"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "利落的窄体",
+   "license": "开源 OFL，可免费商用",
+   "home": "项目自带",
+   "source": {
+    "bundled": "styles/cn-news/elements/fonts/BarlowCondensed-ExtraBold.woff2"
+   }
+  },
+  {
+   "id": "bebas-neue",
+   "name": "Bebas Neue",
+   "kind": "en",
+   "tones": [
+    "财经",
+    "科技",
+    "潮流"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "全大写窄体，最常见的“高级”英文标题",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/bebas-neue",
+   "source": {
+    "npm": "@fontsource/bebas-neue",
+    "file": "files/bebas-neue-latin-400-normal.woff2"
+   }
+  },
+  {
+   "id": "montserrat-black",
+   "name": "Montserrat Black",
+   "kind": "en",
+   "tones": [
+    "科技",
+    "品牌",
+    "通用"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "几何粗体，现代干净",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/montserrat",
+   "source": {
+    "npm": "@fontsource/montserrat",
+    "file": "files/montserrat-latin-900-normal.woff2"
+   }
+  },
+  {
+   "id": "oswald",
+   "name": "Oswald Bold",
+   "kind": "en",
+   "tones": [
+    "新闻",
+    "运动",
+    "带货"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "窄粗体，比 Anton 稍细",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/oswald",
+   "source": {
+    "npm": "@fontsource/oswald",
+    "file": "files/oswald-latin-700-normal.woff2"
+   }
+  },
+  {
+   "id": "archivo-black",
+   "name": "Archivo Black",
+   "kind": "en",
+   "tones": [
+    "带货",
+    "促销",
+    "潮流"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "宽厚粗体，冲击力强",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/archivo-black",
+   "source": {
+    "npm": "@fontsource/archivo-black",
+    "file": "files/archivo-black-latin-400-normal.woff2"
+   }
+  },
+  {
+   "id": "playfair-black",
+   "name": "Playfair Display Black",
+   "kind": "en",
+   "tones": [
+    "美妆",
+    "时尚",
+    "文艺"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "高反差衬线体，杂志感",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/playfair-display",
+   "source": {
+    "npm": "@fontsource/playfair-display",
+    "file": "files/playfair-display-latin-900-normal.woff2"
+   }
+  },
+  {
+   "id": "dm-serif",
+   "name": "DM Serif Display",
+   "kind": "en",
+   "tones": [
+    "美妆",
+    "时尚",
+    "生活"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "优雅的展示衬线体",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/dm-serif-display",
+   "source": {
+    "npm": "@fontsource/dm-serif-display",
+    "file": "files/dm-serif-display-latin-400-normal.woff2"
+   }
+  },
+  {
+   "id": "cinzel",
+   "name": "Cinzel Black",
+   "kind": "en",
+   "tones": [
+    "财经",
+    "奢侈",
+    "国风"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "罗马碑刻大写，庄重高级",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/cinzel",
+   "source": {
+    "npm": "@fontsource/cinzel",
+    "file": "files/cinzel-latin-900-normal.woff2"
+   }
+  },
+  {
+   "id": "great-vibes",
+   "name": "Great Vibes",
+   "kind": "en",
+   "tones": [
+    "美妆",
+    "财经",
+    "婚礼",
+    "文艺"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "连笔花体（参考片里金字下面那行手写英文）",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/great-vibes",
+   "source": {
+    "npm": "@fontsource/great-vibes",
+    "file": "files/great-vibes-latin-400-normal.woff2"
+   },
+   "script": true
+  },
+  {
+   "id": "dancing-script",
+   "name": "Dancing Script Bold",
+   "kind": "en",
+   "tones": [
+    "生活",
+    "美食",
+    "可爱"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "轻松的手写连笔",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/dancing-script",
+   "source": {
+    "npm": "@fontsource/dancing-script",
+    "file": "files/dancing-script-latin-700-normal.woff2"
+   },
+   "script": true
+  },
+  {
+   "id": "pacifico",
+   "name": "Pacifico",
+   "kind": "en",
+   "tones": [
+    "可爱",
+    "夏日",
+    "美食"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "圆润的复古手写",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/pacifico",
+   "source": {
+    "npm": "@fontsource/pacifico",
+    "file": "files/pacifico-latin-400-normal.woff2"
+   },
+   "script": true
+  },
+  {
+   "id": "caveat",
+   "name": "Caveat Bold",
+   "kind": "en",
+   "tones": [
+    "手账",
+    "知识",
+    "生活"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "马克笔手写",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/caveat",
+   "source": {
+    "npm": "@fontsource/caveat",
+    "file": "files/caveat-latin-700-normal.woff2"
+   },
+   "script": true
+  },
+  {
+   "id": "righteous",
+   "name": "Righteous",
+   "kind": "en",
+   "tones": [
+    "科技",
+    "游戏",
+    "潮流"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "圆角几何，复古未来感",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/righteous",
+   "source": {
+    "npm": "@fontsource/righteous",
+    "file": "files/righteous-latin-400-normal.woff2"
+   }
+  },
+  {
+   "id": "bungee",
+   "name": "Bungee",
+   "kind": "en",
+   "tones": [
+    "综艺",
+    "游戏",
+    "促销"
+   ],
+   "roles": [
+    "英文"
+   ],
+   "look": "招牌字，块状粗体",
+   "license": "开源 OFL，可免费商用（Google Fonts）",
+   "home": "https://fontsource.org/fonts/bungee",
+   "source": {
+    "npm": "@fontsource/bungee",
+    "file": "files/bungee-latin-400-normal.woff2"
+   }
+  }
+ ]
+}

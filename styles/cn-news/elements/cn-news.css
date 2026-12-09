@@ -1,0 +1,264 @@
+/* cn-news 热点资讯解读默认风格包 · 样式和配色变量
+ * 用法见 elements/README.md。画布 1080×1920（竖屏），所有尺寸按这个画布写。
+ * 配色：在任一祖先元素上写 data-cnw-palette="night|paper|wire"，不写等于 night。
+ * 字体：CNW Heavy = 思源黑体 Heavy（和 cn-promo 共用同一个文件，接入时复制过来，见 INTEGRATION.md）；
+ *       CNW Bold = 思源黑体 Bold；CNW Num = Barlow Condensed（数字、日期、英文标签）。
+ */
+@font-face { font-family: "CNW Heavy"; src: url("fonts/SourceHanSansCN-Heavy.woff2") format("woff2"); font-weight: 900; font-style: normal; }
+@font-face { font-family: "CNW Bold"; src: url("fonts/SourceHanSansCN-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "CNW Num"; src: url("fonts/BarlowCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "CNW Num"; src: url("fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+
+:root, [data-cnw-palette="night"] {
+  --cnw-bg:     #0A0E15;   /* 底：夜间编辑部 */
+  --cnw-panel:  #121925;   /* 面板 */
+  --cnw-panel2: #1B2433;   /* 面板亮一档、过去的数据条 */
+  --cnw-line:   #2D3A4D;   /* 细线、网格、边框 */
+  --cnw-text:   #F2F4F7;   /* 正文白 */
+  --cnw-sub:    #8E9BAE;   /* 次要文字、单位、日期 */
+  --cnw-signal: #FF3B30;   /* 快讯红：标签、标题关键词、最新数据、上涨 */
+  --cnw-deep:   #B3170F;   /* 快讯红压暗 */
+  --cnw-marker: #FFC21A;   /* 荧光笔：字幕关键词下划线、原文高亮 */
+  --cnw-cool:   #4C9BFF;   /* 冷色辅助：折线、次要数据 */
+  --cnw-down:   #19C37D;   /* 下跌（大陆习惯：红涨绿跌） */
+  --cnw-paper:  #FFFFFF;   /* 来源卡、观点卡的纸面 */
+  --cnw-ink:    #0E131A;   /* 纸面上的字 */
+}
+[data-cnw-palette="paper"] {
+  --cnw-bg: #E7EAEE; --cnw-panel: #FFFFFF; --cnw-panel2: #D5DBE3; --cnw-line: #BFC7D2; --cnw-text: #0E131A; --cnw-sub: #566273;
+  --cnw-signal: #E3192B; --cnw-deep: #A50F1C; --cnw-marker: #FFD21F; --cnw-cool: #2160E0; --cnw-down: #0E9F5E; --cnw-paper: #FFFFFF; --cnw-ink: #0E131A;
+}
+[data-cnw-palette="wire"] {
+  --cnw-bg: #051329; --cnw-panel: #0A1F3F; --cnw-panel2: #12305C; --cnw-line: #1F4170; --cnw-text: #EEF4FF; --cnw-sub: #8FA8CC;
+  --cnw-signal: #FF4B3A; --cnw-deep: #B8231A; --cnw-marker: #34E0D0; --cnw-cool: #FFB020; --cnw-down: #22C47E; --cnw-paper: #F4F7FC; --cnw-ink: #07152B;
+}
+
+/* ---------- 通用 ---------- */
+.cnw-heavy { font-family: "CNW Heavy", sans-serif; font-weight: 900; }
+.cnw-bold { font-family: "CNW Bold", sans-serif; font-weight: 700; }
+.cnw-num { font-family: "CNW Num", sans-serif; font-weight: 800; }
+/* “示意 / 示范数据 / 虚构”角标：示意画面、示范数字必须挂 */
+.cnw-mark { display: inline-block; padding: 4px 12px 6px; border: 2px solid currentColor; color: var(--cnw-sub);
+  font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 1px; white-space: nowrap; }
+.cnw-mark.on-media { position: absolute; color: #fff; background: rgba(0,0,0,.45); border-color: rgba(255,255,255,.6); }
+
+/* ---------- 编辑部底（网格 + 光斑 + 扫光） ---------- */
+.cnw-desk { position: absolute; inset: 0; overflow: hidden; background: var(--cnw-bg); }
+.cnw-desk .cnw-grid { position: absolute; left: 0; top: -120px; width: 1080px; height: 2160px; opacity: .55;
+  background-image: linear-gradient(var(--cnw-line) 2px, transparent 2px), linear-gradient(90deg, var(--cnw-line) 2px, transparent 2px);
+  background-size: 120px 120px; background-position: -1px -1px; }
+.cnw-desk .cnw-glow { position: absolute; left: -300px; top: 200px; width: 1680px; height: 1400px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cnw-cool) 22%, transparent), transparent); }
+.cnw-desk .cnw-sweep { position: absolute; left: 0; top: 0; width: 1080px; height: 260px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--cnw-text) 7%, transparent) 60%, transparent); }
+/* 压在视频上的暗化和网格（示意画面、B-roll 上用，让字读得清） */
+.cnw-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,13,.78) 0%, rgba(5,8,13,.25) 38%, rgba(5,8,13,.35) 62%, rgba(5,8,13,.85) 100%); }
+.cnw-shade.grid::after { content: ""; position: absolute; inset: 0; opacity: .25;
+  background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px); background-size: 120px 120px; }
+
+/* ---------- 顶部频道条（今日热点 + 时间 + 滚动快讯），全片常驻 ---------- */
+.cnw-band { position: absolute; left: 0; top: 176px; width: 1080px; height: 64px; display: flex; align-items: stretch; overflow: hidden; }
+.cnw-band .cnw-tag { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px 2px 20px; background: var(--cnw-signal); color: #fff;
+  font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 38px; line-height: 1; white-space: nowrap; }
+.cnw-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #fff; flex: none; }
+.cnw-band .cnw-clock { flex: none; display: flex; align-items: center; padding: 0 18px 0 18px; background: var(--cnw-ink); color: #fff;
+  font-family: "CNW Num", sans-serif; font-weight: 600; font-size: 40px; letter-spacing: 1px; white-space: nowrap; }
+.cnw-band .cnw-crawl-box { position: relative; flex: 1; overflow: hidden; background: color-mix(in srgb, var(--cnw-panel) 88%, transparent);
+  border-bottom: 2px solid var(--cnw-signal); }
+.cnw-band .cnw-crawl { position: absolute; left: 0; top: 0; height: 62px; display: flex; align-items: center; white-space: nowrap; color: var(--cnw-text);
+  font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 32px; }
+.cnw-band .cnw-crawl b { color: var(--cnw-signal); margin: 0 18px; font-weight: 700; }
+
+/* ---------- 热点标题条 ---------- */
+.cnw-head { position: absolute; left: 60px; top: 290px; width: 960px; transform-origin: 0 0; }
+.cnw-head .cnw-kicker { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--cnw-sub);
+  font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 38px; line-height: 1; }
+.cnw-head .cnw-kicker::before { content: ""; width: 44px; height: 6px; background: var(--cnw-signal); }
+.cnw-head .cnw-head-line { position: relative; display: block; width: max-content; max-width: 960px; margin-bottom: 10px; }
+.cnw-head .cnw-head-line > span { display: inline-block; font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 136px; line-height: 1.08;
+  color: var(--cnw-text); letter-spacing: -2px; white-space: nowrap; }
+.cnw-head .cnw-head-line em { font-style: normal; display: inline-block; padding: 0 16px 6px; margin-right: 6px; background: var(--cnw-signal); color: #fff; }
+.cnw-cover { position: absolute; left: -8px; top: 6px; right: -8px; bottom: 2px; background: var(--cnw-signal); transform-origin: 0 50%; transform: scaleX(0); }
+/* 标题停靠后的底板：从 compactAt 起盖住 0–440 的区域，下面的内容（推近的卡片等）从底板下面过 */
+.cnw-head-plate { position: absolute; left: 0; top: 0; width: 1080px; height: 470px; opacity: 0;
+  background: linear-gradient(180deg, var(--cnw-bg) 0%, var(--cnw-bg) 93%, transparent 100%); }
+/* 压在亮视频上时给标题加阴影 */
+.cnw-head.on-media .cnw-head-line > span { text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+
+/* ---------- 大数字（钩子、结论数字） ---------- */
+.cnw-big { position: absolute; left: 60px; width: 960px; }
+.cnw-big .cnw-big-row { display: flex; align-items: flex-end; gap: 18px; }
+.cnw-big .cnw-big-num { font-family: "CNW Num", sans-serif; font-weight: 800; font-size: 330px; line-height: .82; color: var(--cnw-text); letter-spacing: -6px; }
+.cnw-big .cnw-big-unit { font-family: "CNW Num", sans-serif; font-weight: 800; font-size: 150px; line-height: 1; color: var(--cnw-text); padding-bottom: 6px; }
+.cnw-big .cnw-arrow { width: 0; height: 0; margin: 0 0 30px 10px; border-left: 46px solid transparent; border-right: 46px solid transparent; border-bottom: 70px solid var(--cnw-signal); }
+.cnw-big .cnw-arrow.down { border-bottom: 0; border-top: 70px solid var(--cnw-down); }
+.cnw-big .cnw-big-rule { height: 6px; margin-top: 26px; background: var(--cnw-signal); transform-origin: 0 50%; }
+.cnw-big .cnw-big-cap { display: flex; align-items: center; gap: 18px; margin-top: 20px; color: var(--cnw-text);
+  font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 46px; line-height: 1.2; }
+
+/* ---------- 画面窗（示意画面、主播画面的取景框） ---------- */
+.cnw-frame { position: absolute; overflow: visible; }
+.cnw-frame .cnw-frame-media { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.cnw-frame .cnw-frame-media > video, .cnw-frame .cnw-frame-media > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.cnw-frame > i { position: absolute; width: 56px; height: 56px; border: 0 solid var(--cnw-signal); }
+.cnw-frame > i:nth-of-type(1) { left: -10px; top: -10px; border-left-width: 8px; border-top-width: 8px; }
+.cnw-frame > i:nth-of-type(2) { right: -10px; top: -10px; border-right-width: 8px; border-top-width: 8px; }
+.cnw-frame > i:nth-of-type(3) { left: -10px; bottom: -10px; border-left-width: 8px; border-bottom-width: 8px; }
+.cnw-frame > i:nth-of-type(4) { right: -10px; bottom: -10px; border-right-width: 8px; border-bottom-width: 8px; }
+/* 主播取景：头不能被裁——视频顶端对齐（贴顶裁），头顶在窗口里、上面留出空间；脸往哪儿落，名条和字幕就跟到下巴下面（CNW.nameplate 的 chin、CNW.captions 的 faces）。
+ * 不要为了给字让位把视频往上提——那会把头顶裁掉。 */
+.cnw-frame.host .cnw-frame-media > video, .cnw-frame.host .cnw-frame-media > img { object-position: 50% 0%; }
+/* 主播小窗：卡片台镜头里挂在下半屏（平台文案区只放画面，不放字），让画面不头重脚轻、主播一直在场 */
+.cnw-frame.cnw-pip { left: 60px; top: var(--cnw-pip-top, 1420px); width: 420px; height: 470px; }
+.cnw-frame.cnw-pip .cnw-frame-media > video, .cnw-frame.cnw-pip .cnw-frame-media > img { object-position: 50% 22%; }
+.cnw-frame .cnw-frame-tag { position: absolute; left: 0; top: 0; padding: 8px 16px 10px; background: rgba(5,8,13,.72); color: #fff;
+  font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 30px; line-height: 1; white-space: nowrap; }
+.cnw-frame .cnw-frame-tag b { color: var(--cnw-signal); margin-right: 8px; }
+
+/* ---------- 来源引用卡 ---------- */
+.cnw-src { position: absolute; left: 60px; top: 420px; width: 960px; perspective: 1600px; }
+.cnw-src .cnw-src-paper { position: relative; background: var(--cnw-paper); color: var(--cnw-ink); padding: 40px 46px 46px; transform-origin: 50% 0%;
+  box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+.cnw-src .cnw-src-paper::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 10px; background: var(--cnw-signal); }
+.cnw-src .cnw-src-mast { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 2px solid #D4D9E0; }
+.cnw-src .cnw-src-mast b { font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 2px; }
+.cnw-src .cnw-src-mast span { font-family: "CNW Num", sans-serif; font-weight: 600; font-size: 36px; color: #6A7482; }
+.cnw-src .cnw-src-title { margin: 26px 0 22px; font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 62px; line-height: 1.22; }
+.cnw-src .cnw-src-body p { margin: 0 0 16px; font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.62; color: #39424E; }
+.cnw-src .cnw-src-body p.cnw-src-note { color: #737C88; font-size: 32px; }
+/* 荧光笔高亮：background-size 从 0 扫到 100%，跨行时按阅读顺序一行行扫 */
+.cnw-src mark { background-color: transparent; color: var(--cnw-ink); padding: 0 4px;
+  background-image: linear-gradient(var(--cnw-marker), var(--cnw-marker)); background-repeat: no-repeat; background-position: 0 85%; background-size: 0% 72%; }
+/* 截图版：<img class="cnw-src-shot"> 代替排版纸面；高亮框 .cnw-src-hl 用 left/top/width/height 定位到要圈的句子 */
+.cnw-src .cnw-src-shot { display: block; width: 100%; height: auto; }
+.cnw-src .cnw-src-hl { position: absolute; border: 6px solid var(--cnw-signal); transform-origin: 0 50%; }
+.cnw-src .cnw-src-cite { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; padding: 12px 22px 14px; background: var(--cnw-ink); color: #fff;
+  border-left: 8px solid var(--cnw-signal); font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 34px; line-height: 1; white-space: nowrap; }
+.cnw-src .cnw-src-cite .cnw-mark { color: #C9D0DA; font-size: 28px; }
+
+/* ---------- 数据对比条 + 折线 ---------- */
+.cnw-chart { position: absolute; left: 60px; top: 400px; width: 960px; height: 760px; }
+.cnw-chart .cnw-chart-hd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; }
+.cnw-chart .cnw-chart-hd b { font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 60px; line-height: 1.1; color: var(--cnw-text); }
+.cnw-chart .cnw-chart-hd span { font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 32px; color: var(--cnw-sub); }
+.cnw-chart .cnw-chart-plot { position: absolute; left: 0; right: 0; top: 150px; bottom: 70px; border-bottom: 4px solid var(--cnw-text); }
+.cnw-chart .cnw-chart-plot::before { content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(var(--cnw-line) 2px, transparent 2px); background-size: 100% 25%; }
+.cnw-chart .cnw-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 30px; }
+.cnw-chart .cnw-bar { position: relative; width: 150px; height: 100%; }
+.cnw-chart .cnw-bar .cnw-bar-fill { position: absolute; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--cnw-sub) 40%, var(--cnw-bg)); border-top: 6px solid var(--cnw-sub); transform-origin: 50% 100%; }
+.cnw-chart .cnw-bar.hi .cnw-bar-fill { background: var(--cnw-signal); border-top-color: #fff; }
+.cnw-chart .cnw-bar .cnw-bar-val { position: absolute; left: -40px; right: -40px; text-align: center; font-family: "CNW Num", sans-serif; font-weight: 800;
+  font-size: 64px; line-height: 1; color: var(--cnw-text); }
+.cnw-chart .cnw-bar.hi .cnw-bar-val { color: var(--cnw-signal); font-size: 84px; }
+/* 年份标签放在柱子里面贴底（放在图表区外面时，HyperFrames 渲染里会丢，原因没查清） */
+.cnw-chart .cnw-bar .cnw-bar-lab { position: absolute; left: -10px; right: -10px; bottom: 14px; text-align: center; font-family: "CNW Num", sans-serif; font-weight: 600;
+  font-size: 40px; line-height: 1; color: rgba(255,255,255,.82); }
+.cnw-chart .cnw-bar.hi .cnw-bar-lab { color: #fff; }
+.cnw-chart svg.cnw-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cnw-chart svg.cnw-line path { fill: none; stroke: var(--cnw-cool); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.cnw-chart svg.cnw-line circle { fill: var(--cnw-bg); stroke: var(--cnw-cool); stroke-width: 6; }
+.cnw-chart .cnw-chart-note { position: absolute; right: 0; top: 74px; display: flex; align-items: center; gap: 12px; padding: 10px 20px 12px; background: var(--cnw-signal); color: #fff;
+  font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 44px; line-height: 1; white-space: nowrap; }
+.cnw-chart .cnw-chart-note b { font-family: "CNW Num", sans-serif; font-weight: 800; font-size: 56px; }
+
+/* ---------- 时间线 ---------- */
+.cnw-tl { position: absolute; left: 60px; top: 400px; width: 960px; }
+.cnw-tl .cnw-tl-hd { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 58px; color: var(--cnw-text); }
+.cnw-tl .cnw-tl-hd .cnw-mark { font-size: 28px; }
+.cnw-tl .cnw-tl-list { position: relative; padding-left: 92px; }
+.cnw-tl .cnw-tl-spine { position: absolute; left: 30px; top: 14px; bottom: 30px; width: 6px; background: var(--cnw-line); transform-origin: 50% 0; }
+.cnw-tl .cnw-tl-spine i { position: absolute; inset: 0; background: var(--cnw-signal); transform-origin: 50% 0; transform: scaleY(0); }
+.cnw-tl .cnw-tl-item { position: relative; margin-bottom: 64px; }
+.cnw-tl .cnw-tl-item::before { content: ""; position: absolute; left: -76px; top: 20px; width: 32px; height: 32px; border-radius: 50%; background: var(--cnw-bg); border: 6px solid var(--cnw-sub); box-sizing: border-box; }
+.cnw-tl .cnw-tl-item .cnw-tl-node { position: absolute; left: -76px; top: 20px; width: 32px; height: 32px; border-radius: 50%; background: var(--cnw-text); }
+.cnw-tl .cnw-tl-item.now .cnw-tl-node { background: var(--cnw-signal); }
+.cnw-tl .cnw-tl-item .cnw-tl-ring { position: absolute; left: -88px; top: 8px; width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--cnw-signal); opacity: 0; }
+.cnw-tl .cnw-tl-date { display: block; font-family: "CNW Num", sans-serif; font-weight: 800; font-size: 72px; line-height: 1; color: var(--cnw-sub); }
+.cnw-tl .cnw-tl-item.now .cnw-tl-date { color: var(--cnw-signal); }
+.cnw-tl .cnw-tl-text { position: relative; display: inline-block; margin-top: 12px; font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.3; color: var(--cnw-text); }
+.cnw-tl .cnw-tl-item.now .cnw-tl-text { font-family: "CNW Heavy", sans-serif; font-weight: 900; }
+.cnw-tl .cnw-tl-text .cnw-cover { background: var(--cnw-text); }
+.cnw-tl .cnw-tl-item.now .cnw-tl-text .cnw-cover { background: var(--cnw-signal); }
+
+/* ---------- 人物 / 机构名条 ----------
+ * 避脸规则：默认一行排（名字 + 头衔并排，高约 86px）。人物镜头里用 CNW.nameplate 的 chin 参数把它放到下巴下面 30px（胸口），
+ * 主字幕再在它下面。没有给 chin 时退回 y=1110。 */
+.cnw-name { position: absolute; left: 60px; top: var(--cnw-name-top, 1110px); display: flex; flex-direction: row; align-items: stretch; }
+.cnw-name.stack { flex-direction: column; align-items: flex-start; }
+.cnw-name .cnw-name-k { position: relative; display: flex; align-items: center; gap: 18px; padding: 10px 28px 14px 30px; background: var(--cnw-ink); color: #fff;
+  border-left: 10px solid var(--cnw-signal); font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 56px; line-height: 1.1; white-space: nowrap; }
+.cnw-name .cnw-name-k small { font-family: "CNW Num", sans-serif; font-weight: 600; font-size: 36px; color: var(--cnw-sub); letter-spacing: 1px; }
+.cnw-name .cnw-name-v { display: flex; align-items: center; padding: 8px 24px 10px 24px; background: var(--cnw-signal); color: #fff;
+  font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 36px; line-height: 1.1; white-space: nowrap; }
+.cnw-name.stack .cnw-name-v { display: inline-block; margin-left: 10px; padding-left: 30px; }
+/* 机构版：左边一个方形标志位 */
+.cnw-name .cnw-name-logo { width: 62px; height: 62px; flex: none; background: var(--cnw-signal); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-family: "CNW Heavy", sans-serif; font-size: 40px; }
+
+/* ---------- 观点结论卡（我的看法） ---------- */
+.cnw-take { position: absolute; left: 60px; width: 960px; }
+.cnw-take .cnw-take-card { position: relative; isolation: isolate; background: var(--cnw-paper); color: var(--cnw-ink); padding: 92px 56px 54px; transform-origin: 50% 0; box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+.cnw-take .cnw-take-tag { position: absolute; left: 0; top: -34px; display: flex; align-items: center; gap: 14px; padding: 12px 26px 14px; background: var(--cnw-signal); color: #fff;
+  font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 46px; line-height: 1; white-space: nowrap; }
+.cnw-take .cnw-take-q { position: absolute; right: 40px; top: 10px; font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 240px; line-height: 1; color: var(--cnw-signal); opacity: .9; }
+/* 主播头像窗：圆形小窗挂在卡片右上角，主播还在说话。里面的 <video> 用 left/top/width 把脸放进圆里 */
+.cnw-take .cnw-take-avatar { position: absolute; right: 36px; top: -120px; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: #000;
+  border: 8px solid var(--cnw-signal); box-shadow: 0 0 0 6px var(--cnw-paper), 0 20px 40px rgba(0,0,0,.4); }
+.cnw-take .cnw-take-avatar > video, .cnw-take .cnw-take-avatar > img { position: absolute; }
+.cnw-take .cnw-take-line { position: relative; display: block; width: max-content; max-width: 850px; }
+.cnw-take .cnw-take-line > span { display: inline-block; font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 104px; line-height: 1.16; letter-spacing: -1px; white-space: nowrap; }
+.cnw-take .cnw-take-line em { font-style: normal; color: var(--cnw-signal); padding: 0 4px;
+  background-image: linear-gradient(var(--cnw-marker), var(--cnw-marker)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 14px; padding-bottom: 4px; }
+.cnw-take .cnw-take-line .cnw-cover { background: var(--cnw-ink); }
+.cnw-take .cnw-take-sub { margin-top: 26px; padding-top: 22px; border-top: 3px solid #D4D9E0; font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 42px; line-height: 1.35; color: #4A5462; }
+
+/* ---------- 结尾：提问 + 评论框 + 关注 ---------- */
+.cnw-end { position: absolute; inset: 0; }
+.cnw-end .cnw-end-q { position: absolute; left: 60px; top: var(--cnw-end-top, 560px); width: 960px; }
+.cnw-end .cnw-end-line { position: relative; display: block; width: max-content; margin-bottom: 6px; }
+.cnw-end .cnw-end-line > span { display: inline-block; font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 150px; line-height: 1.1; color: var(--cnw-text); letter-spacing: -2px; white-space: nowrap; }
+.cnw-end .cnw-end-line em { font-style: normal; color: var(--cnw-signal); }
+.cnw-end .cnw-end-opts { display: flex; gap: 20px; margin-top: 34px; }
+.cnw-end .cnw-end-opt { flex: 1; display: flex; align-items: center; gap: 18px; padding: 22px 26px 24px; background: var(--cnw-panel); border: 3px solid var(--cnw-line); color: var(--cnw-text);
+  font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.15; }
+.cnw-end .cnw-end-opt b { flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: var(--cnw-signal); color: #fff;
+  font-family: "CNW Num", sans-serif; font-weight: 800; font-size: 46px; }
+.cnw-end .cnw-end-opt.alt b { background: var(--cnw-cool); color: var(--cnw-ink); }
+.cnw-end .cnw-end-input { position: absolute; left: 60px; top: var(--cnw-end-input-top, 1170px); width: 960px; height: 104px; display: flex; align-items: center; padding: 0 30px;
+  background: var(--cnw-paper); color: #8A93A0; font-family: "CNW Bold", sans-serif; font-weight: 700; font-size: 44px; }
+.cnw-end .cnw-end-input .cnw-caret { width: 5px; height: 54px; margin-left: 6px; background: var(--cnw-signal); }
+.cnw-end .cnw-end-input .cnw-end-send { margin-left: auto; padding: 12px 26px 14px; background: var(--cnw-signal); color: #fff; font-size: 40px; line-height: 1; }
+.cnw-end .cnw-end-follow { position: absolute; left: 60px; top: var(--cnw-end-follow-top, 1310px); display: flex; align-items: center; gap: 16px; padding: 14px 26px 16px;
+  border: 3px solid var(--cnw-text); color: var(--cnw-text); font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 44px; line-height: 1; white-space: nowrap; }
+.cnw-end .cnw-end-follow .cnw-dot { background: var(--cnw-signal); }
+
+/* ---------- 主字幕 ---------- */
+.cnw-caps { position: absolute; inset: 0; }
+/* 主字幕默认 y=1236；有人脸时 CNW.captions 的 faces 参数会自动挪到下巴（和名条）下面。可带一行英文（cue.en），中文在上、英文在下 */
+.cnw-cap { position: absolute; left: 40px; right: 40px; top: var(--cnw-cap-top, 1236px); text-align: center; opacity: 0; }
+.cnw-cap .cnw-cap-line { display: inline-block; font-family: "CNW Heavy", sans-serif; font-weight: 900; font-size: 74px; line-height: 1.2; color: #fff;
+  -webkit-text-stroke: 9px rgba(5,8,13,.92); paint-order: stroke fill; text-shadow: 0 4px 22px rgba(0,0,0,.6); white-space: nowrap; letter-spacing: 1px; }
+.cnw-cap .cnw-cap-en { display: block; margin-top: 6px; font-family: "CNW Num", sans-serif; font-weight: 600; font-size: 40px; line-height: 1.15; color: #E6EAF0;
+  -webkit-text-stroke: 6px rgba(5,8,13,.92); paint-order: stroke fill; text-shadow: 0 3px 14px rgba(0,0,0,.6); letter-spacing: .5px; }
+.cnw-cap .cnw-kw { position: relative; display: inline-block; color: var(--cnw-marker); margin: 0 4px; }
+.cnw-cap .cnw-kw i { position: absolute; left: 2px; right: 2px; bottom: -8px; height: 10px; background: var(--cnw-marker); transform-origin: 0 50%; transform: scaleX(0); }
+.cnw-cap .cnw-kw.signal { color: #fff; }
+.cnw-cap .cnw-kw.signal i { background: var(--cnw-signal); height: 12px; }
+
+/* ---------- 转场遮罩层 ---------- */
+.cnw-bars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cnw-bars i { position: absolute; left: 0; width: 1080px; height: 480px; transform: translateX(-1200px); }
+.cnw-bars i:nth-child(1) { top: 0; background: var(--cnw-signal); }
+.cnw-bars i:nth-child(2) { top: 480px; background: var(--cnw-ink); }
+.cnw-bars i:nth-child(3) { top: 960px; background: var(--cnw-panel2); }
+.cnw-bars i:nth-child(4) { top: 1440px; background: var(--cnw-signal); }
+.cnw-scanline { position: absolute; left: 0; top: 0; width: 1080px; height: 8px; background: var(--cnw-signal); opacity: 0;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.5), 0 -60px 80px color-mix(in srgb, var(--cnw-signal) 35%, transparent); }
+.cnw-slit { position: absolute; left: 0; top: 956px; width: 1080px; height: 8px; background: var(--cnw-signal); transform: scaleX(0); opacity: 0; }
+.cnw-glitch { position: absolute; inset: 0; pointer-events: none; }
+.cnw-glitch i { position: absolute; left: 0; width: 1080px; height: 40px; opacity: 0; mix-blend-mode: screen; }
+.cnw-glitch i:nth-child(3n+1) { background: color-mix(in srgb, var(--cnw-signal) 80%, transparent); }
+.cnw-glitch i:nth-child(3n+2) { background: color-mix(in srgb, var(--cnw-cool) 80%, transparent); }
+.cnw-glitch i:nth-child(3n) { background: rgba(255,255,255,.7); }
+.cnw-dip { position: absolute; inset: 0; background: var(--cnw-bg); opacity: 0; }

@@ -1,0 +1,17 @@
+{
+ "id": "motion-56a6a8d9-48b7-42b7-8293-5533a0ee633f",
+ "name": "Dub launches Partner Referrals",
+ "summary": "从发布物件进入一个伙伴的收益，再扩大到整个招募漏斗和明细分析，用个人结果承接产品数据。",
+ "style": "Sans-serif interface and messages, retro-style floppy labels and a clear hierarchy of statistics",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Dub — Partner referrals",
+  "summary": "Move from a launch object to one partner's earnings, then expand to the full recruitment funnel and detailed analysis, using an individual result to introduce product data."
+ },
+ "width": 1370,
+ "height": 720,
+ "editable": false
+}

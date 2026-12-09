@@ -1,0 +1,17 @@
+{
+ "id": "motion-fac0e564-4bc2-4c97-be24-3847cbdcdbb5",
+ "name": "状态词与 HyperFrames",
+ "summary": "状态词用低亮度等宽字快速变化，接着切为暗色双三角。绿色从下方向上填入标志，再让白色品牌字标展开。",
+ "style": "Pure black stage, bold white wordmark, green geometric mark and tiny captions below.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Status words resolve into a wordmark",
+  "summary": "Rapidly change dim monospace status words, then cut to a dark double triangle. Fill the mark upward with green before unfolding the white brand wordmark."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

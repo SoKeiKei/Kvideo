@@ -1,0 +1,17 @@
+{
+ "id": "motion-58611416-78a3-444d-9c15-181c7c36adf8",
+ "name": "Claude｜个人财务",
+ "summary": "用一个旅行愿望贯穿财务演示。数据负责回答能否实现、怎样实现，最后回到生活场景。",
+ "style": "Lifestyle travel footage interspersed with warm white finance cards, serif explanations and chat bubbles",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "From a wish to a budget",
+  "summary": "Establish a specific life aspiration first, assess its feasibility through data, then return to the life outcome."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

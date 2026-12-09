@@ -1,0 +1,9 @@
+{
+ "_说明": "Kvideo 的公钥：release 验更新包和定制包，service 验服务凭证。私钥只在作者那里。换钥匙时新旧公钥并存一段时间。",
+ "release": [
+  "fb689835d5b0f2cb783da8fa2e825e415a025e02a93f57f8f9307debe331aa46"
+ ],
+ "service": [
+  "194dcaa020f5b10c6c7455fde0a9d8fc5590baedbcedf691ed5135a9bd537de0"
+ ]
+}

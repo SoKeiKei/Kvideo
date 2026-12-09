@@ -1,0 +1,17 @@
+{
+ "id": "motion-b6889c36-8aff-446f-8f2d-f958a8951a4c",
+ "name": "Introducing Muse｜个人 AI 助理发布",
+ "summary": "用三个生活任务串联助理能力：从消息理解需求，展示正在做什么，再把需要用户决定的环节单独停下来。",
+ "style": "Rounded sans-serif body text, centered short headings and smaller message text",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Personal assistant tasks",
+  "summary": "Connect assistant capabilities through three everyday tasks: understand requirements from messages, show ongoing work, and pause separately at decisions that require the user."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

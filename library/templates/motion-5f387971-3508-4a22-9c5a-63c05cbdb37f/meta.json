@@ -1,0 +1,17 @@
+{
+ "id": "motion-5f387971-3508-4a22-9c5a-63c05cbdb37f",
+ "name": "Linear — coding sessions on mobile",
+ "summary": "在手机上保留代码上下文，并完成一次评论与回复。键盘出现和退出负责交代输入阶段的开始与结束。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Linear — Coding sessions on mobile",
+  "summary": "Keep code context above and the input and on-screen keyboard below; after submission, the keyboard exits and a processing state takes its place."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,134 @@
+<html data-composition-variables='[
+  {"id":"ui","type":"string","label":"真实界面截图（assets 下；建议 2 倍分辨率）","default":"assets/images/ui.png"},
+  {"id":"uiSize","type":"string","label":"截图对应的界面尺寸（CSS 像素）宽,高","default":"1920,1080"},
+  {"id":"focus","type":"string","label":"要推近的区域 x,y,宽,高（界面 CSS 像素）","default":"389,128.5,1186,666.5"},
+  {"id":"video","type":"string","label":"在区域里播放的真实成片（assets 下），可空","default":"assets/video/inset.mp4"},
+  {"id":"videoAspect","type":"string","label":"成片画幅 宽:高","default":"9:16"},
+  {"id":"areaColor","type":"color","label":"区域底色（盖住截图原内容，取界面真实底色）","default":"#FAFAFA"},
+  {"id":"kicker","type":"string","label":"左侧小字","default":"剪辑台"},
+  {"id":"title","type":"string","label":"左侧大字（2–6 字，可用 / 换行）","default":"边看/边改"},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"pushAt","type":"number","label":"第几拍推近到 focus（0 = 不推近，竖屏成片常用）","default":6},
+  {"id":"worldAt","type":"number","label":"第几拍让成片长成全屏（0 = 不做）","default":12},
+  {"id":"ground","type":"color","label":"底色","default":"#F2EFE9"},
+  {"id":"ink","type":"color","label":"字色","default":"#111111"},
+  {"id":"accent","type":"color","label":"强调色","default":"#FF5A1F"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .up-ground { position:absolute; inset:0; }
+  #root .up-cam { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #root .up-win { position:absolute; left:0; top:0; border-radius:14px; overflow:hidden;
+                  box-shadow:0 30px 80px rgba(0,0,0,.16), 0 4px 14px rgba(0,0,0,.08); }
+  #root .up-win img { position:absolute; left:0; top:0; width:100%; height:100%; }
+  #root .up-area { position:absolute; }
+  #root .up-vidwrap { position:absolute; left:0; top:0; transform-origin:0 0; overflow:hidden; }
+  #root .up-vidwrap video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .up-label { position:absolute; }
+  #root .up-kick { font-family:'KVBold'; line-height:1; letter-spacing:.02em; }
+  #root .up-title { font-family:'KVHeavy'; line-height:1.02; letter-spacing:-.03em; }
+  #root .up-w { display:inline-block; }
+</style>
+<div id="root" data-composition-id="ui-push" data-width="1920" data-height="1080">
+  <div class="up-ground"></div>
+  <div class="up-cam"><div class="up-win"><img class="up-img" alt=""><div class="up-area"></div></div></div>
+  <div class="up-vidwrap"><video id="up-video" class="clip" src="assets/video/inset.mp4" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video></div>
+  <div class="up-label"><div class="up-kick"></div><div class="up-title"></div></div>
+</div>
+<script>
+(function () {
+  // 配方：界面推近（见同目录 README）。
+  // 三个状态：① 全界面摆在右侧、左边一句标签 ② 镜头推近到 focus 区域，成片在里面播放
+  // ③（可选）成片从区域里长出来，变成画面正中满高的一块——下一个配方可以从这个状态接。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="ui-push"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const beat = 60 / (+V.bpm || 120);
+  const [uw, uh] = String(V.uiSize).split(',').map(Number);
+  const [fx, fy, fw, fh] = String(V.focus).split(',').map(Number);
+  const [aw, ah] = String(V.videoAspect).split(':').map(Number);
+
+  root.querySelector('.up-ground').style.background = V.ground;
+  const cam = root.querySelector('.up-cam'), win = root.querySelector('.up-win');
+  win.style.width = uw + 'px'; win.style.height = uh + 'px';
+  root.querySelector('.up-img').src = V.ui;
+  const area = root.querySelector('.up-area');
+
+  // 成片在区域里的位置（界面坐标）：按画幅放进区域，上下顶满
+  let vr = null;
+  const vw = root.querySelector('.up-vidwrap'), vid = root.querySelector('#up-video');
+  if (V.video) {
+    Object.assign(area.style, { left: fx + 'px', top: fy + 'px', width: fw + 'px', height: fh + 'px', background: V.areaColor });
+    const h = fh, w = h * aw / ah;
+    vr = { x: fx + (fw - w) / 2, y: fy, w, h };
+    Object.assign(vw.style, { width: vr.w + 'px', height: vr.h + 'px' });
+  } else vw.style.display = 'none';
+
+  // 标签：左侧一栏，竖排两行大字
+  const lab = root.querySelector('.up-label');
+  const kick = root.querySelector('.up-kick'), title = root.querySelector('.up-title');
+  // ---- 三个镜头状态（cam 的 x,y,s）----
+  const s0 = 0.74, margin = W * 0.04;
+  const S0 = { s: s0, x: W - uw * s0 - margin, y: (H - uh * s0) / 2 };
+  const s1 = Math.min(W * 0.9 / fw, H * 0.88 / fh);
+  const S1 = { s: s1, x: W / 2 - (fx + fw / 2) * s1, y: H / 2 - (fy + fh / 2) * s1 };
+  const colW = S0.x - margin * 2;
+  const lines = String(V.title).split('/');
+  const tsize = Math.round(Math.min(colW / Math.max(...lines.map(l => l.length)) / 0.98, H * 0.13));
+  title.style.fontSize = tsize + 'px'; title.style.color = V.ink;
+  title.innerHTML = lines.map(l => '<div>' + [...l].map(c => '<span class="up-w">' + c + '</span>').join('') + '</div>').join('');
+  kick.style.fontSize = Math.max(36, Math.round(tsize * 0.3)) + 'px'; kick.style.color = V.accent;
+  kick.style.marginBottom = Math.round(tsize * 0.22) + 'px'; kick.textContent = V.kicker;
+  lab.style.left = margin * 1.6 + 'px';
+  lab.style.top = Math.round(H / 2 - (lines.length * tsize * 1.02 + tsize * 0.52) / 2) + 'px';
+
+  const vidState = S => vr ? { x: S.x + vr.x * S.s, y: S.y + vr.y * S.s, scale: S.s } : null;
+
+  const tl = gsap.timeline({ paused: true });
+  // ① 界面进场：稍大、偏下、模糊 → 落定
+  gsap.set(cam, { x: S0.x + 60, y: S0.y + 40, scale: s0 * 1.06, filter: 'blur(14px)', opacity: 0 });
+  tl.fromTo(cam, { x: S0.x + 60, y: S0.y + 40, scale: s0 * 1.06, filter: 'blur(14px)', opacity: 0 },
+    { x: S0.x, y: S0.y, scale: s0, filter: 'blur(0px)', opacity: 1, duration: 0.7, ease: 'expo.out', immediateRender: false }, 0);
+  if (vr) {
+    const a = vidState(S0);
+    gsap.set(vw, { x: a.x + 60, y: a.y + 40, scale: s0 * 1.06, filter: 'blur(14px)', opacity: 0 });
+    tl.fromTo(vw, { x: a.x + 60, y: a.y + 40, scale: s0 * 1.06, filter: 'blur(14px)', opacity: 0 },
+      { x: a.x, y: a.y, scale: s0, filter: 'blur(0px)', opacity: 1, duration: 0.7, ease: 'expo.out', immediateRender: false }, 0);
+  }
+  // 标签：第 1 拍小字，第 2 拍起大字逐字模糊显现
+  gsap.set(kick, { opacity: 0, filter: 'blur(6px)' });
+  tl.fromTo(kick, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out', immediateRender: false }, beat * 1);
+  const ws = title.querySelectorAll('.up-w');
+  gsap.set(ws, { opacity: 0, filter: 'blur(10px)' });
+  tl.fromTo(ws, { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, stagger: 0.07, ease: 'power2.out', immediateRender: false }, beat * 2 - 0.03);
+
+  // ② 推近：0.75 秒两头缓；标签同时加速甩出左边
+  const pa = +V.pushAt || 0, tp = beat * pa - 0.75 * 0.5;
+  if (pa > 0) {
+  tl.to(cam, { x: S1.x, y: S1.y, scale: s1, duration: 0.75, ease: 'power3.inOut' }, tp);
+  if (vr) { const b = vidState(S1); tl.to(vw, { x: b.x, y: b.y, scale: s1, duration: 0.75, ease: 'power3.inOut' }, tp); }
+  tl.to(lab, { x: -W * 0.35, filter: 'blur(14px)', opacity: 0, duration: 0.42, ease: 'power3.in' }, tp);
+  }
+
+  // ③ 成片长成画面正中满高的一块；周围界面模糊淡出，底色接管
+  const wa = +V.worldAt || 0;
+  if (vr && wa > 0) {
+    const tw = beat * wa - 0.65;
+    const sF = H / vr.h, xF = (W - vr.w * sF) / 2;
+    tl.to(vw, { x: xF, y: 0, scale: sF, duration: 0.65, ease: 'power3.inOut' }, tw);
+    const C = pa > 0 ? { s: s1, x: S1.x, y: S1.y } : S0;   // 从当前镜头位置继续往里冲
+    const k = 1.35, cx = vr.x + vr.w / 2, cy = vr.y + vr.h / 2;   // 以成片中心为不动点放大
+    tl.to(cam, { scale: C.s * k, x: C.x + cx * C.s * (1 - k), y: C.y + cy * C.s * (1 - k), filter: 'blur(16px)', opacity: 0, duration: 0.65, ease: 'power3.inOut' }, tw);
+    if (pa <= 0) tl.to(lab, { x: -W * 0.3, filter: 'blur(14px)', opacity: 0, duration: 0.45, ease: 'power3.in' }, tw);
+  }
+  tl.progress(1, true).progress(0, true);
+  window.__timelines["ui-push"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>

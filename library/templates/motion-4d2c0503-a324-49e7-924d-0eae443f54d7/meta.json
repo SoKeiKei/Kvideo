@@ -1,0 +1,17 @@
+{
+ "id": "motion-4d2c0503-a324-49e7-924d-0eae443f54d7",
+ "name": "Figma node — connect frames into Weave workflows",
+ "summary": "把设计帧变成工作流节点，再接入文字、图像与样式，分出多个结果。端口和连线是核心视觉语言。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Figma — Figma in Weave",
+  "summary": "Turn a design frame into a connectable node, connect text and images to their respective slots, then branch the output into different use cases."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

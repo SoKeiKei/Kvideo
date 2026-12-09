@@ -1,0 +1,17 @@
+{
+ "id": "motion-9b6da843-20d6-40cc-994e-8e1d38561b5c",
+ "name": "排字动效 · 3.5 秒",
+ "summary": "用字的尺度和对齐方式完成整段动效：先看到字形局部，再拉回完整短句，最后拆成一列可移动的动作词。",
+ "style": "Compact bold sans-serif on horizontal guides, alternating left and right alignment",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation"
+ ],
+ "en": {
+  "name": "Typography reflow",
+  "summary": "Build the whole motion through text scale and alignment: reveal letterform details first, pull back to a complete phrase, then split it into a movable column of action words."
+ },
+ "width": 1080,
+ "height": 1350,
+ "editable": false
+}

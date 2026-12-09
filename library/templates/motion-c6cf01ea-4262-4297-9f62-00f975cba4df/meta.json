@@ -1,0 +1,17 @@
+{
+ "id": "motion-c6cf01ea-4262-4297-9f62-00f975cba4df",
+ "name": "Introducing Wabi 2.0: a new kind of messenger that makes apps and gets things done…",
+ "summary": "聊天中的信息逐渐长成可用的小应用，再让这些应用组成个人首页。",
+ "style": "Short sans-serif messages and chat text, ample white space and lightly bounded bubbles and mini-apps",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Wabi — A new kind of messenger",
+  "summary": "Let information in chat progressively become usable mini-apps, then assemble those apps into a personal homepage."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

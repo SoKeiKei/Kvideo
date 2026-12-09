@@ -1,0 +1,120 @@
+<html data-composition-variables='[
+  {"id":"name","type":"string","label":"店名 / 厂名（2–6 字最好）","default":"店名"},
+  {"id":"tagline","type":"string","label":"名字下面一句（定位、主营，6–14 字）","default":"主营什么 · 在哪个城市"},
+  {"id":"phone","type":"string","label":"电话 / 微信号（最大的那行联系方式）","default":"138-0000-0000"},
+  {"id":"phoneLabel","type":"string","label":"电话前面的小字","default":"电话 / 微信"},
+  {"id":"lines","type":"string","label":"其他信息，用 | 隔开，1–3 行（地址、营业时间、起订量）","default":"起订量 · 交期|地址：某某路 8 号"},
+  {"id":"cta","type":"string","label":"最下面的行动按钮文字，可空","default":"加微信 免费看样"},
+  {"id":"bgVideo","type":"string","label":"背景视频（会压暗、虚化），可空","default":""},
+  {"id":"bgImage","type":"string","label":"背景图片（会压暗、虚化），可空；都空就用底色","default":""},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"ground","type":"color","label":"底色（没有背景画面时）","default":"#15130F"},
+  {"id":"ink","type":"color","label":"字色","default":"#F7F3EC"},
+  {"id":"accent","type":"color","label":"强调色（分隔线、按钮）","default":"#C9A063"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .cc-bg { position:absolute; inset:-4%; overflow:hidden; }
+  #root .cc-bg video, #root .cc-bg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(18px) brightness(.42) saturate(.8); }
+  #root .cc-col { position:absolute; left:0; width:100%; text-align:center; }
+  #root .cc-name { font-family:'KVHeavy'; line-height:1.05; white-space:nowrap; letter-spacing:.02em; }
+  #root .cc-tag { font-family:'KVBold'; white-space:nowrap; letter-spacing:.08em; }
+  #root .cc-rule { display:block; margin:0 auto; transform-origin:50% 50%; }
+  #root .cc-plabel { font-family:'KVBold'; white-space:nowrap; letter-spacing:.1em; }
+  #root .cc-phone { font-family:'KVHeavy'; white-space:nowrap; letter-spacing:.01em; font-variant-numeric:tabular-nums; line-height:1.1; }
+  #root .cc-line { font-family:'KVBold'; white-space:nowrap; line-height:1.5; }
+  #root .cc-cta { display:inline-block; font-family:'KVHeavy'; white-space:nowrap; border-radius:999px; line-height:1; }
+</style>
+<div id="root" data-composition-id="contact-card" data-width="1920" data-height="1080">
+  <div class="cc-bg" id="cc-bg">
+    <video id="cc-video" class="clip" src="" data-var-src="bgVideo" muted playsinline data-start="0" data-track-index="1"></video>
+    <img id="cc-image" src="" data-var-src="bgImage" alt="">
+  </div>
+  <div class="cc-col" id="cc-c1"><div class="cc-name" id="cc-name"></div></div>
+  <div class="cc-col" id="cc-c2"><div class="cc-tag" id="cc-tag"></div></div>
+  <div class="cc-col" id="cc-c3"><i class="cc-rule" id="cc-rule"></i></div>
+  <div class="cc-col" id="cc-c4"><div class="cc-plabel" id="cc-plabel"></div><div class="cc-phone" id="cc-phone"></div></div>
+  <div class="cc-col" id="cc-c5"></div>
+  <div class="cc-col" id="cc-c6"><div class="cc-cta" id="cc-cta"></div></div>
+</div>
+<script>
+(function () {
+  // 配方：带联系方式的落版（见同目录 README）。
+  // 背景虚化慢推 → 第 0 拍名字逐字升起 → 第 1 拍一句定位 → 第 2 拍分隔线 → 第 2.5 拍电话压下来（全片最大的一行字之一）
+  // → 第 3.5 拍其他信息逐行上来 → 第 4.5 拍按钮弹出、扫一道光。之后背景继续慢推，至少停 2 秒让人记电话。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="contact-card"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  root.style.background = V.ground;
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: +V.bpm || 120, root });
+  const B = M.beat;
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || B(10);
+
+  const vid = $('#cc-video'), img = $('#cc-image');
+  if (vid && !V.bgVideo) vid.remove();
+  if (V.bgImage) img.src = V.bgImage; else img.remove();
+  if (!V.bgVideo && !V.bgImage) $('#cc-bg').remove();
+
+  // 尺寸按画宽（竖屏）/ 画高（横屏）算；名字太长自动缩
+  const U = portrait ? W : H * 1.1;
+  const nameLen = [...String(V.name || '')].length || 1;
+  const nsz = Math.round(Math.min(U * 0.19, (portrait ? W * 0.84 : W * 0.6) / (nameLen * 1.02)));
+  const gsz = Math.round(U * 0.05), psz = Math.round(Math.min(U * 0.1, (portrait ? W * 0.86 : W * 0.5) / Math.max(6, [...String(V.phone || '')].length * 0.6)));
+  const lsz = Math.max(40, Math.round(U * 0.044)), csz = Math.round(U * 0.05);
+  const color = (el) => { el.style.color = V.ink; };
+  [$('#cc-name'), $('#cc-tag'), $('#cc-plabel'), $('#cc-phone')].forEach(color);
+  $('#cc-name').style.fontSize = nsz + 'px'; $('#cc-name').textContent = V.name || '';
+  $('#cc-tag').style.fontSize = gsz + 'px'; $('#cc-tag').textContent = V.tagline || ''; $('#cc-tag').style.opacity = '.82';
+  Object.assign($('#cc-rule').style, { width: Math.round(U * 0.12) + 'px', height: Math.max(4, Math.round(U * 0.005)) + 'px', background: V.accent });
+  $('#cc-plabel').style.fontSize = Math.round(lsz * 0.9) + 'px'; $('#cc-plabel').textContent = V.phoneLabel || ''; $('#cc-plabel').style.opacity = '.7';
+  $('#cc-phone').style.fontSize = psz + 'px'; $('#cc-phone').textContent = V.phone || '';
+  const c5 = $('#cc-c5');
+  const lines = String(V.lines || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 3);
+  lines.forEach((s) => { const d = document.createElement('div'); d.className = 'cc-line'; d.textContent = s; d.style.fontSize = lsz + 'px'; d.style.color = V.ink; d.style.opacity = '.86'; c5.appendChild(d); });
+  const cta = $('#cc-cta');
+  if (V.cta) { cta.textContent = V.cta; Object.assign(cta.style, { fontSize: csz + 'px', padding: `${Math.round(csz * 0.5)}px ${Math.round(csz * 1.1)}px`, background: V.accent, color: '#111', position: 'relative', overflow: 'hidden' }); }
+  else $('#cc-c6').remove();
+
+  // 竖排位置：名字在上三分之一，联系方式在正中，按钮在下面
+  let y = Math.round(portrait ? H * 0.24 : H * 0.12);
+  const place = (id, h, gap) => { const el = $(id); if (!el) return; el.style.top = y + 'px'; y += h + gap; };
+  place('#cc-c1', nsz * 1.05, gsz * 0.5);
+  place('#cc-c2', gsz * 1.3, gsz * 1.2);
+  place('#cc-c3', 6, gsz * 1.4);
+  place('#cc-c4', lsz * 0.9 * 1.4 + psz * 1.1, lsz * 1.1);
+  place('#cc-c5', lines.length * lsz * 1.5, csz * 1.4);
+  place('#cc-c6', csz * 2, 0);
+
+  // 背景整段慢推
+  if ($('#cc-bg')) M.kenburns('#cc-bg', 0, D, { scale: 1.0 }, { scale: 1.08 });
+  // 名字逐字升起；之后整组极慢推近，不静止
+  M.enter(M.chars('#cc-name', { mask: true }), 0.05, 'rise');
+  M.enter('#cc-tag', B(1), 'blur');
+  M.enter('#cc-rule', B(2), 'wipe', { from: { clipPath: 'inset(0% 50% 0% 50%)' } });
+  M.enter('#cc-plabel', B(2.5), 'fade');
+  M.enter('#cc-phone', M.hit(B(2.5)), 'slam');
+  M.enter(c5.children, B(3.5), 'slide', { each: 0.1 });
+  if (V.cta) {
+    M.enter(cta, B(4.5), 'pop');
+    // 按钮上扫一道光
+    const glint = document.createElement('i');
+    glint.style.cssText = 'position:absolute;top:-20%;bottom:-20%;width:30%;left:0;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none';
+    cta.appendChild(glint);
+    tl.fromTo(glint, { xPercent: -120 }, { xPercent: 420, duration: 0.7, ease: 'power2.inOut', immediateRender: false }, B(5.5));
+    gsap.set(glint, { xPercent: -120 });
+  }
+  const tAll = B(4.5) + 0.4;
+  if (D - tAll > 0.6) tl.fromTo(['#cc-c1', '#cc-c2', '#cc-c3', '#cc-c4', '#cc-c5', '#cc-c6'].map($).filter(Boolean), { scale: 1 }, { scale: 1.03, duration: D - tAll, ease: 'sine.inOut', immediateRender: false }, tAll);
+  M.done('contact-card');
+})();
+</script>
+</template>
+</body>
+</html>

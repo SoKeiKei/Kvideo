@@ -1,0 +1,17 @@
+{
+ "id": "motion-c3a91b2d-1618-4d3c-9446-4f316797dcd9",
+ "name": "Goodfire — Understand and debug your AI model",
+ "summary": "把模型检查做成可跟随的研究过程：先明确对象和数据集，再确认检查计划，最后给出发现及下一步实验。",
+ "style": "Serif headings and body text evoke research notes; small monospace for statuses, paths and numbers",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Model inspection workflow",
+  "summary": "Make model inspection a research process viewers can follow: establish the subject and dataset, confirm the inspection plan, then present findings and the next experiment."
+ },
+ "width": 1332,
+ "height": 720,
+ "editable": false
+}

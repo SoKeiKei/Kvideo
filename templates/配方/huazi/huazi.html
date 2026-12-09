@@ -1,0 +1,198 @@
+<html data-composition-variables='[
+  {"id":"text","type":"string","label":"花字（2–6 字；| 分两行，第二行可以更大）","default":"单手|一按就开"},
+  {"id":"sub","type":"string","label":"下面一行小字（英文、拼音或一句补充），可空","default":"ONE HAND OPEN"},
+  {"id":"style","type":"string","label":"风格：gold 金属金（财经、干货、大气）/ pop 立体黄（带货、综艺、可爱）/ serif 粉白宋体（美妆、生活、温柔）","default":"gold"},
+  {"id":"pos","type":"string","label":"字的中心在画面哪里 x,y（0–1；默认 0.5,0.62 = 人物胸口）","default":"0.5,0.62"},
+  {"id":"size","type":"number","label":"大小倍数（1 = 竖屏画宽约 1/5 一个字）","default":1},
+  {"id":"tilt","type":"number","label":"倾斜角度（度；空或 0 用风格默认：pop -6，其余 0）","default":0},
+  {"id":"vertical","type":"number","label":"竖排（1 = 竖排，适合 serif 放在人物一侧）","default":0},
+  {"id":"at","type":"number","label":"第几秒出现","default":0.15},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.3 秒；-1 = 不收）","default":0},
+  {"id":"video","type":"string","label":"背景视频（只给样片用；平时留空，叠在口播轨上）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVSerif'; src:url('assets/fonts/kv-serif.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVCute'; src:url('assets/fonts/kv-cute.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVEn'; src:url('assets/fonts/kv-en.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .hz-bg { position:absolute; inset:0; }
+  #root .hz-bg video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .hz-wrap { position:absolute; left:0; top:0; transform-origin:50% 50%; }
+  #root .hz-line { position:relative; white-space:nowrap; line-height:1.02; text-align:center; }
+  #root .hz-ch { position:relative; display:inline-block; }
+  #root .hz-ch > span { position:absolute; left:0; top:0; }
+  #root .hz-ch > span:first-child { position:relative; }
+  #root .hz-sub { white-space:nowrap; text-align:center; display:flex; align-items:center; justify-content:center; gap:.6em; }
+  #root .hz-sub i { display:block; height:2px; width:2.2em; }
+  #root .hz-flare { position:absolute; border-radius:50%; pointer-events:none; mix-blend-mode:screen; }
+</style>
+<div id="root" data-composition-id="huazi" data-width="1920" data-height="1080">
+  <div class="hz-bg" id="hz-bg">
+    <video id="hz-video" class="clip" src="" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="hz-wrap" id="hz-wrap"></div>
+</div>
+<script>
+(function () {
+  // 配方：花字（见同目录 README）。口播里的爆点词：数字、卖点、痛点、结论。每句最多一个，停 1–2 秒就走。
+  // 每个字由三层叠成：底层（厚描边 + 立体/投影/外发光）、中层（渐变填充）、顶层（扫过的高光）。三种风格只换这三层的料和入场方式。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="huazi"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 2.5;
+  const style = ['gold', 'pop', 'serif'].includes(String(V.style).trim()) ? String(V.style).trim() : 'gold';
+  const vertical = +V.vertical === 1;
+
+  const vid = $('#hz-video');
+  if (vid && !V.video) vid.remove();
+
+  // ── 风格：字体、三层的料、默认倾斜
+  const S = {
+    gold: {
+      font: 'KVHeavy', track: '.02em', tilt: 0,
+      back: (px) => {   // 深棕厚描边 + 往下 4 层“厚度” + 暖色外发光
+        const d = []; for (let i = 1; i <= 4; i++) d.push(`0 ${(px * 0.014) * i}px 0 ${i < 4 ? '#5A2C06' : '#1A0A00'}`);
+        return { color: '#2A1404', WebkitTextStroke: `${px * 0.12}px #2A1404`, textShadow: d.join(',') + `, 0 0 ${px * 0.3}px rgba(255,140,30,.6), 0 ${px * 0.08}px ${px * 0.25}px rgba(0,0,0,.45)` };
+      },
+      fill: 'linear-gradient(180deg,#FFFDF2 0%,#FFEDB0 18%,#FFC845 42%,#8C4504 49%,#C9781A 54%,#F5B53A 70%,#FFF1BE 92%,#FFFFFF 100%)',
+      glint: 'linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 60%)',
+      sub: { font: 'KVEn', color: '#FFD978', track: '.32em', line: 'linear-gradient(90deg,rgba(247,210,122,0),#F7D27A)', shadow: '0 1px 2px #2A1404, 0 2px 10px rgba(40,15,0,.85)' },
+    },
+    pop: {
+      font: 'KVCute', track: '.01em', tilt: -6,
+      back: (px) => {   // 一层层往右下叠出来的“厚度”
+        const d = []; const n = 7; for (let i = 1; i <= n; i++) d.push(`${(px * 0.012) * i}px ${(px * 0.016) * i}px 0 ${i < n ? '#B85A00' : '#2B1600'}`);
+        return { color: '#2B1600', WebkitTextStroke: `${px * 0.14}px #2B1600`, textShadow: d.join(',') + `, ${px * 0.1}px ${px * 0.14}px ${px * 0.08}px rgba(0,0,0,.35)` };
+      },
+      fill: 'linear-gradient(180deg,#FFFDE8 0%,#FFF06A 22%,#FFD21E 55%,#FF9F0A 100%)',
+      glint: 'linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 38%)',
+      sub: { font: 'KVHeavy', color: '#FFFFFF', track: '.08em', line: null, plate: '#2B1600' },
+    },
+    serif: {
+      font: 'KVSerif', track: '.14em', tilt: 0,
+      back: (px) => ({ color: '#7A2A44', WebkitTextStroke: `${px * 0.06}px #7A2A44`, textShadow: `0 ${px * 0.03}px ${px * 0.06}px rgba(70,10,30,.55), 0 0 ${px * 0.22}px rgba(255,120,160,.75), 0 0 ${px * 0.6}px rgba(255,140,170,.45)` }),
+      fill: 'linear-gradient(180deg,#FFFFFF 0%,#FFF6F8 40%,#FFC9D8 100%)',
+      glint: 'linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 58%)',
+      sub: { font: 'KVSerif', color: '#FFFFFF', track: '.3em', line: 'linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9))', shadow: '0 1px 3px rgba(70,10,30,.8), 0 0 12px rgba(200,60,100,.8)' },
+    },
+  }[style];
+
+  // ── 尺寸：一个字的大小（竖屏约画宽 1/5）
+  const U = portrait ? W : H * 0.62;
+  const k = Math.max(0.4, Math.min(2.2, +V.size || 1));
+  const lines = String(V.text || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 2);
+  const longest = Math.max(1, ...lines.map((s) => [...s].length));
+  let px = Math.round(U * 0.2 * k * (style === 'serif' ? 0.82 : 1));
+  const maxW = W * (vertical ? 0.3 : 0.9);
+  if (!vertical && longest * px * 1.08 > maxW) px = Math.floor(maxW / (longest * 1.08));
+  if (vertical) px = Math.min(px, Math.floor(H * 0.55 / Math.max(1, longest * 1.15)));
+
+  const wrap = $('#hz-wrap');
+  const layers = [];          // 每个字：{ box, back, fill, glint }
+  const lineEls = lines.map((s, li) => {
+    const ln = document.createElement('div'); ln.className = 'hz-line';
+    // 两行时第二行大一号（主次分明）；只有一行就一样大
+    const lp = Math.round(lines.length > 1 ? (li === 0 ? px * 0.62 : px) : px);
+    Object.assign(ln.style, { fontFamily: S.font, fontSize: lp + 'px', letterSpacing: S.track });
+    if (vertical) Object.assign(ln.style, { writingMode: 'vertical-rl', display: 'inline-block', verticalAlign: 'top', margin: `0 ${lp * 0.08}px` });
+    for (const c of s) {
+      const box = document.createElement('span'); box.className = 'hz-ch';
+      const back = document.createElement('span'); back.textContent = c; Object.assign(back.style, S.back(lp));
+      const fill = document.createElement('span'); fill.textContent = c;
+      Object.assign(fill.style, { backgroundImage: S.fill, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' });
+      const glint = document.createElement('span'); glint.textContent = c;
+      Object.assign(glint.style, { backgroundImage: S.glint, backgroundSize: style === 'pop' ? '100% 100%' : '300% 100%', backgroundPosition: style === 'pop' ? '0 0' : '120% 0', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' });
+      box.appendChild(back); box.appendChild(fill); box.appendChild(glint);
+      ln.appendChild(box); layers.push({ box, back, fill, glint, line: li });
+    }
+    wrap.appendChild(ln); return ln;
+  });
+  if (vertical) wrap.style.whiteSpace = 'nowrap';
+
+  // 小字
+  let sub = null;
+  if (V.sub) {
+    sub = document.createElement('div'); sub.className = 'hz-sub';
+    const ss = Math.max(22, Math.round(px * (style === 'pop' ? 0.24 : style === 'serif' ? 0.26 : 0.2)));
+    Object.assign(sub.style, { fontFamily: S.sub.font, fontSize: ss + 'px', color: S.sub.color, letterSpacing: S.sub.track, marginTop: Math.round(px * 0.12) + 'px', textShadow: S.sub.shadow || '0 2px 8px rgba(0,0,0,.45)' });
+    const t = document.createElement('span'); t.textContent = V.sub;
+    if (S.sub.plate) Object.assign(t.style, { background: S.sub.plate, padding: '.3em .7em .35em', borderRadius: '.4em', transform: 'rotate(2deg)', display: 'inline-block' });
+    if (S.sub.line) { const a = document.createElement('i'); a.style.background = S.sub.line; const b = document.createElement('i'); b.style.background = S.sub.line; b.style.transform = 'scaleX(-1)'; sub.appendChild(a); sub.appendChild(t); sub.appendChild(b); }
+    else sub.appendChild(t);
+    if (vertical) Object.assign(sub.style, { writingMode: 'vertical-rl', display: 'inline-flex', verticalAlign: 'top', marginTop: '0', marginLeft: Math.round(px * 0.1) + 'px' });
+    wrap.appendChild(sub);
+  }
+
+  // 位置：中心对到 pos，左右不出画
+  const pos = String(V.pos || '').split(',').map(Number);
+  const cx = (pos.length === 2 && !isNaN(pos[0]) ? pos[0] : 0.5) * W, cy = (pos.length === 2 && !isNaN(pos[1]) ? pos[1] : 0.62) * H;
+  const bw = wrap.offsetWidth, bh = wrap.offsetHeight;
+  const left = Math.max(W * 0.04, Math.min(W * 0.96 - bw, cx - bw / 2));
+  Object.assign(wrap.style, { left: left + 'px', top: Math.round(cy - bh / 2) + 'px' });
+  const tilt = +V.tilt || S.tilt;
+  gsap.set(wrap, { rotation: tilt });
+
+  // 金色：身后一团暖光
+  if (style === 'gold') {
+    const f = document.createElement('div'); f.className = 'hz-flare';
+    Object.assign(f.style, { left: (left + bw / 2 - bw * 0.7) + 'px', top: (cy - bh * 0.9) + 'px', width: bw * 1.4 + 'px', height: bh * 1.8 + 'px', background: 'radial-gradient(closest-side, rgba(255,150,40,.45), rgba(255,120,20,.12) 60%, rgba(0,0,0,0))' });
+    wrap.parentNode.insertBefore(f, wrap);
+    M.enter(f, (+V.at || 0) + 0.05, 'fade', { dur: 0.4 });
+    tl.to(f, { opacity: 0.55, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 3 }, (+V.at || 0) + 0.5);
+  }
+
+  // ── 入场（按风格）
+  const t0 = Math.max(0, +V.at || 0);
+  const boxes = layers.map((l) => l.box);
+  if (style === 'gold') {
+    // 整块从大压下来、带模糊，落地时一道白光从左扫到右
+    gsap.set(wrap, { opacity: 0 });
+    tl.fromTo(wrap, { opacity: 0, scale: 1.5, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.26, ease: 'power4.out', immediateRender: false }, t0);
+    tl.fromTo(wrap, { y: 0 }, { y: px * 0.04, duration: 0.06, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, t0 + 0.24);
+    layers.forEach((l, i) => tl.fromTo(l.glint, { backgroundPosition: '120% 0' }, { backgroundPosition: '-20% 0', duration: 0.55, ease: 'power2.inOut', immediateRender: false }, t0 + 0.28 + i * 0.03));
+    layers.forEach((l, i) => tl.fromTo(l.glint, { backgroundPosition: '120% 0' }, { backgroundPosition: '-20% 0', duration: 0.7, ease: 'power2.inOut', immediateRender: false }, t0 + 1.6 + i * 0.03));
+  } else if (style === 'pop') {
+    // 逐字弹：从 0 冲到 1.25 再落回 1，带一点旋转
+    boxes.forEach((b, i) => {
+      gsap.set(b, { scale: 0, rotation: 0 });
+      const t = t0 + i * 0.06;
+      tl.fromTo(b, { scale: 0, rotation: -14 }, { scale: 1.22, rotation: 4, duration: 0.16, ease: 'power3.out', immediateRender: false }, t);
+      tl.to(b, { scale: 0.94, rotation: -1, duration: 0.09, ease: 'power2.inOut' }, t + 0.16);
+      tl.to(b, { scale: 1, rotation: 0, duration: 0.14, ease: 'back.out(3)' }, t + 0.25);
+    });
+    // 停着的时候一跳一跳（呼吸），画面不死
+    tl.to(wrap, { scale: 1.04, duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: Math.max(1, Math.floor((D - t0 - 0.8) / 0.5) * 2 - 1) }, t0 + 0.6);
+  } else {
+    // serif：逐字从模糊里浮上来，慢一点，温柔
+    boxes.forEach((b, i) => {
+      gsap.set(b, { opacity: 0 });
+      tl.fromTo(b, { opacity: 0, y: px * 0.25, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out', immediateRender: false }, t0 + i * 0.09);
+    });
+    layers.forEach((l, i) => tl.fromTo(l.glint, { backgroundPosition: '120% 0' }, { backgroundPosition: '-20% 0', duration: 0.9, ease: 'sine.inOut', immediateRender: false }, t0 + 0.5 + i * 0.05));
+    tl.fromTo(wrap, { y: 0 }, { y: -px * 0.06, duration: Math.max(0.5, D - t0), ease: 'none', data: 'constant', immediateRender: false }, t0);
+  }
+  if (sub) M.enter(sub, t0 + (style === 'serif' ? 0.4 : 0.22), style === 'pop' ? 'pop' : 'wipe', style === 'pop' ? {} : { from: { clipPath: 'inset(0% 50% 0% 50%)' }, to: { clipPath: 'inset(0% 0% 0% 0%)' }, dur: 0.45 });
+
+  // ── 收走
+  const out = +V.outAt;
+  if (out !== -1) {
+    const tOut = out > 0 ? out : Math.max(t0 + 0.9, D - 0.3);
+    if (style === 'pop') tl.to(wrap, { scale: 0, rotation: tilt + 10, duration: 0.18, ease: 'back.in(2)' }, tOut);
+    else tl.to(wrap, { opacity: 0, scale: style === 'gold' ? 1.12 : 1, filter: 'blur(10px)', duration: 0.24, ease: 'power2.in' }, tOut);
+    const fl = root.querySelector('.hz-flare'); if (fl) tl.to(fl, { opacity: 0, duration: 0.25 }, tOut);
+  }
+
+  M.done('huazi');
+})();
+</script>
+</template>
+</body>
+</html>

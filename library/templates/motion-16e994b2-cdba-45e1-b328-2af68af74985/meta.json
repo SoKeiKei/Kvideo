@@ -1,0 +1,17 @@
+{
+ "id": "motion-16e994b2-cdba-45e1-b328-2af68af74985",
+ "name": "GPT-Live-1.1 语音更新",
+ "summary": "把不同声音编排成一场点名：镜头寻找手机组，字幕给出回应，最后一台单独出现。",
+ "style": "Overhead warm-toned stage, paired phones and dialogue captions below",
+ "uses": "Product demo",
+ "tags": [
+  "Live-action editing"
+ ],
+ "en": {
+  "name": "A cast of voices",
+  "summary": "Repeated lateral movement finds different phone groups, introducing voices like a cast roll call."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

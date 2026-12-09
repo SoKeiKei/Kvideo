@@ -1,0 +1,17 @@
+{
+ "id": "motion-2d4e10c0-c178-4f7c-a365-e51b5e30b455",
+ "name": "研究界面开孔",
+ "summary": "大椭圆由多个灰紫灰绿块面组成，任务卡靠近中心黑点。整体逐渐缩小，外侧出现白色圆洞，黑点保持在画面中心。",
+ "style": "Muted paper collage, with a central black dot, white cards and thin lines maintaining information order.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "An information field focuses into research",
+  "summary": "Build a large oval from gray-purple and gray-green planes, with a task card near the central black dot. Gradually shrink the whole composition, revealing white circular openings outside while the black dot stays at frame center."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

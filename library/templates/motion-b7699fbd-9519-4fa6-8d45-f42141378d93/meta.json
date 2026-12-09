@@ -1,0 +1,17 @@
+{
+ "id": "motion-b7699fbd-9519-4fa6-8d45-f42141378d93",
+ "name": "Supabase Pipelines — near real-time analytics sync",
+ "summary": "先把流量压力画出来，再通过配置目标和持续同步解释分工，让产品作用有明确的前因与后果。",
+ "style": "Short sans-serif messages, monospace table fields, wireframe databases and thin green flow lines",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Supabase — Supabase Pipelines",
+  "summary": "Visualize traffic pressure first, then explain division of responsibilities through destination configuration and continuous synchronization, giving the product a clear cause and effect."
+ },
+ "width": 1256,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-b78b15b0-a413-459f-b2f2-dc7b2fa3f688",
+ "name": "Grok Bot can now search, read, and monitor X.",
+ "summary": "先让来源进入画面，再把多个声音压缩成摘要。一个短案例结束后，用一句能力说明收尾。",
+ "style": "Blue question on white, stacked posts and a black circular character",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Sources become a summary",
+  "summary": "Show the multiple retrieved sources first, then condense them into a thematic summary."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

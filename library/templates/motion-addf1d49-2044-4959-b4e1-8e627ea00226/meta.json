@@ -1,0 +1,17 @@
+{
+ "id": "motion-addf1d49-2044-4959-b4e1-8e627ea00226",
+ "name": "Computer for Counsel — Perplexity for lawyers",
+ "summary": "用一条专业工作链串起工具、来源和三类成果：先让人知道处理什么问题，再展示不同产物如何各司其职。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Computer for Counsel",
+  "summary": "Establish the domain, show input and sources, then provide three specific business outputs."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

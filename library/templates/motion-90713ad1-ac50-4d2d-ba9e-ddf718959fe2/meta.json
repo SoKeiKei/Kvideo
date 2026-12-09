@@ -1,0 +1,17 @@
+{
+ "id": "motion-90713ad1-ac50-4d2d-ba9e-ddf718959fe2",
+ "name": "Higgsfield — Cursor for motion designers",
+ "summary": "把制作界面与正在变化的作品放在同一画面。上方合成展示果实从整体到剖面的变化，下方轨道和指令说明这些变化是可编辑的。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Motion design workspace",
+  "summary": "Keep the canvas visible alongside the timeline and instruction area below it throughout, showing how production elements relate"
+ },
+ "width": 1080,
+ "height": 1080,
+ "editable": false
+}

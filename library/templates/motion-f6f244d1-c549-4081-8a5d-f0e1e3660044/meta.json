@@ -1,0 +1,43 @@
+{
+ "id": "motion-f6f244d1-c549-4081-8a5d-f0e1e3660044",
+ "name": "Glean Agents 发布",
+ "summary": "从一个输入框展开到跨部门工作流。任务卡、人物和数据源通过连线建立关系，结果回到可读的界面。",
+ "style": "Compact sans-serif headings, short feature descriptions and interface body text on workflow cards",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Enterprise agent workflows",
+  "summary": "Expand one input into cross-department workflows. Connect task cards, people and data sources with lines, then return results to a readable interface."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": true,
+ "files": [
+  "assets/fonts/Inter-400.woff2",
+  "assets/fonts/Inter-700.woff2",
+  "assets/fonts/OFL-inter.txt",
+  "assets/glean-wordmark.jpg",
+  "assets/gsap.min.js",
+  "assets/lfs/original-soundtrack.m4a",
+  "assets/photos/avatar-00.jpg",
+  "assets/photos/avatar-01.jpg",
+  "assets/photos/avatar-02.jpg",
+  "assets/photos/avatar-03.jpg",
+  "assets/photos/avatar-04.jpg",
+  "assets/photos/avatar-05.jpg",
+  "assets/photos/avatar-06.jpg",
+  "assets/photos/avatar-07.jpg",
+  "assets/photos/avatar-08.jpg",
+  "assets/photos/avatar-09.jpg",
+  "assets/photos/avatar-10.jpg",
+  "assets/photos/avatar-11.jpg",
+  "assets/photos/avatar-12.jpg",
+  "assets/photos/avatar-13.jpg",
+  "assets/photos/person-one.jpg",
+  "assets/photos/person-two.jpg",
+  "compositions/glean-film.html",
+  "index.html"
+ ]
+}

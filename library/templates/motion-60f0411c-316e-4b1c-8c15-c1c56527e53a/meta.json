@@ -1,0 +1,17 @@
+{
+ "id": "motion-60f0411c-316e-4b1c-8c15-c1c56527e53a",
+ "name": "Kimi Web Bridge - Kimi's browser extension.",
+ "summary": "把浏览器操作和代理反馈并排展示，让输入、执行与结果始终能互相对上。",
+ "style": "Dark-to-light blue gradient, browser left, terminal right and large section text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Browser actions beside agent feedback",
+  "summary": "Place browser actions and terminal feedback side by side to show the correspondence between the agent's plan and page results."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-4ac56dc1-dd84-452a-9d74-7388e49b7dbd",
+ "name": "Claude Code Security — vulnerability scans and patches",
+ "summary": "沿着扫描、发现、详情、修复和提交推进。每次深入都靠近相关内容，让问题与解决方案保持可追溯的对应。",
+ "style": "Sand-colored background, hand-drawn black icons, white scan cards and serif feature phrases",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Scan to Suggested Fix",
+  "summary": "Preserve the full entry → scan → issues → fix → PR sequence, revealing deeper result levels as it progresses."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

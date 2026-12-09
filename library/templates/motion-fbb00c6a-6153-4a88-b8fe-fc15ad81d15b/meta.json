@@ -1,0 +1,17 @@
+{
+ "id": "motion-fbb00c6a-6153-4a88-b8fe-fc15ad81d15b",
+ "name": "Comet｜一排星球",
+ "summary": "用一条横向星球队列做可聚焦的浏览。队列平移、球体自转和焦点放大彼此独立，背景保持安静。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Brand promotion",
+ "tags": [
+  "3D animation"
+ ],
+ "en": {
+  "name": "Focusable planet carousel",
+  "summary": "Slide spheres along one horizontal axis, clipping both ends at the viewport; slightly enlarge the active sphere and reveal its text"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

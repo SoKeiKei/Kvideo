@@ -1,0 +1,124 @@
+<html data-composition-variables='[
+  {"id":"bgVideo","type":"string","label":"背景视频（assets 下）；和 bgImage 二选一","default":"assets/video/bg.mp4"},
+  {"id":"bgImage","type":"string","label":"背景图片（assets 下）；用视频就留空","default":""},
+  {"id":"kicker","type":"string","label":"数字上面的一句小标题（4–12 字）","default":"3 条全自动产线"},
+  {"id":"from","type":"number","label":"数字从几开始滚","default":0},
+  {"id":"to","type":"number","label":"数字滚到几（卖点数字）","default":20000},
+  {"id":"decimals","type":"number","label":"小数位","default":0},
+  {"id":"prefix","type":"string","label":"数字前面的字（如 ¥），可空","default":""},
+  {"id":"unit","type":"string","label":"单位（只/天/年/㎡，1–3 字）","default":"只"},
+  {"id":"note","type":"string","label":"数字下面一句说明；[方括号] 里的字会刷荧光笔","default":"一天能出 [两万只] 杯子"},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"accent","type":"color","label":"强调色（荧光笔、数字落定时的闪色）","default":"#E8B04B"},
+  {"id":"ink","type":"color","label":"字色","default":"#FFFFFF"},
+  {"id":"shade","type":"number","label":"背景压暗（0–0.8）","default":0.5}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; background:#111; }
+  #root .bn-bg { position:absolute; inset:0; overflow:hidden; }
+  #root .bn-bg video, #root .bn-bg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .bn-shade { position:absolute; inset:0; }
+  #root .bn-kick { position:absolute; font-family:'KVBold'; line-height:1.2; white-space:nowrap; letter-spacing:.04em; }
+  #root .bn-kick i { position:absolute; left:0; top:12%; bottom:12%; border-radius:4px; }
+  #root .bn-row { position:absolute; white-space:nowrap; line-height:1; }
+  #root .bn-num { font-family:'KVHeavy'; letter-spacing:-.04em; font-variant-numeric:tabular-nums; display:inline-block; transform-origin:0 80%; }
+  #root .bn-unit { font-family:'KVHeavy'; display:inline-block; margin-left:.12em; }
+  #root .bn-rule { position:absolute; transform-origin:0 50%; border-radius:4px; }
+  #root .bn-note { position:absolute; font-family:'KVBold'; line-height:1.25; white-space:nowrap; }
+  #root .bn-note b { font-weight:inherit; position:relative; padding:0 .1em; }
+</style>
+<div id="root" data-composition-id="big-number" data-width="1920" data-height="1080">
+  <div class="bn-bg" id="bn-bg">
+    <video id="bn-video" class="clip" src="assets/video/bg.mp4" data-var-src="bgVideo" muted playsinline data-start="0" data-track-index="1"></video>
+    <img id="bn-image" src="" data-var-src="bgImage" alt="">
+  </div>
+  <div class="bn-shade" id="bn-shade"></div>
+  <div class="bn-kick" id="bn-kick"><i id="bn-bar"></i><span id="bn-kick-t"></span></div>
+  <div class="bn-row" id="bn-row"><span class="bn-num" id="bn-num"></span><span class="bn-unit" id="bn-unit"></span></div>
+  <div class="bn-rule" id="bn-rule"></div>
+  <div class="bn-note" id="bn-note"></div>
+</div>
+<script>
+(function () {
+  // 配方：卖点大数字（见同目录 README）。
+  // 背景一直慢推 → 第 0.5 拍小标题划出 → 第 1 拍数字压下来开始滚 → 第 4 拍数字落定：背景猛推一下、数字闪强调色、下划线划出
+  // → 第 5 拍说明上移进来 → 第 6 拍关键词刷荧光笔。落定后背景仍在推，不会静止。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="big-number"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: +V.bpm || 120, root });
+  const B = M.beat;
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || B(10);
+
+  // 背景：视频或图片
+  const vid = $('#bn-video'), img = $('#bn-image');
+  if (vid && !V.bgVideo) vid.remove();
+  if (V.bgImage) img.src = V.bgImage; else img.remove();
+  const sh = Math.max(0, Math.min(0.85, +V.shade || 0.5));
+  $('#bn-shade').style.background = `linear-gradient(${portrait ? '180deg' : '90deg'}, rgba(0,0,0,${sh + 0.1}) 0%, rgba(0,0,0,${sh}) 45%, rgba(0,0,0,${sh * 0.5}) 100%)`;
+
+  // 尺寸：数字是画面主角，竖屏字高约画宽 1/3，横屏约画高 1/3
+  const unitLen = [...String(V.unit || '')].length;
+  const digits = String(Math.round(Math.abs(+V.to))).length + (+V.decimals > 0 ? +V.decimals + 1 : 0) + Math.floor((String(Math.round(Math.abs(+V.to))).length - 1) / 3) * 0.4 + [...String(V.prefix || '')].length;
+  const avail = (portrait ? W * 0.86 : W * 0.6);
+  let nsz = Math.round(portrait ? W * 0.34 : H * 0.36);
+  const est = (n) => n * (digits * 0.56 + unitLen * 0.42 + 0.12);
+  if (est(nsz) > avail) nsz = Math.floor(avail / (digits * 0.56 + unitLen * 0.42 + 0.12));
+  const x0 = Math.round(portrait ? W * 0.075 : W * 0.08);
+  const top = Math.round(portrait ? H * 0.36 : H * 0.3);
+  const ksz = Math.round(portrait ? W * 0.054 : H * 0.05);
+  const nosz = Math.round(portrait ? W * 0.064 : H * 0.06);
+
+  const kick = $('#bn-kick');
+  Object.assign(kick.style, { left: x0 + 'px', top: (top - ksz * 1.9) + 'px', fontSize: ksz + 'px', color: V.ink, paddingLeft: Math.round(ksz * 0.5) + 'px' });
+  $('#bn-kick-t').textContent = V.kicker || '';
+  Object.assign($('#bn-bar').style, { width: Math.max(6, Math.round(ksz * 0.14)) + 'px', background: V.accent });
+  const row = $('#bn-row'), num = $('#bn-num'), unit = $('#bn-unit');
+  Object.assign(row.style, { left: (x0 - nsz * 0.04) + 'px', top: top + 'px', color: V.ink });
+  num.style.fontSize = nsz + 'px';
+  unit.style.fontSize = Math.round(nsz * 0.36) + 'px'; unit.textContent = V.unit || '';
+  const rule = $('#bn-rule');
+  Object.assign(rule.style, { left: x0 + 'px', top: (top + nsz * 1.06) + 'px', width: Math.round(portrait ? W * 0.3 : W * 0.18) + 'px', height: Math.max(6, Math.round(nsz * 0.035)) + 'px', background: V.accent });
+  const note = $('#bn-note');
+  Object.assign(note.style, { left: x0 + 'px', top: (top + nsz * 1.06 + nosz * 0.9) + 'px', fontSize: nosz + 'px', color: V.ink });
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  note.innerHTML = esc(V.note || '').replace(/\[([^\]]+)\]/g, '<b>$1</b>');
+
+  // ① 背景整段慢推（两头缓），第 4 拍再猛推一下
+  const bg = $('#bn-bg');
+  M.kenburns(bg, 0, D, { scale: 1.02 }, { scale: 1.12 });
+  // ② 小标题：色条先出，字从左划出
+  M.enter('#bn-bar', B(0.5), 'wipe', { from: { clipPath: 'inset(100% 0% 0% 0%)' } });
+  M.enter('#bn-kick-t', B(0.5) + 0.08, 'wipe');
+  // ③ 数字：压下来，同时开始滚；第 4 拍落定
+  M.enter(row, M.hit(B(1)), 'slam');
+  const tCount = B(1), dCount = Math.max(1.2, Math.min(1.6, B(4) - B(1) - 0.1));
+  M.count(num, tCount, dCount, +V.from || 0, +V.to, { decimals: +V.decimals || 0, prefix: V.prefix || '' });
+  const tLand = tCount + dCount;
+  tl.fromTo(num, { color: V.ink }, { color: V.accent, duration: 0.08, ease: 'power1.out', immediateRender: false }, tLand - 0.04);
+  tl.to(num, { color: V.ink, duration: 0.5, ease: 'power2.out' }, tLand + 0.3);
+  tl.fromTo(row, { scale: 1 }, { scale: 1.04, duration: 0.1, ease: 'power2.out', immediateRender: false }, tLand - 0.04);
+  tl.to(row, { scale: 1, duration: 0.4, ease: 'expo.out' }, tLand + 0.06);
+  tl.to($('#bn-shade'), { opacity: 0.7, duration: 0.1, ease: 'power1.out' }, tLand - 0.04);
+  tl.to($('#bn-shade'), { opacity: 1, duration: 0.5, ease: 'power2.out' }, tLand + 0.1);
+  M.enter(rule, tLand, 'wipe', { dur: 0.45 });
+  // ④ 说明 + 荧光笔
+  M.enter(note, Math.max(B(5), tLand + 0.35), 'slide');
+  const hl = note.querySelectorAll('b');
+  if (hl.length) M.marker(hl, Math.max(B(6), tLand + 0.8), { color: V.accent, height: 0.5 });
+  // 荧光笔上的字换成深色，读得清
+  hl.forEach((b) => { tl.to(b, { color: '#111', duration: 0.2, ease: 'power2.out' }, Math.max(B(6), tLand + 0.8) + 0.12); });
+
+  M.done('big-number');
+})();
+</script>
+</template>
+</body>
+</html>

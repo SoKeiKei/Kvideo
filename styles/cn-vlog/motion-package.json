@@ -1,0 +1,124 @@
+{
+  "specVersion": "0.2",
+  "name": "cn-vlog",
+  "version": "0.1.0",
+  "description": "探店种草 / 生活 Vlog 默认风格包（竖屏 1080×1920）：手账日记风格的手写标题、荧光笔关键词字幕和括号小字、地点定位标签、路线小条、菜单价格小票、必点/踩雷墨章、评分星、手写批注、拍立得和“快门定格成拍立得”招牌镜头、6 种纸质感转场，以及节奏、音效分类和自查规则。",
+  "license": "LicenseRef-All-Rights-Reserved",
+  "licenseFile": "LICENSE",
+  "motion": "MOTION.md",
+  "design": {
+    "path": "DESIGN.md",
+    "format": "markdown"
+  },
+  "skill": "SKILL.md",
+  "tags": [
+    "genre-default",
+    "vlog",
+    "food",
+    "vertical",
+    "mandarin",
+    "captions",
+    "transitions"
+  ],
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "role": "design",
+      "sha256": "7941304fe7bc356b681731fc56b3a1168dbab44a5c90a4a3a12edad6440d5a63"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "da8c99afe2d2b1e28eac9ec7a60f7fbefbb5a68185e05fed63dee9e7f26d0521"
+    },
+    {
+      "path": "MOTION.md",
+      "role": "motion",
+      "sha256": "a20de91f65559e29ef330e727d58c8023b696a736ce2d143b9efcf696119f9f9"
+    },
+    {
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "25c540fb50823bc870832063db43e211a58b7448b9225ca126de5ef6241d50ee"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "skill",
+      "sha256": "27bd40d2d7f901991711e7c424c0ef1685d8d98dd5724cda1f36527edec423ff"
+    },
+    {
+      "path": "elements/README.md",
+      "role": "documentation",
+      "sha256": "66256e3a3ec1a1db748936948e3a8c3754062d6acf3c641c21d791c59183824d"
+    },
+    {
+      "path": "elements/cn-vlog.css",
+      "role": "source",
+      "sha256": "7388177ceec7227df4c31b80ed1e2cda7b21049d4d082ea0ac9cd5e687352057"
+    },
+    {
+      "path": "elements/cn-vlog.js",
+      "role": "source",
+      "sha256": "2cce95364a2b029cce14e9ea1ddeb88f52483008d83d2e5327030096d48bc259"
+    },
+    {
+      "path": "elements/fonts/LXGWWenKai-Medium-GB.woff2",
+      "role": "asset",
+      "sha256": "e838ae95815f3264aa8da680b4b7f726090268c6b109ef8e6f14913bddd70151",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-LXGWWenKai.txt",
+      "role": "license",
+      "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/OFL-ZCOOLKuaiLe.txt",
+      "role": "license",
+      "sha256": "538078469839b4a2e7ad22bef4ebe41681a4e53749bb2a072144024f1d6d703d",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "elements/fonts/ZCOOLKuaiLe-Regular.woff2",
+      "role": "asset",
+      "sha256": "71ec03a19f8637c1321db476d1ccba1eb8d6c484ec3ef78d9029dadfed511b1d",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "integration/hyperframes/INTEGRATION.md",
+      "role": "documentation",
+      "sha256": "e3430e81092ddb8809ac3b53cbc4a1c11636426acb00157080a5199c822ca5ea"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/assets/subs.js",
+      "role": "source",
+      "sha256": "0b832244f444b4aba331d883e09c9717724a71c735acd6d10c34245cbe0253e1"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/caps.html",
+      "role": "source",
+      "sha256": "72fdc750e1aabc6713871bcaf60353a897908e42542980e1f0807426ee1f6744"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/compositions/fx.html",
+      "role": "source",
+      "sha256": "1f76e27ed93133d6608a00ba42a654de7bb4e33ecb698b56e54b2d3334bc2cbf"
+    },
+    {
+      "path": "integration/hyperframes/demo-scene/index.html",
+      "role": "source",
+      "sha256": "f3f045e5c06383365f967f5281e3b60523b083ccb09253533d068b6664024796"
+    },
+    {
+      "path": "integration/hyperframes/demo/contact_24.jpg",
+      "role": "asset",
+      "sha256": "6cd48e87e5543f39855ae7e25ab03b63b9d2935173983c0bb1b0cdbebd5b64bf"
+    },
+    {
+      "path": "integration/hyperframes/demo/palettes.jpg",
+      "role": "asset",
+      "sha256": "aab1fef6f777830d22cb5398c0396be7f5712201be63ede49da9f8affb263d0a"
+    }
+  ]
+}

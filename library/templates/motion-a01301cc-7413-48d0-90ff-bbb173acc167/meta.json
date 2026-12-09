@@ -1,0 +1,17 @@
+{
+ "id": "motion-a01301cc-7413-48d0-90ff-bbb173acc167",
+ "name": "ChatGPT — 73 plugins for legal work",
+ "summary": "把专业工具的能力放进具体工作环节：提出法律任务，展示操作结果，最后汇成合作工具体系。",
+ "style": "Bold sans-serif headings on white, plugin corner badges, document cards and circular icons",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Legal work across connected tools",
+  "summary": "Show multiple plugins through repeating message → interaction → evidence units; keep the current tool identity at the upper right."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

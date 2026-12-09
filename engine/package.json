@@ -1,0 +1,13 @@
+{
+  "name": "kvideo-engine",
+  "private": true,
+  "description": "Kvideo 的视频引擎：原版 HyperFrames（Apache-2.0）。node_modules 由 kv.py doctor / init 装，不进仓库。",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.9.7"
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-89fae9c1-f9fa-4d67-a213-940bcd029782",
+ "name": "Grok Bot｜分享模板",
+ "summary": "让同一个助手从私人设置走到公开模板，再被另一个工作区接收。名称和头像是贯穿三处界面的锚点。",
+ "style": "Pale blue desktop glow, white settings page and public template card",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A configured assistant becomes a template",
+  "summary": "Carry the same assistant name and avatar through settings, the public page and the recipient's view."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

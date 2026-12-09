@@ -1,0 +1,17 @@
+{
+ "id": "motion-d96e83db-9460-4d75-8e13-0a899f647087",
+ "name": "Lovable · 从 Slack 发起制作",
+ "summary": "在同一个聊天线程里呈现多人补充需求、助手交付结果、用户确认下一步。通过消息前后层次引导阅读，不把协作拆成互不相关的屏幕。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Collaborative chat building",
+  "summary": "Messages from different speakers enter the same thread, and the assistant responds after the request"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

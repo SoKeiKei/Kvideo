@@ -1,0 +1,17 @@
+{
+ "id": "motion-ccb4e364-1666-4672-80d4-cb68fb591bad",
+ "name": "Figma × Codex · 设计与实现交接",
+ "summary": "将选中的设计和批注交给实现代理，再用对应屏幕的运行结果完成交接。重点是让人看清“传了什么”。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Design to implementation",
+  "summary": "Select annotated design frames first, then pass that selection context to the implementation agent; implementation results must correspond to the selected screens."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

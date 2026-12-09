@@ -1,0 +1,17 @@
+{
+ "id": "motion-c9623fa3-6ecd-4045-9c6e-7ad574562563",
+ "name": "Figma Code Layers",
+ "summary": "代码生成的界面进入设计画布，经过协作与比较，再更新回同一个代码层。把实现和设计演成可往返的工作。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Bring code to the canvas",
+  "summary": "The code-generated interface becomes a canvas object, placed beside design variants for comparison; it remains the same code layer after updates."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

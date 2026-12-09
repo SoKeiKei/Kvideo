@@ -1,0 +1,17 @@
+{
+ "id": "motion-60b66835-4999-48ad-b942-4872ea012b85",
+ "name": "Android Drop — Find Hub, Motion Assist, Gemini",
+ "summary": "每项更新只用一个主体和一个反馈说清：地图带通知，清单带消息，照片带辅助状态。",
+ "style": "Ample white negative space, pink-blue glows and three feature-card groups",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Three features arrive",
+  "summary": "Each feature consists of a main card and a small attached feedback element."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

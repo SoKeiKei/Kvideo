@@ -1,0 +1,17 @@
+{
+ "id": "motion-e0faf135-a425-4c7a-a795-2d5c59b90ab3",
+ "name": "Zapier Motion Library",
+ "summary": "用复制失控的桌面表现繁杂工作，再让一个开关把所有噪声整理成少量完成的流程。",
+ "style": "Monospace code and filenames with retro system windows, hard-edged thin frames, saturated gradients and pixel symbols",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Zapier — OFF → ON",
+  "summary": "Use an uncontrollably duplicating desktop to represent busywork, then let one switch organize all the noise into a few completed workflows."
+ },
+ "width": 960,
+ "height": 540,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-342251b9-26fe-45a6-a4fa-697f234c9755",
+ "name": "Devin Desktop 改版",
+ "summary": "每段先显示完整窗口，再推近当前区域：会话树、终端、设备测试、规则设置与 PR。字幕固定在画面下方说明这一段的操作。",
+ "style": "Primarily white product windows, black feature captions below and pale green success feedback.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "A desktop tool shown through focused actions",
+  "summary": "Start each section with the full window, then push into the current area: session tree, terminal, device testing, rule settings or PR. Fix captions below the image to explain that section's action."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

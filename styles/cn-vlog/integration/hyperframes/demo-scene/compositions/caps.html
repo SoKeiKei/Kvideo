@@ -1,0 +1,16 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="1080" data-height="1920" data-layout-allow-caption-zone>
+    <div id="caps-box" class="cnv-caps"></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      CNV.captions(tl, document.getElementById('caps-box'), window.KV_SUBS || [], { top: 1210 });
+      tl.set({}, {}, 17);
+      window.__timelines['caps'] = tl;
+    })();
+  </script>
+</template>

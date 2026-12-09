@@ -1,0 +1,121 @@
+<html data-composition-variables='[
+  {"id":"video","type":"string","label":"背景视频（assets 下）；留空 = 透明叠加层，叠在口播素材那条轨上面（推荐）","default":""},
+  {"id":"name","type":"string","label":"名字（2–8 字）","default":"林晓"},
+  {"id":"role","type":"string","label":"身份，一行（4–16 字）","default":"质检组长 · 华盛杯业"},
+  {"id":"badge","type":"string","label":"一个小标签（做了 9 年 / 持证 / 店主），可空","default":"做了 9 年"},
+  {"id":"side","type":"string","label":"放左边还是右边（left / right）","default":"left"},
+  {"id":"y","type":"number","label":"名字所在高度（0–1，0 = 自动：竖屏 0.62、横屏 0.68）","default":0},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.5 秒自动收；-1 = 不收，停到结尾）","default":0},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"accent","type":"color","label":"强调色（竖条、小标签）","default":"#E8B04B"},
+  {"id":"ink","type":"color","label":"名字颜色","default":"#FFFFFF"},
+  {"id":"plate","type":"color","label":"身份那一行的底色","default":"#14161A"},
+  {"id":"plateInk","type":"color","label":"身份那一行的字色","default":"#FFFFFF"},
+  {"id":"shade","type":"number","label":"字后面的压暗（0–0.8；画面亮就调大）","default":0.55}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .nt-bg { position:absolute; inset:0; overflow:hidden; }
+  #root .nt-bg video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .nt-shade { position:absolute; inset:0; pointer-events:none; }
+  #root .nt-box { position:absolute; }
+  #root .nt-bar { position:absolute; top:0; bottom:0; border-radius:3px; transform-origin:50% 100%; }
+  #root .nt-name, #root .nt-role, #root .nt-badge { clip-path:inset(0% 0% 0% 0%); }
+  #root .nt-name { font-family:'KVHeavy'; line-height:1.05; white-space:nowrap; letter-spacing:.02em; text-shadow:0 4px 24px rgba(0,0,0,.35); }
+  #root .nt-row { display:flex; align-items:center; margin-top:.28em; }
+  #root .nt-role { font-family:'KVBold'; line-height:1; white-space:nowrap; padding:.42em .7em .46em; border-radius:.22em; letter-spacing:.03em; }
+  #root .nt-badge { font-family:'KVBold'; line-height:1; white-space:nowrap; padding:.42em .6em .46em; border-radius:.22em; margin-left:.4em; color:#111; }
+</style>
+<div id="root" data-composition-id="name-tag" data-width="1920" data-height="1080">
+  <div class="nt-bg" id="nt-bg">
+    <video id="nt-video" class="clip" src="" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="nt-shade" id="nt-shade"></div>
+  <div class="nt-box" id="nt-box">
+    <div class="nt-bar" id="nt-bar"></div>
+    <div class="nt-name" id="nt-name"></div>
+    <div class="nt-row" id="nt-row"><span class="nt-role" id="nt-role"></span><span class="nt-badge" id="nt-badge"></span></div>
+  </div>
+</div>
+<script>
+(function () {
+  // 配方：人名条（见同目录 README）。口播、采访时第一次出现的人，交代“谁、干什么的”。
+  // 第 0.5 拍竖条从下长出 → 第 1 拍名字逐字升起 → 第 2 拍身份条划出 → 第 3 拍小标签弹出 → 停着读 → 结尾前收走（先字后条）。
+  // 不填 video 时整层透明，叠在口播那条轨上面；首尾都是“干净画面”，前后怎么接都行。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="name-tag"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: +V.bpm || 120, root });
+  const B = M.beat;
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || B(8);
+  const right = String(V.side || '').trim() === 'right';
+
+  // 背景：有视频就铺满并很轻地推（口播画面别推太多，人会晃）；没有就透明
+  const vid = $('#nt-video');
+  if (vid && !V.video) vid.remove();
+  if (V.video) M.drift('#nt-bg', 0, D, { scale: 1.035 });
+
+  // 尺寸：名字约竖屏画宽 1/11、横屏画高 1/10；竖屏放在 62% 高度（避开底部平台按钮和字幕区）
+  const U = portrait ? W : H * 1.1;
+  const nsz = Math.round(U * (portrait ? 0.108 : 0.1));
+  const rsz = Math.round(nsz * 0.42);
+  const mx = Math.round(portrait ? W * 0.07 : W * 0.055);
+  const yy = (+V.y > 0 && +V.y < 1) ? +V.y : (portrait ? 0.62 : 0.68);
+  const box = $('#nt-box');
+  Object.assign(box.style, { top: Math.round(H * yy) + 'px', fontSize: nsz + 'px', paddingLeft: Math.round(nsz * 0.36) + 'px', paddingRight: Math.round(nsz * 0.36) + 'px' });
+  if (right) { box.style.right = mx + 'px'; box.style.textAlign = 'right'; } else box.style.left = mx + 'px';
+  const bar = $('#nt-bar');
+  Object.assign(bar.style, { width: Math.max(6, Math.round(nsz * 0.1)) + 'px', background: V.accent }, right ? { right: 0 } : { left: 0 });
+  const name = $('#nt-name');
+  Object.assign(name.style, { color: V.ink });
+  name.textContent = V.name || '';
+  const row = $('#nt-row');
+  row.style.fontSize = rsz + 'px';
+  if (right) row.style.justifyContent = 'flex-end';
+  const role = $('#nt-role');
+  Object.assign(role.style, { background: V.plate, color: V.plateInk });
+  role.textContent = V.role || '';
+  const badge = $('#nt-badge');
+  if (V.badge) { badge.textContent = V.badge; badge.style.background = V.accent; } else badge.remove();
+  if (!V.role) role.remove();
+
+  // 字后面一块从角落晕开的压暗，亮画面上也读得清；口播人脸那边不压
+  const sh = Math.max(0, Math.min(0.85, +V.shade || 0));
+  const cy = Math.round(yy * 100 + 4);
+  $('#nt-shade').style.background = `radial-gradient(ellipse ${portrait ? '95% 30%' : '60% 45%'} at ${right ? '100%' : '0%'} ${cy}%, rgba(0,0,0,${sh}) 0%, rgba(0,0,0,${sh * 0.55}) 45%, rgba(0,0,0,0) 100%)`;
+
+  // ① 压暗先起，竖条从下长出
+  M.enter('#nt-shade', B(0.25), 'fade', { dur: 0.5 });
+  M.enter(bar, B(0.5), 'fade', { from: { scaleY: 0, opacity: 1 }, to: { scaleY: 1, opacity: 1 }, dur: 0.45, ease: 'expo.out' });
+  // ② 名字逐字升起（裁切里升，干净）
+  M.enter(M.chars(name, { mask: true }), M.hit(B(1)), 'rise', { each: 0.045 });
+  // ③ 身份条从竖条那边划出，字晚一点跟上
+  const from = right ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+  if (V.role) M.enter(role, B(2), 'wipe', { from: { clipPath: from }, dur: 0.45 });
+  // ④ 小标签弹出
+  if (V.badge) M.enter(badge, M.hit(B(3)), 'pop');
+
+  // ⑤ 收走：字先往竖条那边缩进去，竖条最后收
+  const out = +V.outAt;
+  if (out !== -1) {
+    const tOut = out > 0 ? out : Math.max(B(5), D - 0.5);
+    const to = right ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+    tl.to([badge, role].filter((e) => e.isConnected), { clipPath: to, duration: 0.26, ease: 'power3.in', stagger: 0.03 }, tOut);
+    tl.to(name, { clipPath: to, duration: 0.28, ease: 'power3.in' }, tOut + 0.06);
+    tl.to(bar, { scaleY: 0, duration: 0.22, ease: 'power3.in' }, tOut + 0.22);
+    tl.to('#nt-shade', { opacity: 0, duration: 0.4, ease: 'power2.inOut' }, tOut + 0.1);
+  }
+
+  M.done('name-tag');
+})();
+</script>
+</template>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "id": "motion-58419346-fa3c-4f7f-8179-9456c2962ef9",
+ "name": "Resend Inboxes",
+ "summary": "把一个安静的深色收件箱推到前景，再用巨大标题与背光完成发布揭示。",
+ "style": "Condensed uppercase sans-serif heading, with small interface text for strong scale contrast",
+ "uses": "Product launch",
+ "tags": [
+  "Text animation"
+ ],
+ "en": {
+  "name": "Resend — INBOXES",
+  "summary": "Push a quiet dark inbox into the foreground, then complete the launch reveal with a giant heading and backlight."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

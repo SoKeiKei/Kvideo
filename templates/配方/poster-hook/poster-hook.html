@@ -1,0 +1,237 @@
+<html data-composition-variables='[
+  {"id":"cut","type":"string","label":"口播人物的抠像视频（透明底 .webm，remove-background 抠出来的）","default":"assets/video/talk-cut.webm"},
+  {"id":"cutStart","type":"number","label":"这一镜开始时，抠像视频应该播到第几秒（= 镜头开始 - 口播片段开始 + 片段入点）","default":0},
+  {"id":"question","type":"string","label":"顶上一句白色发光的问句（可空），如：为什么你存不下钱？","default":"为什么你存不下钱"},
+  {"id":"line1","type":"string","label":"大标题上面的小字（主题色），2–8 字","default":"普通人的"},
+  {"id":"title","type":"string","label":"大标题（立体金字，2–6 字）","default":"财富密码"},
+  {"id":"en","type":"string","label":"人身后的巨大英文（大写，1–2 个短词，可空）","default":"MONEY"},
+  {"id":"theme","type":"string","label":"主题色：orange 橙金（财经、干货）/ red 红（警示、揭秘）/ blue 蓝（科技、职场）","default":"orange"},
+  {"id":"scale","type":"number","label":"人缩到多大（0.6–0.95，从画面底边往下缩）","default":0.8},
+  {"id":"flash","type":"number","label":"结尾一道闪光切回口播（1 开 0 关；关掉就是人慢慢放大回去）","default":1},
+  {"id":"at","type":"number","label":"第几秒开始变成海报","default":0},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 镜头最后 0.3 秒）","default":0},
+  {"id":"video","type":"string","label":"口播原片（只给样片用；平时留空）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVEn'; src:url('assets/fonts/kv-en.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .ph-full { position:absolute; inset:0; }
+  #root .ph-full video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .ph-floor { position:absolute; left:-50%; right:-50%; bottom:-6%; height:46%; transform-origin:50% 0; }
+  #root .ph-dot { position:absolute; border-radius:50%; }
+  #root .ph-pillar { position:absolute; top:-5%; bottom:-5%; }
+  #root .ph-en { position:absolute; left:0; right:0; text-align:center; font-family:'KVEn'; line-height:.9; white-space:nowrap; }
+  #root .ph-q { position:absolute; left:4%; right:4%; text-align:center; font-family:'KVHeavy'; color:#fff; white-space:nowrap; }
+  #root .ph-title { position:absolute; left:0; right:0; text-align:center; white-space:nowrap; }
+  #root .ph-l1 { font-family:'KVHeavy'; letter-spacing:.12em; display:inline-block; }
+  #root .ph-big { font-family:'KVHeavy'; letter-spacing:.02em; line-height:1.05; }
+  #root .ph-ch { display:inline-block; position:relative; }
+  #root .ph-ch > span { display:block; }
+  #root .ph-ch > span + span { position:absolute; left:0; top:0; }
+  #root .ph-flash { position:absolute; inset:-10%; pointer-events:none; }
+</style>
+<div id="root" data-composition-id="poster-hook" data-width="1920" data-height="1080">
+  <div class="ph-full" id="ph-src">
+    <video id="ph-video" class="clip" src="" data-var-src="video" data-media-start="0" data-var-media-start="cutStart" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="ph-full" id="ph-stage">
+    <div class="ph-full" id="ph-bg"></div>
+    <div class="ph-floor" id="ph-floor"></div>
+    <div class="ph-full" id="ph-dust"></div>
+    <div class="ph-pillar" id="ph-pillar"></div>
+    <div class="ph-en" id="ph-en"></div>
+    <div class="ph-full" id="ph-person">
+      <video id="ph-cut" class="clip" src="assets/video/talk-cut.webm" data-var-src="cut" data-media-start="0" data-var-media-start="cutStart" muted playsinline data-start="0" data-track-index="2"></video>
+    </div>
+    <div class="ph-q" id="ph-q"></div>
+    <div class="ph-title" id="ph-title"></div>
+  </div>
+  <div class="ph-flash" id="ph-flash"></div>
+</div>
+<script>
+(function () {
+  // 配方：海报式开场钩子（见同目录 README）。开头 2.5–4 秒把口播画面变成一张“电影海报”：
+  // 暗底 + 透视网格 + 光柱 + 人身后的巨大英文 + 人 + 前面的中文立体金字标题 + 顶上问句，最后一道闪光切回口播。
+  // 人用抠像，开头和原画面完全重合，所以“原画面 → 海报”是人原地缩小、背景换掉，看不出接缝。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="poster-hook"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 3.5;
+  const t0 = Math.max(0, +V.at || 0);
+  const tOut = +V.outAt > 0 ? +V.outAt : Math.max(t0 + 1.2, D - 0.3);
+  const vid = $('#ph-video'); if (vid && !V.video) vid.remove();
+  const flash = +V.flash !== 0;
+
+  const TH = {
+    orange: { bg0: '#4A1C06', bg1: '#0E0603', acc: '#FF8A1E', glow: '255,128,24', en: ['#FFB25A', 'rgba(255,140,40,.22)'] },
+    red:    { bg0: '#4A0A0C', bg1: '#0C0203', acc: '#FF4433', glow: '255,60,40',  en: ['#FF7A66', 'rgba(255,60,40,.22)'] },
+    blue:   { bg0: '#0B2350', bg1: '#02060E', acc: '#46B0FF', glow: '60,160,255', en: ['#8CD0FF', 'rgba(60,160,255,.22)'] },
+  }[String(V.theme || '').trim()] || null;
+  const T = TH || { bg0: '#4A1C06', bg1: '#0E0603', acc: '#FF8A1E', glow: '255,128,24', en: ['#FFB25A', 'rgba(255,140,40,.22)'] };
+  const U = portrait ? W : H * 0.62;           // 字号基准：竖屏 = 画宽
+
+  // ── 背景：暖色径向 + 暗角
+  $('#ph-bg').style.background = `radial-gradient(ellipse 70% 55% at 50% 42%, ${T.bg0} 0%, ${T.bg1} 78%, #000 100%)`;
+  // 透视地面网格
+  const fl = $('#ph-floor');
+  const gs = Math.round(U * 0.09);
+  Object.assign(fl.style, {
+    backgroundImage: `linear-gradient(rgba(${T.glow},.55) 2px, transparent 2px), linear-gradient(90deg, rgba(${T.glow},.55) 2px, transparent 2px)`,
+    backgroundSize: `${gs}px ${gs}px`, transform: `perspective(${Math.round(H * 0.5)}px) rotateX(62deg)`,
+    WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 45%, #000 100%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 45%, #000 100%)',
+  });
+  // 光柱：人身后一道竖直的光
+  const pw = W * (portrait ? 0.5 : 0.28);
+  Object.assign($('#ph-pillar').style, {
+    left: (W - pw) / 2 + 'px', width: pw + 'px',
+    background: `linear-gradient(90deg, rgba(${T.glow},0) 0%, rgba(${T.glow},.35) 30%, rgba(255,240,210,.85) 50%, rgba(${T.glow},.35) 70%, rgba(${T.glow},0) 100%)`,
+    filter: `blur(${Math.round(U * 0.03)}px)`, transformOrigin: '50% 100%',
+  });
+  // 浮尘：固定种子，每次渲染一样
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const dust = $('#ph-dust');
+  for (let i = 0; i < 34; i++) {
+    const d = document.createElement('div'); d.className = 'ph-dot';
+    const s = U * (0.004 + rnd() * 0.009);
+    Object.assign(d.style, { width: s + 'px', height: s + 'px', left: rnd() * W + 'px', top: rnd() * H + 'px', background: `rgba(255,${200 + Math.round(rnd() * 50)},160,${0.35 + rnd() * 0.5})`, boxShadow: `0 0 ${s * 3}px rgba(${T.glow},.9)` });
+    dust.appendChild(d);
+    tl.fromTo(d, { y: 0, x: 0 }, { y: -H * (0.04 + rnd() * 0.08), x: (rnd() - 0.5) * W * 0.05, duration: Math.max(1, D), ease: 'none', data: 'constant', immediateRender: false }, 0);
+  }
+
+  // ── 人身后的英文：高度约画高 0.17（竖屏），宽度不超过画宽
+  const en = String(V.en || '').trim().toUpperCase();
+  const enEl = $('#ph-en');
+  let enPx = 0;
+  if (en) {
+    enPx = Math.round(Math.min(H * (portrait ? 0.17 : 0.34), W * 0.98 / Math.max(1, en.length * 0.5)));
+    Object.assign(enEl.style, { fontSize: enPx + 'px', top: Math.round(H * (portrait ? 0.19 : 0.1)) + 'px', backgroundImage: `linear-gradient(180deg, ${T.en[0]} 0%, ${T.en[1]} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: `drop-shadow(0 0 ${Math.round(U * 0.03)}px rgba(${T.glow},.45))` });
+    for (const c of en) { const sp = document.createElement('span'); sp.textContent = c; sp.style.display = 'inline-block'; if (c === ' ') sp.style.whiteSpace = 'pre'; enEl.appendChild(sp); }
+  } else enEl.remove();
+
+  // ── 人：从底边中点缩小；身边一圈主题色的轮廓光
+  const sc = Math.max(0.55, Math.min(0.98, +V.scale || 0.8));
+  const person = $('#ph-person');
+  gsap.set(person, { transformOrigin: '50% 100%' });
+  const rim = (a) => `drop-shadow(0 0 ${Math.round(U * 0.012)}px rgba(${T.glow},${a})) drop-shadow(0 0 ${Math.round(U * 0.04)}px rgba(${T.glow},${a * 0.6}))`;
+
+  // ── 顶上问句
+  const qEl = $('#ph-q');
+  const q = String(V.question || '').trim();
+  if (q) {
+    const qp = Math.round(Math.min(U * 0.085, W * 0.9 / Math.max(1, [...q].length)));
+    Object.assign(qEl.style, { fontSize: qp + 'px', top: Math.round(H * (portrait ? 0.08 : 0.05)) + 'px', textShadow: `0 0 ${qp * 0.25}px rgba(255,255,255,.75), 0 0 ${qp * 0.7}px rgba(${T.glow},.8), 0 ${qp * 0.06}px ${qp * 0.12}px rgba(0,0,0,.6)` });
+    for (const c of q) { const s = document.createElement('span'); s.className = 'ph-ch'; s.textContent = c; qEl.appendChild(s); }
+  } else qEl.remove();
+
+  // ── 前面的中文标题：小字主题色 + 大字立体金（和 huazi 的 gold 同一套料）
+  const ttl = $('#ph-title');
+  const big = String(V.title || '').trim();
+  const l1 = String(V.line1 || '').trim();
+  const bp = Math.round(Math.min(U * 0.2, W * 0.88 / Math.max(1, [...big].length * 1.04)));
+  let l1El = null;
+  if (l1) {
+    l1El = document.createElement('div');
+    const lp = Math.round(Math.min(bp * 0.42, W * 0.8 / Math.max(1, [...l1].length * 1.12)));
+    l1El.className = 'ph-l1';
+    Object.assign(l1El.style, { fontSize: lp + 'px', color: T.acc, textShadow: `0 ${lp * 0.05}px 0 #1A0A00, 0 0 ${lp * 0.4}px rgba(${T.glow},.85)`, marginBottom: Math.round(bp * 0.02) + 'px' });
+    l1El.textContent = l1;
+    const w1 = document.createElement('div'); w1.appendChild(l1El); ttl.appendChild(w1);
+  }
+  const bigEl = document.createElement('div'); bigEl.className = 'ph-big';
+  bigEl.style.fontSize = bp + 'px';
+  const chars = [];
+  for (const c of big) {
+    const box = document.createElement('span'); box.className = 'ph-ch';
+    const back = document.createElement('span'); back.textContent = c;
+    const dd = []; for (let i = 1; i <= 4; i++) dd.push(`0 ${(bp * 0.014) * i}px 0 ${i < 4 ? '#5A2C06' : '#1A0A00'}`);
+    Object.assign(back.style, { color: '#2A1404', WebkitTextStroke: `${bp * 0.12}px #2A1404`, textShadow: dd.join(',') + `, 0 0 ${bp * 0.35}px rgba(${T.glow},.7), 0 ${bp * 0.08}px ${bp * 0.25}px rgba(0,0,0,.6)` });
+    const fill = document.createElement('span'); fill.textContent = c;
+    Object.assign(fill.style, { backgroundImage: 'linear-gradient(180deg,#FFFDF2 0%,#FFEDB0 18%,#FFC845 42%,#8C4504 49%,#C9781A 54%,#F5B53A 70%,#FFF1BE 92%,#FFFFFF 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' });
+    const glint = document.createElement('span'); glint.textContent = c;
+    Object.assign(glint.style, { backgroundImage: 'linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 60%)', backgroundSize: '300% 100%', backgroundPosition: '120% 0', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' });
+    box.appendChild(back); box.appendChild(fill); box.appendChild(glint); bigEl.appendChild(box);
+    chars.push({ box, glint });
+  }
+  ttl.appendChild(bigEl);
+  ttl.style.top = Math.round(H * (portrait ? 0.66 : 0.6)) + 'px';
+
+  // 闪光层
+  const fx = $('#ph-flash');
+  fx.style.background = `radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,255,240,1) 0%, rgba(255,220,170,.95) 35%, rgba(${T.glow},.8) 70%, rgba(${T.glow},0) 100%)`;
+
+  // ── 动
+  // 0) 一开始海报层不可见，只有人（与下面原片重合）
+  const bgLayers = ['#ph-bg', '#ph-floor', '#ph-dust', '#ph-pillar'];
+  gsap.set(bgLayers, { opacity: 0 });
+  gsap.set(fx, { opacity: 0 });
+  gsap.set(person, { scale: 1, filter: rim(0) });
+  // 1) 背景压上来，人原地缩到海报里的位置（先快后慢）
+  //    背景几乎硬切（0.07 秒），盖一下淡闪光；人等背景盖满了再缩，不然会看到下面原片里大一号的人（重影）
+  tl.fromTo('#ph-bg', { opacity: 0 }, { opacity: 1, duration: 0.07, ease: 'none', immediateRender: false }, t0);
+  tl.fromTo(fx, { opacity: 0.55, scale: 1 }, { opacity: 0, scale: 1.2, duration: 0.3, ease: 'power2.out', immediateRender: false }, t0);
+  tl.fromTo(person, { scale: 1 }, { scale: sc, duration: 0.55, ease: 'expo.out', immediateRender: false }, t0 + 0.07);
+  tl.fromTo(person, { filter: rim(0) }, { filter: rim(0.9), duration: 0.5, ease: 'power2.out', immediateRender: false }, t0 + 0.15);
+  // 2) 光柱从下往上长出来，带一下过曝
+  tl.fromTo('#ph-pillar', { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.45, ease: 'expo.out', immediateRender: false }, t0 + 0.08);
+  tl.to('#ph-pillar', { opacity: 0.7, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 3, data: 'constant' }, t0 + 0.6);
+  tl.fromTo('#ph-floor', { opacity: 0, y: H * 0.04 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', immediateRender: false }, t0 + 0.1);
+  tl.fromTo('#ph-dust', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out', immediateRender: false }, t0 + 0.2);
+  // 3) 英文：字距从很开收拢
+  if (en) {
+    gsap.set(enEl, { opacity: 0 });
+    // 字距从很开收拢：每个字母各自往中间移（不动 letter-spacing，避免渲染时一跳一跳）
+    const ls = [...enEl.children], mid = (ls.length - 1) / 2;
+    tl.fromTo(enEl, { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out', immediateRender: false }, t0 + 0.18);
+    ls.forEach((sp, i) => tl.fromTo(sp, { x: (i - mid) * enPx * 0.4 }, { x: 0, duration: 0.7, ease: 'expo.out', immediateRender: false }, t0 + 0.18));
+  }
+  // 4) 问句一个字一个字亮起
+  if (q) qEl.querySelectorAll('.ph-ch').forEach((c, i) => {
+    gsap.set(c, { opacity: 0 });
+    tl.fromTo(c, { opacity: 0, y: -U * 0.02, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out', immediateRender: false }, t0 + 0.3 + i * 0.04);
+  });
+  // 5) 小字横着擦出来，大字一个个砸下来，再扫一道光
+  if (l1El) {
+    gsap.set(l1El, { opacity: 0 });
+    tl.fromTo(l1El, { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out', immediateRender: false }, t0 + 0.45);
+  }
+  chars.forEach(({ box }, i) => {
+    gsap.set(box, { opacity: 0 });
+    tl.fromTo(box, { opacity: 0, scale: 1.8, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.26, ease: 'back.out(2.2)', immediateRender: false }, t0 + 0.58 + i * 0.07);
+  });
+  if (chars.length) {   // 最后一个字落下：整行顿一下 + 光柱亮一下
+    const th = M.hit(t0 + 0.58 + (chars.length - 1) * 0.07 + 0.2);
+    tl.fromTo(bigEl, { scale: 1.07 }, { scale: 1, duration: 0.3, ease: 'power3.out', immediateRender: false }, th);
+    tl.fromTo('#ph-pillar', { filter: `blur(${Math.round(U * 0.03)}px) brightness(1.8)` }, { filter: `blur(${Math.round(U * 0.03)}px) brightness(1)`, duration: 0.4, ease: 'power2.out', immediateRender: false }, th);
+  }
+  chars.forEach(({ glint }, i) => tl.fromTo(glint, { backgroundPosition: '120% 0' }, { backgroundPosition: '-20% 0', duration: 0.6, ease: 'power2.inOut', immediateRender: false }, t0 + 1.05 + i * 0.03));
+  // 6) 整张海报慢慢推近
+  tl.fromTo('#ph-stage', { scale: 1 }, { scale: 1.05, duration: Math.max(1, tOut - t0), ease: 'none', data: 'constant', immediateRender: false }, t0);
+
+  // 7) 收：闪光切回 / 人放大回去
+  const fade = ['#ph-bg', '#ph-floor', '#ph-dust', '#ph-pillar', enEl, qEl, ttl].filter((e) => e && (typeof e === 'string' || e.isConnected));
+  if (flash) {
+    tl.fromTo(fx, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.3, duration: 0.14, ease: 'power2.in', immediateRender: false }, tOut - 0.14);
+    tl.set(fade, { opacity: 0 }, tOut);
+    tl.set('#ph-stage', { scale: 1 }, tOut);
+    tl.set(person, { scale: 1, filter: rim(0) }, tOut);
+    tl.to(fx, { opacity: 0, duration: 0.22, ease: 'power2.out' }, tOut);
+  } else {
+    tl.to([enEl, qEl, ttl].filter((e) => e && e.isConnected), { opacity: 0, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in' }, tOut - 0.3);
+    tl.to('#ph-stage', { scale: 1, duration: 0.4, ease: 'power3.inOut' }, tOut - 0.15);
+    tl.to(person, { scale: 1, filter: rim(0), duration: 0.4, ease: 'power3.inOut' }, tOut - 0.15);
+    tl.to(['#ph-bg', '#ph-floor', '#ph-dust', '#ph-pillar'], { opacity: 0, duration: 0.2, ease: 'power2.in' }, tOut + 0.1);
+  }
+
+  M.done('poster-hook');
+})();
+</script>
+</template>
+</body>
+</html>

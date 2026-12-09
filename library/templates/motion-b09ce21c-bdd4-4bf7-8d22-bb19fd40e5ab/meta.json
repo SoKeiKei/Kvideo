@@ -1,0 +1,17 @@
+{
+ "id": "motion-b09ce21c-bdd4-4bf7-8d22-bb19fd40e5ab",
+ "name": "Perps 上线",
+ "summary": "按真实操作次序讲清一笔订单：选资产，设置金额和杠杆，配置风险条件，确认后查看持仓。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perpetual order workflow",
+  "summary": "Push from the terminal overview into the action form, then fill in amount, leverage and risk conditions in order before submitting"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

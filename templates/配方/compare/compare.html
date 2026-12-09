@@ -1,0 +1,114 @@
+<html data-composition-variables='[
+  {"id":"aVideo","type":"string","label":"“以前 / 别人家”的视频（assets 下）；和 aImage 二选一","default":""},
+  {"id":"aImage","type":"string","label":"“以前 / 别人家”的图片","default":"assets/images/a.jpg"},
+  {"id":"bVideo","type":"string","label":"“现在 / 我们家”的视频；和 bImage 二选一","default":""},
+  {"id":"bImage","type":"string","label":"“现在 / 我们家”的图片","default":"assets/images/b.jpg"},
+  {"id":"labelA","type":"string","label":"左边的名签（2–8 字）","default":"普通杯"},
+  {"id":"labelB","type":"string","label":"右边的名签（2–8 字）","default":"我们的杯"},
+  {"id":"title","type":"string","label":"最后一句结论（6–14 字）；[方括号] 里的字用强调色","default":"差别就在 [内胆]"},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"accent","type":"color","label":"强调色（右边名签、结论关键词）","default":"#E0592A"},
+  {"id":"ink","type":"color","label":"字色","default":"#FFFFFF"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; background:#111; }
+  #root .cp-side { position:absolute; inset:0; overflow:hidden; }
+  #root .cp-media { position:absolute; inset:0; }
+  #root .cp-media video, #root .cp-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .cp-dim { position:absolute; inset:0; background:rgba(0,0,0,.18); }
+  #root .cp-div { position:absolute; top:0; height:100%; }
+  #root .cp-line { position:absolute; left:50%; top:0; height:100%; transform:translateX(-50%); background:#fff; box-shadow:0 0 24px rgba(0,0,0,.35); }
+  #root .cp-knob { position:absolute; left:50%; border-radius:50%; background:#fff; box-shadow:0 8px 28px rgba(0,0,0,.35); transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; font-family:'KVHeavy'; color:#111; }
+  #root .cp-tag { position:absolute; font-family:'KVHeavy'; line-height:1; white-space:nowrap; padding:.32em .6em; border-radius:.3em; }
+  #root .cp-shade { position:absolute; left:0; right:0; bottom:0; }
+  #root .cp-title { position:absolute; left:0; width:100%; text-align:center; font-family:'KVHeavy'; line-height:1.1; white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="compare" data-width="1920" data-height="1080">
+  <div class="cp-side" id="cp-a"><div class="cp-media" id="cp-am">
+    <video id="cp-av" class="clip" src="" data-var-src="aVideo" muted playsinline data-start="0" data-track-index="1"></video>
+    <img id="cp-ai" src="assets/images/a.jpg" data-var-src="aImage" alt="">
+  </div><div class="cp-dim"></div></div>
+  <div class="cp-side" id="cp-b"><div class="cp-media" id="cp-bm">
+    <video id="cp-bv" class="clip" src="" data-var-src="bVideo" muted playsinline data-start="0" data-track-index="2"></video>
+    <img id="cp-bi" src="assets/images/b.jpg" data-var-src="bImage" alt="">
+  </div></div>
+  <div class="cp-div" id="cp-div"><div class="cp-line" id="cp-line"></div><div class="cp-knob" id="cp-knob">‹ ›</div></div>
+  <div class="cp-tag" id="cp-ta"></div>
+  <div class="cp-tag" id="cp-tb"></div>
+  <div class="cp-shade" id="cp-shade"></div>
+  <div class="cp-title" id="cp-title"></div>
+</div>
+<script>
+(function () {
+  // 配方：前后对比（见同目录 README）。
+  // 左边先满屏 + 名签 → 第 2 拍分隔线从右边推到正中，右边换成另一边 + 名签（两边各占一半，停 3 拍让人看）
+  // → 第 6 拍分隔线推到最左，右边占满 → 第 7 拍底部结论。两边画面一直在慢推。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="compare"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: +V.bpm || 120, root });
+  const B = M.beat;
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || B(12);
+
+  const pick = (v, i, vv, iv) => { const ve = $(v), ie = $(i); if (ve && !vv) ve.remove(); if (iv) ie.src = iv; else ie.remove(); };
+  pick('#cp-av', '#cp-ai', V.aVideo, V.aImage);
+  pick('#cp-bv', '#cp-bi', V.bVideo, V.bImage);
+
+  const tsz = Math.round(portrait ? W * 0.056 : H * 0.05);
+  const knob = Math.round(tsz * 1.9);
+  const lw = Math.max(6, Math.round(W * 0.006));
+  Object.assign($('#cp-div').style, { width: '0px' });
+  Object.assign($('#cp-line').style, { width: lw + 'px' });
+  Object.assign($('#cp-knob').style, { width: knob + 'px', height: knob + 'px', top: (H * 0.5) + 'px', fontSize: Math.round(knob * 0.42) + 'px' });
+  const ta = $('#cp-ta'), tb = $('#cp-tb');
+  const ty = Math.round(portrait ? H * 0.14 : H * 0.1);
+  Object.assign(ta.style, { left: Math.round(W * 0.05) + 'px', top: ty + 'px', fontSize: tsz + 'px', background: 'rgba(20,20,20,.78)', color: '#fff' });
+  Object.assign(tb.style, { right: Math.round(W * 0.05) + 'px', top: ty + 'px', fontSize: tsz + 'px', background: V.accent, color: '#fff' });
+  ta.textContent = V.labelA || ''; tb.textContent = V.labelB || '';
+  const ttsz = Math.round(portrait ? W * 0.085 : H * 0.085);
+  $('#cp-shade').style.height = Math.round(H * 0.34) + 'px';
+  $('#cp-shade').style.background = 'linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0))';
+  const title = $('#cp-title');
+  Object.assign(title.style, { top: Math.round(portrait ? H * 0.8 : H * 0.78) + 'px', fontSize: ttsz + 'px', color: V.ink });
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  // 逐字包好（方括号里的字用强调色），入场时逐字落定
+  let hot = false; title.innerHTML = [...String(V.title || '')].map((c) => { if (c === '[') { hot = true; return ''; } if (c === ']') { hot = false; return ''; }
+    return `<span class="cp-c" style="display:inline-block${hot ? ';color:' + V.accent : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`; }).join('');
+
+  // 两边画面整段慢推
+  M.kenburns('#cp-am', 0, D, { scale: 1.02, x: 0 }, { scale: 1.16, x: -W * 0.03 });
+  M.kenburns('#cp-bm', 0, D, { scale: 1.18, x: W * 0.04 }, { scale: 1.02, x: 0 });
+
+  // 分隔线位置 p（0–1）同时控制：B 的裁切、线的位置
+  const pos = { p: 1 };
+  const apply = () => { const x = W * pos.p; $('#cp-b').style.clipPath = `inset(0px 0px 0px ${x}px)`; $('#cp-div').style.left = x + 'px'; };
+  gsap.set(pos, { p: 1, onUpdate: apply }); apply();
+  const move = (t, to, dur) => tl.to(pos, { p: to, duration: dur, ease: 'power3.inOut', onUpdate: apply }, t);
+  // 每次时间线跳转都按当前 p 摆好（剪辑台往回拖也对）
+  tl.eventCallback('onUpdate', apply);
+
+  // ① 左名签
+  M.enter(ta, B(0.5), 'wipe');
+  // ② 第 2 拍：分隔线推到正中；右名签
+  move(M.hit(B(2)), 0.5, 0.9);
+  M.enter(tb, B(3), 'wipe', { from: { clipPath: 'inset(0% 0% 0% 100%)' } });
+  // ③ 第 6 拍：推到最左，右边占满；左名签退场；线和把手随后淡掉
+  move(M.hit(B(6)), 0, 0.8);
+  M.exit(ta, B(6), 'fade');
+  tl.to('#cp-div', { opacity: 0, duration: 0.25, ease: 'power2.in' }, B(6) + 0.6);
+  // ④ 第 7 拍：底部结论
+  M.enter('#cp-shade', B(6.5), 'fade', { dur: 0.5 });
+  M.enter(title.querySelectorAll('.cp-c'), B(7), 'settle');
+  M.done('compare');
+})();
+</script>
+</template>
+</body>
+</html>

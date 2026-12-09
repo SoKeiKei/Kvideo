@@ -1,0 +1,15 @@
+cn-vlog 风格包
+
+Copyright (c) 2026 Kei
+
+本包原创部分（文档、elements/cn-vlog.css、elements/cn-vlog.js、integration/ 下的示范代码和脚本、示范接触表）随 Kvideo 提供，按 Apache License 2.0 授权（全文见仓库根目录 LICENSE）。
+
+随包字体不按上面的许可，各自按 SIL Open Font License 1.1 授权，许可文本放在字体旁边，不得删除：
+
+- 站酷快乐体（ZCOOL KuaiLe，The ZCOOL KuaiLe Project Authors）  elements/fonts/OFL-ZCOOLKuaiLe.txt
+  （Google Fonts 发布的 TTF 保留全部字符转为 WOFF2，未改字形）
+- 霞鹜文楷 Medium（LXGW WenKai，LXGW）                          elements/fonts/OFL-LXGWWenKai.txt
+  （官方 v1.530 TTF 按 GB2312 + ASCII + 常用标点子集化为 WOFF2；依据许可文本开头的
+   “ADDITIONAL PERMISSION”，为网页字体分发而子集化/转换的版本可继续使用保留字体名）
+
+示范视频里用到的食物/店面画面（AI 生成）、音效和配乐不在本包内，也不随包分发。

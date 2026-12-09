@@ -1,0 +1,13 @@
+<template>
+<style>#root{position:absolute;inset:0;overflow:hidden}</style>
+<div id="root" data-composition-id="wipe" data-width="1080" data-height="1920">
+  <div id="w-rib" class="tp-rib"></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+TP.ribWipe(tl, "#w-rib", 0);      // 宿主 data-start 就是转场起点；0.25 秒时全满，0.65 秒收完
+window.__timelines["wipe"] = tl;
+})();
+</script>
+</template>

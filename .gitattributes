@@ -1,0 +1,6 @@
+# Windows 批处理必须是 CRLF 换行
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# macOS 双击脚本保持 LF
+*.command text eol=lf
+*.sh text eol=lf

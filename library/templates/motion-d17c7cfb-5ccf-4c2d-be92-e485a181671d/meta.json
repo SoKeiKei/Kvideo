@@ -1,0 +1,17 @@
+{
+ "id": "motion-d17c7cfb-5ccf-4c2d-be92-e485a181671d",
+ "name": "Perplexity Projects — hubs for ongoing work",
+ "summary": "所有文件、任务与对话都属于同一个项目。通过归属和返回关系，把项目空间演成持续工作的地方。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Projects in Computer",
+  "summary": "Files and multiple tasks belong to the same project rather than appearing as unrelated floating cards."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

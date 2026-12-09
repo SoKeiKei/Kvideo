@@ -1,0 +1,15 @@
+{
+ "id": "studio-product-promo",
+ "name": "Product Promo",
+ "summary": "Multi-scene product showcase with SVG assets",
+ "style": "",
+ "uses": "",
+ "tags": [],
+ "en": {
+  "name": "",
+  "summary": ""
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": true
+}

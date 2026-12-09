@@ -1,0 +1,17 @@
+{
+ "id": "motion-713872a8-8a62-4e4f-abc1-867d74c642e3",
+ "name": "Supabase — connector in Gemini Enterprise",
+ "summary": "一次启用动作把数据源接入对话：打开菜单、开启连接器、输入针对该数据源的问题，再以双品牌组合结束。",
+ "style": "Centered sans-serif phrases and input text, small connector names and similarly sized partner marks",
+ "uses": "Partnership announcement",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Supabase — Supabase × Gemini",
+  "summary": "Connect a data source to the conversation through one enable action: open the menu, enable the connector, ask a source-specific question, then end with both brands."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

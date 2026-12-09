@@ -1,0 +1,17 @@
+{
+ "id": "motion-b954c1dc-91c2-4d5b-bc28-8cfbf156b220",
+ "name": "上下文环形标题",
+ "summary": "用极少的文字和细圆环，把注意力从代理引向它依赖的上下文。",
+ "style": "Small, widely tracked monospace, a centered single-line phrase and warm orange keywords",
+ "uses": "Brand promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Parallel Web Systems — Agents and context",
+  "summary": "Use minimal text and thin rings to shift attention from the agent to the context it depends on."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

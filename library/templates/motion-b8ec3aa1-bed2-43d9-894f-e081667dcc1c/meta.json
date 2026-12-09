@@ -1,0 +1,17 @@
+{
+ "id": "motion-b8ec3aa1-bed2-43d9-894f-e081667dcc1c",
+ "name": "Loops 能按星期跑",
+ "summary": "一次设置依次确定周期、星期和时间，最后用自然语言确认结果。重点是表单状态的持续与组合。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Linear — Engineering meeting prep",
+  "summary": "Select weekly recurrence before showing the weekday multi-select, then set the time; after completion, summarize the rule in natural language in the overview."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

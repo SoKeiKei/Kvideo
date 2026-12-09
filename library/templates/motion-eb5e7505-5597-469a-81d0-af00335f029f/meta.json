@@ -1,0 +1,17 @@
+{
+ "id": "motion-eb5e7505-5597-469a-81d0-af00335f029f",
+ "name": "Cloud Computer：部署与使用云电脑",
+ "summary": "围绕一台持续存在的云电脑安排演示：建立环境，查看资源，再把它用于部署和运行服务。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Cloud computer workflow",
+  "summary": "Explain the persistent execution environment first, then prove it through three examples: bots, scraping and deployment"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

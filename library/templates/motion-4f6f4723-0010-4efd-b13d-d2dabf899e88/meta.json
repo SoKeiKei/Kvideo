@@ -1,0 +1,17 @@
+{
+ "id": "motion-4f6f4723-0010-4efd-b13d-d2dabf899e88",
+ "name": "Manus Slides｜演示文稿发布",
+ "summary": "把演示文稿从一条请求展开为一整套有结构的页面。用少量重点页说明层级，再用合集展示变化和规模。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Slide creation and variety",
+  "summary": "Give explicit course requirements first, then demonstrate completeness through a contents page, charts and exercise pages"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

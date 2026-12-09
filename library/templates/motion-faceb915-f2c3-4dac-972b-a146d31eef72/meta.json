@@ -1,0 +1,17 @@
+{
+ "id": "motion-faceb915-f2c3-4dac-972b-a146d31eef72",
+ "name": "Perplexity Computer 能完全本地跑在 Mac 上",
+ "summary": "先交代任务在哪里运行，再展示它完成了什么。报告、待办和本地应用联动依次扩展“本地执行”的含义。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Perplexity — Run tasks locally",
+  "summary": "Show the execution location before running the task, then demonstrate local operation through a result report and to-do list."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

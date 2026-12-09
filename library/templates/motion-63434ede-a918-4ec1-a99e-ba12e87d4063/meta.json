@@ -1,0 +1,17 @@
+{
+ "id": "motion-63434ede-a918-4ec1-a99e-ba12e87d4063",
+ "name": "Cursor SDK — We’re introducing the Cursor SDK so you…",
+ "summary": "先写一个最小 SDK 例子，在旁边运行它，再只改配置切换执行环境。通过代码与终端的对应说明接口的一致性。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "SDK code and terminal",
+  "summary": "Write code progressively, then shrink it into the left column while the terminal on the right executes the same configuration"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

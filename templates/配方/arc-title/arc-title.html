@@ -1,0 +1,93 @@
+<html data-composition-variables='[
+  {"id":"text","type":"string","label":"弧形字（2–12 字）；用 | 分两句就是先后两句在同一条弧上替换","default":"姐妹们看过来|秋冬必入小皮鞋"},
+  {"id":"look","type":"string","label":"样子：white 白字黑粗边（通用）/ yellow 柠檬黄字黑边（知识、种草）/ pink 白字粉边粉光（美妆、少女）","default":"white"},
+  {"id":"cx","type":"number","label":"弧的圆心 x（0–1，对准人头中心）","default":0.5},
+  {"id":"top","type":"number","label":"弧顶在画面多高（0–1，放在头顶上方一点）","default":0.12},
+  {"id":"radius","type":"number","label":"弧的半径（画宽的比例，越大越平）","default":0.42},
+  {"id":"at","type":"string","label":"每句出现的秒数（逗号隔开）；空 = 第一句 0.1 秒，之后平分","default":""},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.2 秒；-1 = 不收）","default":0},
+  {"id":"video","type":"string","label":"背景视频（只给样片用；平时留空，叠在口播轨上）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .ac-full { position:absolute; inset:0; }
+  #root .ac-full video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .ac-line { position:absolute; left:0; top:0; width:0; height:0; }
+  #root .ac-ch { position:absolute; left:0; top:0; font-family:'KVHeavy'; line-height:1; white-space:pre; }
+</style>
+<div id="root" data-composition-id="arc-title" data-width="1920" data-height="1080">
+  <div class="ac-full" id="ac-bg">
+    <video id="ac-video" class="clip" src="" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="ac-full" id="ac-layer"></div>
+</div>
+<script>
+(function () {
+  // 配方：头顶弧形字（见同目录 README）。一句话沿着一条圆弧排在人头顶上，贴着头的轮廓，
+  // 整条弧从小弹大地蹦出来，字再挨个跳一下。开场宣言、反问、口号用。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="arc-title"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 2.5;
+  const vid = $('#ac-video'); if (vid && !V.video) vid.remove();
+  const look = ['white', 'yellow', 'pink'].includes(String(V.look).trim()) ? String(V.look).trim() : 'white';
+  const U = portrait ? W : H * 0.62;
+  const S = {
+    white:  { color: '#FFFFFF', stroke: '#1D1B1A', shadow: 'rgba(0,0,0,.45)', glow: null },
+    yellow: { color: '#FEFF8B', stroke: '#1A1A1A', shadow: 'rgba(0,0,0,.45)', glow: null },
+    pink:   { color: '#FFFFFF', stroke: '#E0607F', shadow: 'rgba(120,20,50,.35)', glow: 'rgba(255,140,170,.85)' },
+  }[look];
+
+  const lines = String(V.text || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 3);
+  const ats = String(V.at || '').split(',').map(parseFloat).filter((x) => !isNaN(x));
+  const tOut = +V.outAt === -1 ? null : (+V.outAt > 0 ? +V.outAt : Math.max(0.6, D - 0.2));
+  const R = (+V.radius || 0.42) * W;
+  const cx = (isNaN(+V.cx) ? 0.5 : +V.cx) * W;
+  const topY = (isNaN(+V.top) ? 0.12 : +V.top) * H;
+  const cy = topY + R;                         // 圆心在弧顶下面一个半径
+
+  const made = lines.map((txt, li) => {
+    const cs = [...txt];
+    // 字号：短句大、长句小；弧跨度最多 140°
+    const fs = Math.round(Math.min(U * 0.11, (R * 2.44) / (cs.length * 1.08)));
+    const step = (fs * 1.06) / R;                // 每个字占的弧度
+    const span = step * (cs.length - 1);
+    const line = document.createElement('div'); line.className = 'ac-line'; line.setAttribute('data-layout-allow-overlap', '');   // 弧上相邻的字外框斜着会叠一点
+    Object.assign(line.style, { left: cx + 'px', top: cy + 'px' });
+    const chars = cs.map((c, i) => {
+      const a = -span / 2 + i * step;            // 0 = 正上方
+      const el = document.createElement('div'); el.className = 'ac-ch'; el.textContent = c;
+      Object.assign(el.style, { fontSize: fs + 'px', color: S.color, WebkitTextStroke: `${fs * 0.16}px ${S.stroke}`, paintOrder: 'stroke fill', textShadow: `0 ${fs * 0.06}px ${fs * 0.1}px ${S.shadow}` + (S.glow ? `, 0 0 ${fs * 0.35}px ${S.glow}` : '') });
+      line.appendChild(el);
+      const x = Math.sin(a) * R, y = -Math.cos(a) * R;
+      gsap.set(el, { x: x - fs / 2, y: y - fs / 2, rotation: a * 180 / Math.PI, transformOrigin: '50% 50%' });
+      return { el, fs };
+    });
+    $('#ac-layer').appendChild(line);
+    const at = ats[li] !== undefined ? ats[li] : (li === 0 ? 0.1 : 0.1 + li * (D - 0.4) / lines.length);
+    return { line, chars, at };
+  });
+
+  // ── 动：整条弧从 0.2 弹到 1（圆心在弧顶，像从头顶冒出来）→ 字挨个往外跳一下
+  made.forEach(({ line, chars, at }, li) => {
+    gsap.set(line, { opacity: 0, transformOrigin: `0px ${-R}px` });
+    tl.fromTo(line, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(2)', immediateRender: false }, at);
+    chars.forEach(({ el, fs }, i) => tl.fromTo(el, { scale: 1 }, { scale: 1.18, duration: 0.09, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, at + 0.25 + i * 0.035));
+    const next = made[li + 1];
+    const end = next ? next.at : tOut;
+    if (end !== null && end !== undefined) tl.to(line, { opacity: 0, scale: next ? 0.85 : 1.08, duration: next ? 0.08 : 0.18, ease: 'power2.in' }, end - (next ? 0.06 : 0.02));
+  });
+
+  M.done('arc-title');
+})();
+</script>
+</template>
+</body>
+</html>

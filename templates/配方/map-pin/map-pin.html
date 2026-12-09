@@ -1,0 +1,202 @@
+<html data-composition-variables='[
+  {"id":"map","type":"string","label":"地图截图（assets 下，高德/百度/腾讯地图截一张，竖屏就截竖的）；留空 = 自动画一张示意地图","default":""},
+  {"id":"pin","type":"string","label":"店在哪：按第一帧（全景）画面的比例填 x,y（0–1），先渲第一帧看位置","default":"0.58,0.46"},
+  {"id":"name","type":"string","label":"店名 / 地点（2–10 字）","default":"华盛杯业门店"},
+  {"id":"address","type":"string","label":"地址一行（6–18 字）","default":"兴华路 88 号 · 一楼临街"},
+  {"id":"tag","type":"string","label":"一个小标签（步行 5 分钟 / 免费停车 / 营业到 22 点），可空","default":"地铁 2 号线 B 口 步行 5 分钟"},
+  {"id":"from","type":"string","label":"路线起点 x,y（0–1，同 pin 的算法）；留空 = 不画路线","default":"0.24,0.78"},
+  {"id":"fromLabel","type":"string","label":"起点叫什么（2–8 字），可空","default":"地铁站"},
+  {"id":"zoom","type":"number","label":"推近倍数（1.3–2.4）","default":1.8},
+  {"id":"theme","type":"string","label":"示意地图的底色（light / dark），用截图时不管","default":"light"},
+  {"id":"bpm","type":"number","label":"配乐 BPM","default":120},
+  {"id":"accent","type":"color","label":"强调色（定位针、路线）","default":"#E8553B"},
+  {"id":"card","type":"color","label":"信息卡底色","default":"#FFFFFF"},
+  {"id":"cardInk","type":"color","label":"信息卡字色","default":"#14161A"}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVBold'; src:url('assets/fonts/kv-bold.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; background:#E9E4DA; }
+  #root .mp-drift { position:absolute; inset:0; }
+  #root .mp-cam { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #root .mp-cam > img, #root .mp-cam > svg { position:absolute; left:0; top:0; width:100%; height:100%; }
+  #root .mp-cam > img { object-fit:cover; }
+  #root .mp-vig { position:absolute; inset:0; pointer-events:none; }
+  #root .mp-pinbox { position:absolute; left:0; top:0; }
+  #root .mp-shadow { position:absolute; border-radius:50%; background:rgba(0,0,0,.28); filter:blur(4px); }
+  #root .mp-ring { position:absolute; border-radius:50%; box-sizing:border-box; }
+  #root .mp-pin { position:absolute; transform-origin:50% 100%; }
+  #root .mp-card { position:absolute; border-radius:.5em; box-shadow:0 .6em 2.2em rgba(0,0,0,.22); padding:.85em 1.05em .95em; transform-origin:50% 100%; white-space:nowrap; }
+  #root .mp-card::after { content:''; position:absolute; left:50%; bottom:-.42em; width:.9em; height:.9em; transform:translateX(-50%) rotate(45deg); background:inherit; border-radius:.12em; }
+  #root .mp-name { font-family:'KVHeavy'; line-height:1.1; font-size:1.55em; }
+  #root .mp-addr { font-family:'KVBold'; line-height:1.2; margin-top:.4em; opacity:.62; }
+  #root .mp-tag { display:inline-block; font-family:'KVBold'; line-height:1; margin-top:.65em; padding:.4em .6em .45em; border-radius:.3em; color:#fff; font-size:.86em; }
+  #root .mp-from { position:absolute; font-family:'KVBold'; line-height:1; white-space:nowrap; padding:.35em .55em .4em; border-radius:.3em; }
+</style>
+<div id="root" data-composition-id="map-pin" data-width="1920" data-height="1080">
+  <div class="mp-drift" id="mp-drift">
+    <div class="mp-cam" id="mp-cam">
+      <img id="mp-img" src="" data-var-src="map" alt="">
+    </div>
+  </div>
+  <div class="mp-vig" id="mp-vig"></div>
+  <div class="mp-pinbox" id="mp-pinbox"></div>
+</div>
+<script>
+(function () {
+  // 配方：地点标注（见同目录 README）。“店在哪”“我们在哪”：地图全景 → 路线从起点画到店 → 推近到店 → 定位针落下、水波纹 → 信息卡升起。
+  // 有路线：第 0.5 拍起点出现 → 第 1–3 拍全景里把路线画完 → 第 3–5 拍推近 → 第 5 拍针落下 → 第 6 拍信息卡。
+  // 没路线：第 0.5–3 拍推近 → 第 3 拍针 → 第 4 拍卡片。之后整层绕着针慢慢推，画面不死。结尾状态 = 推近后的地图 + 卡片。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="map-pin"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: +V.bpm || 120, root });
+  const B = M.beat;
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || B(12);
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const pt = (s, d) => { const a = String(s || '').split(',').map(Number); return a.length === 2 && a.every((x) => !isNaN(x)) ? a : d; };
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+  const cam = $('#mp-cam');
+  Object.assign(cam.style, { width: W + 'px', height: H + 'px' });
+  const img = $('#mp-img');
+  const dark = String(V.theme || '').trim() === 'dark';
+
+  // ── 没给截图：画一张示意地图（固定随机种子，每次一样）
+  if (V.map) img.src = V.map;
+  else {
+    img.remove();
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const C = dark ? { land: '#1C2027', block: '#232831', park: '#1F3A2E', water: '#1B3550', minor: '#2E343F', major: '#3D4452', majorEdge: '#151920' }
+                   : { land: '#ECE7DD', block: '#F6F2EA', park: '#CFE3C4', water: '#B9D6EA', minor: '#FFFFFF', major: '#FFE7A8', majorEdge: '#E2D3AE' };
+    root.style.background = C.land;
+    const s = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    s.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: C.land }));
+    const u = Math.min(W, H);
+    const step = u / 7.5, ang = -8;
+    const g = svgEl('g', { transform: `rotate(${ang} ${W / 2} ${H / 2})` });
+    // 街区（小格）
+    for (let x = -W * 0.4; x < W * 1.4; x += step) for (let y = -H * 0.4; y < H * 1.4; y += step) {
+      const pad = u * 0.012 + rnd() * u * 0.006;
+      const isPark = rnd() < 0.07;
+      g.appendChild(svgEl('rect', { x: x + pad, y: y + pad, width: step - pad * 2, height: step - pad * 2, rx: u * 0.008, fill: isPark ? C.park : C.block }));
+      if (!isPark && rnd() < 0.5) {   // 街区里再分一刀，看起来像楼
+        const half = rnd() < 0.5;
+        g.appendChild(svgEl('rect', half ? { x: x + step / 2 - u * 0.003, y: y + pad, width: u * 0.006, height: step - pad * 2, fill: C.land } : { x: x + pad, y: y + step / 2 - u * 0.003, width: step - pad * 2, height: u * 0.006, fill: C.land }));
+      }
+    }
+    // 小路（格子缝里的线）
+    for (let x = -W * 0.4; x < W * 1.4; x += step) g.appendChild(svgEl('rect', { x: x - u * 0.006, y: -H * 0.4, width: u * 0.012, height: H * 1.8, fill: C.minor }));
+    for (let y = -H * 0.4; y < H * 1.4; y += step) g.appendChild(svgEl('rect', { x: -W * 0.4, y: y - u * 0.006, width: W * 1.8, height: u * 0.012, fill: C.minor }));
+    // 主路：两横两竖，带描边
+    const majors = [[-W * 0.4, step * Math.round(H * 0.3 / step), W * 1.8, 0], [-W * 0.4, step * Math.round(H * 0.72 / step), W * 1.8, 0],
+                    [step * Math.round(W * 0.38 / step), -H * 0.4, 0, H * 1.8], [step * Math.round(W * 0.78 / step), -H * 0.4, 0, H * 1.8]];
+    majors.forEach(([x, y, w, h]) => {
+      const t = u * 0.03;
+      g.appendChild(svgEl('rect', w ? { x, y: y - t / 2 - u * 0.004, width: w, height: t + u * 0.008, fill: C.majorEdge } : { x: x - t / 2 - u * 0.004, y, width: t + u * 0.008, height: h, fill: C.majorEdge }));
+      g.appendChild(svgEl('rect', w ? { x, y: y - t / 2, width: w, height: t, fill: C.major } : { x: x - t / 2, y, width: t, height: h, fill: C.major }));
+    });
+    s.appendChild(g);
+    // 一条河斜穿过去
+    const rw = u * 0.07;
+    s.appendChild(svgEl('path', { d: `M ${-W * 0.1} ${H * 0.12} C ${W * 0.3} ${H * 0.02}, ${W * 0.45} ${H * 0.3}, ${W * 1.1} ${H * 0.14}`, fill: 'none', stroke: C.water, 'stroke-width': rw, 'stroke-linecap': 'round' }));
+    cam.appendChild(s);
+  }
+
+  // ── 镜头：从全景推到针（针落在画面偏上一点的位置，下面留给卡片之外的空间）
+  const [px, py] = pt(V.pin, [0.58, 0.46]).map((v, i) => v * (i ? H : W));
+  const S = Math.max(1.2, Math.min(2.6, +V.zoom || 1.8));
+  const target = [W * 0.5, H * (portrait ? 0.56 : 0.6)];
+  let tx = target[0] - px * S, ty = target[1] - py * S;
+  tx = Math.min(0, Math.max(W - W * S, tx)); ty = Math.min(0, Math.max(H - H * S, ty));   // 地图边不露出来
+  const sx = px * S + tx, sy = py * S + ty;            // 推到位后针在屏幕上的位置
+
+  // ── 路线：起点 → 拐一次 → 店（画在地图层里，跟着推）
+  const fr = String(V.from || '').trim() ? pt(V.from, null) : null;
+  const tPush = fr ? B(3) : B(0.5), tArrive = fr ? B(5) : B(3);   // 推近的起止
+  let routeLen = 0, route = null, fromTag = null;
+  if (fr) {
+    const fx = fr[0] * W, fy = fr[1] * H;
+    const rs = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    rs.style.overflow = 'visible';
+    const d = `M ${fx} ${fy} L ${px} ${fy} L ${px} ${py}`;
+    routeLen = Math.abs(px - fx) + Math.abs(py - fy);
+    const sw = Math.min(W, H) * 0.016;
+    rs.appendChild(svgEl('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': sw * 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', id: 'mp-rcase' }));
+    route = svgEl('path', { d, fill: 'none', stroke: V.accent, 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    rs.appendChild(route);
+    const o = svgEl('circle', { cx: fx, cy: fy, r: sw * 1.5, fill: '#fff', stroke: V.accent, 'stroke-width': sw * 0.8 });
+    rs.appendChild(o);
+    cam.appendChild(rs);
+    [rs.querySelector('#mp-rcase'), route].forEach((p) => { p.setAttribute('stroke-dasharray', routeLen); p.setAttribute('stroke-dashoffset', routeLen); });
+    if (V.fromLabel) {
+      fromTag = document.createElement('div'); fromTag.className = 'mp-from';
+      Object.assign(fromTag.style, { left: fx + sw * 2.2 + 'px', top: fy - Math.min(W, H) * 0.075 + 'px', fontSize: Math.round(Math.min(W, H) * 0.034) + 'px', background: '#14161A', color: '#fff' });
+      fromTag.textContent = V.fromLabel; cam.appendChild(fromTag);
+    }
+    M.enter(o, B(0.5), 'pop');
+    if (fromTag) M.enter(fromTag, B(0.5) + 0.12, 'pop');
+    const rc = rs.querySelector('#mp-rcase');
+    rc.removeAttribute('id');
+    tl.to([rc, route], { attr: { 'stroke-dashoffset': 0 }, duration: B(3) - B(1) - 0.1, ease: 'power2.inOut' }, B(1));
+  }
+
+  // 四周压一点暗，视线集中到中间
+  $('#mp-vig').style.background = `radial-gradient(ellipse 75% 65% at 50% ${Math.round(sy / H * 100)}%, rgba(0,0,0,0) 55%, rgba(0,0,0,${dark ? 0.5 : 0.22}) 100%)`;
+
+  // 推近：第 0.5 拍起到第 3 拍到位（两头缓）
+  gsap.set(cam, { x: 0, y: 0, scale: 1 });
+  tl.to(cam, { x: tx, y: ty, scale: S, duration: tArrive - tPush, ease: 'power3.inOut' }, tPush);
+  // 整段绕着针慢推（全景时也在走），针不动、画面不死
+  const drift = $('#mp-drift');
+  drift.style.transformOrigin = `${sx}px ${sy}px`;
+  tl.fromTo(drift, { scale: 1 }, { scale: 1.1, duration: D, ease: 'none', data: 'constant', immediateRender: false }, 0);
+
+  // ── 定位针 + 影子 + 水波纹 + 信息卡（屏幕层，放在推到位后的针位置）
+  const box = $('#mp-pinbox');
+  const pw = Math.round(Math.min(W, H) * (portrait ? 0.12 : 0.085)), ph = Math.round(pw * 1.32);
+  const shadow = document.createElement('div'); shadow.className = 'mp-shadow';
+  Object.assign(shadow.style, { left: sx - pw * 0.35 + 'px', top: sy - pw * 0.1 + 'px', width: pw * 0.7 + 'px', height: pw * 0.2 + 'px' });
+  const rings = [0, 1].map(() => { const r = document.createElement('div'); r.className = 'mp-ring'; Object.assign(r.style, { left: sx - pw + 'px', top: sy - pw * 0.4 + 'px', width: pw * 2 + 'px', height: pw * 0.8 + 'px', border: `${Math.max(3, Math.round(pw * 0.05))}px solid ${V.accent}` }); return r; });
+  const pin = document.createElement('div'); pin.className = 'mp-pin';
+  Object.assign(pin.style, { left: sx - pw / 2 + 'px', top: sy - ph + 'px', width: pw + 'px', height: ph + 'px' });
+  pin.innerHTML = `<svg viewBox="0 0 100 132" width="100%" height="100%"><path d="M50 130 C50 130 4 78 4 48 A46 46 0 1 1 96 48 C96 78 50 130 50 130 Z" fill="${V.accent}" stroke="#fff" stroke-width="5"/><circle cx="50" cy="47" r="17" fill="#fff"/></svg>`;
+  rings.forEach((r) => box.appendChild(r)); box.appendChild(shadow); box.appendChild(pin);
+
+  const card = document.createElement('div'); card.className = 'mp-card';
+  const csz = Math.round(portrait ? W * 0.047 : H * 0.04);
+  card.innerHTML = `<div class="mp-name">${esc(V.name || '')}</div>${V.address ? `<div class="mp-addr">${esc(V.address)}</div>` : ''}${V.tag ? `<div class="mp-tag" style="background:${V.accent}">${esc(V.tag)}</div>` : ''}`;
+  Object.assign(card.style, { fontSize: csz + 'px', background: V.card, color: V.cardInk, left: '0px', top: '0px', visibility: 'hidden' });
+  box.appendChild(card);
+  // 卡片放在针头上方，左右不出画
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  const cl = Math.max(W * 0.05, Math.min(W * 0.95 - cw, sx - cw / 2));
+  Object.assign(card.style, { left: cl + 'px', top: sy - ph - csz * 0.9 - ch + 'px', visibility: 'visible', transformOrigin: `${sx - cl}px 100%` });
+
+  // 针：第 3 拍从上面掉下来，落地压一下再弹回；影子从小变大
+  const tLand = M.hit(tArrive) + 0.3;
+  gsap.set(pin, { y: -H * 0.22, opacity: 0 });
+  tl.fromTo(pin, { y: -H * 0.22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.in', immediateRender: false }, tLand - 0.3);
+  tl.fromTo(pin, { scaleY: 1, scaleX: 1 }, { scaleY: 0.82, scaleX: 1.1, duration: 0.07, ease: 'power2.out', immediateRender: false }, tLand);
+  tl.to(pin, { scaleY: 1, scaleX: 1, duration: 0.45, ease: 'back.out(3)' }, tLand + 0.07);
+  gsap.set(shadow, { scale: 0.2, opacity: 0 });
+  tl.fromTo(shadow, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power3.in', immediateRender: false }, tLand - 0.3);
+  rings.forEach((r, i) => {
+    gsap.set(r, { scale: 0.2, opacity: 0 });
+    tl.fromTo(r, { scale: 0.2, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 1.1, ease: 'power2.out', immediateRender: false }, tLand + i * 0.35);
+  });
+  // 卡片：第 4 拍从针头那里升起
+  M.enter(card, Math.max(tArrive + B(1) - B(0), tLand + 0.35), 'pop', { from: { scale: 0.7, y: csz * 1.2, opacity: 0 }, to: { scale: 1, y: 0, opacity: 1 }, dur: 0.45, ease: 'back.out(1.4)' });
+
+  M.done('map-pin');
+})();
+</script>
+</template>
+</body>
+</html>

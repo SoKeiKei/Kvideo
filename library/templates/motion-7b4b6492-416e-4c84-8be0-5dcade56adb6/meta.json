@@ -1,0 +1,17 @@
+{
+ "id": "motion-7b4b6492-416e-4c84-8be0-5dcade56adb6",
+ "name": "Le Chat｜品牌发布",
+ "summary": "把助手的多种能力组织成连续的提问与回答。观众始终先理解问题，再看到与问题相符的结果；能力切换靠结果形态完成，不靠重复口号。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Prompt-to-result capability reel",
+  "summary": "Ask a question before showing the corresponding result for each capability, rather than playing outputs without context"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

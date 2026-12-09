@@ -1,0 +1,17 @@
+{
+ "id": "motion-4cab572a-4d2a-4058-8a06-84cf3fda0df0",
+ "name": "Harvey II",
+ "summary": "以纸面拼贴建立材质，方块、圆和孔洞不断重组；产品卡片围绕中心对象出现，让抽象图形与项目、任务和资源关系接在一起。",
+ "style": "Paper texture and charcoal geometry, muted gray-purple and gray-green, with white panels for the legal interface.",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "A paper geometry system for knowledge work",
+  "summary": "Establish material through paper collage, continually recombining squares, circles and holes; introduce product cards around the central object to connect abstract graphics with projects, tasks and resources."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

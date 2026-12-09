@@ -1,0 +1,17 @@
+{
+ "id": "motion-92cf4fa2-b65b-4ca2-a6ac-40d4bed47bdd",
+ "name": "活动上线｜Config Makeathon",
+ "summary": "先用图案和字形建立活动视觉印象，再用奖金与作品回答“为什么参与、能做出什么”，最后给出上线状态。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Event promotion",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Figma — MAKEATHON",
+  "summary": "Establish the event's identity through patterns and lettering at the start, quickly demonstrate participant outcomes with artwork in the middle, and announce the launch at the end."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

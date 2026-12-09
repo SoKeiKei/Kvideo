@@ -1,0 +1,17 @@
+{
+ "id": "motion-797418c0-9781-4a86-a8fd-b3cbcb86037e",
+ "name": "Polymarket · 中期选举总览",
+ "summary": "把零散地区信息收成一张可浏览的地图，再从总览进入局部变化。观众先有空间概念，才读概率与新闻。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Regional odds exploration",
+  "summary": "Scatter separate state shapes before assembling them into a map, expressing a shift from noise to structured information"
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

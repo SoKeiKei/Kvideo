@@ -1,0 +1,17 @@
+{
+ "id": "motion-c1de8de0-4333-46d2-be29-3e4090856170",
+ "name": "Flows Agent — describe it, the agent wires the workflow",
+ "summary": "让自然语言长成一张可编辑的媒体工作流。节点代表真实产物，连线代表依赖，后续修改只替换相关部分。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Prompt-to-media workflow",
+  "summary": "Convert natural language into node dependencies first, and make output nodes wait for upstream assets to finish"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

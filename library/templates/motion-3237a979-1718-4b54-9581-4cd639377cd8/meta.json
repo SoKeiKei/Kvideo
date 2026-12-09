@@ -1,0 +1,17 @@
+{
+ "id": "motion-3237a979-1718-4b54-9581-4cd639377cd8",
+ "name": "模型发布｜GPT-6 Sol / Luna",
+ "summary": "用连续推进把星场、太阳、月牙和产品名连成一次飞行，靠尺度与冷暖变化组织节奏。",
+ "style": "Deep-space stars, a warm sun and cool crescent moon, with white sans-serif headings",
+ "uses": "Product launch",
+ "tags": [
+  "Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "A flight through sun and moon",
+  "summary": "Start the forward movement with radially stretching stars to establish speed, then let the sun and crescent moon take over the center in sequence."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

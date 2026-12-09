@@ -1,0 +1,17 @@
+{
+ "id": "motion-c1930878-a770-486d-b697-a1d0f10089ce",
+ "name": "Introducing Prime Agent: A self-improving RLM harness for coding and long-running …",
+ "summary": "让产品机制先通过代码与状态出现，再用任务结果和汇总数字收束。",
+ "style": "Uppercase monospace headings, commands and code, with prominently enlarged numeric results",
+ "uses": "Product launch",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Prime Intellect — PRIME-AGENT",
+  "summary": "Introduce product mechanisms through code and states, then conclude with task results and summary figures."
+ },
+ "width": 1440,
+ "height": 1080,
+ "editable": false
+}

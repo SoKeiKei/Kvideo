@@ -1,0 +1,17 @@
+{
+ "id": "motion-85d291f5-d569-4b9e-8143-0df9e7783fd0",
+ "name": "导入项目和网站",
+ "summary": "用一条横向网站队列说明“这些来源都能导入”。输入栏保持在前景，让每个来源都有自己的导入命令。",
+ "style": "Sans-serif interface text with a clear size hierarchy",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Import source carousel",
+  "summary": "Foreground websites switch through a horizontal queue while the bottom input position stays fixed"
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

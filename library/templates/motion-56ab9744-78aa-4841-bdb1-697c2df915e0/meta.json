@@ -1,0 +1,17 @@
+{
+ "id": "motion-56ab9744-78aa-4841-bdb1-697c2df915e0",
+ "name": "Notion as code — workspaces in TypeScript",
+ "summary": "从终端需求走到可用工作区。代码是中间产物，最后必须让观众看到它生成的实际页面。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Notion — Notion as code",
+  "summary": "Enter the requirement before showing execution and code, then switch to the actual workspace result after deployment confirmation."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

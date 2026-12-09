@@ -1,0 +1,17 @@
+{
+ "id": "motion-c2ff6df1-76b3-4045-878b-bc91f1962464",
+ "name": "Figma Agent Vectors",
+ "summary": "连续证明素材的三种能力：可以生成，可以手工编辑，也可以成为动画对象。每一段都沿用同一组场景素材。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Figma — Generate, edit, animate",
+  "summary": "Newly generated assets remain selectable, editable in color and animatable; demonstrate editability through these three stages."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

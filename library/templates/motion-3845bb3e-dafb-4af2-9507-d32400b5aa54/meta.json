@@ -1,0 +1,17 @@
+{
+ "id": "motion-3845bb3e-dafb-4af2-9507-d32400b5aa54",
+ "name": "Kimi Work — remote control from your phone",
+ "summary": "让手机提出同一个任务，电脑依次查找、修改并发送文件。两个设备始终拥有明确分工。",
+ "style": "Sky-blue dot-matrix background, phone on the left, desktop on the right and thin connectors",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "One task across phone and desktop",
+  "summary": "The phone sends one task, and the desktop progressively searches, finds a local document, edits it and sends it."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-85c4648e-b5d8-4e57-93d2-b8feb1c5d48d",
+ "name": "Perplexity Computer — hybrid cloud and local compute",
+ "summary": "围绕一次任务分流讲混合执行：检查内容，分配到本地或云端，再把结果收回来。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Perplexity — Introducing hybrid",
+  "summary": "Inspect sensitive information before choosing a local or cloud path, giving the two execution locations explicit responsibilities."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

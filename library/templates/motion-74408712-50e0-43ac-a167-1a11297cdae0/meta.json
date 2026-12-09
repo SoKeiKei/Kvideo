@@ -1,0 +1,17 @@
+{
+ "id": "motion-74408712-50e0-43ac-a167-1a11297cdae0",
+ "name": "Underlord｜视频模板",
+ "summary": "把一次视频编辑请求讲成明确的材料交接：选预设、交视频、确认版式、交品牌指南，最后展示两种比例的结果。",
+ "style": "Sans-serif desktop interface, similarly sized message and input text, and purple button emphasis",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Descript — Create social clips",
+  "summary": "Frame one video-editing request as an explicit asset handoff: select a preset, supply video, confirm layout, supply brand guidelines, then show results in two ratios."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

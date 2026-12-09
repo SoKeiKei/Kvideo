@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920">
+    <!-- 钩子问题：开场全尺寸，2.35 秒缩小到顶部当“本课题目”常驻，结尾前收起 -->
+    <div id="fx-head" class="cnk-head" style="--cnk-head-top:250px">
+      <div class="cnk-head-card">
+        <span class="cnk-head-kicker">今天拆一个</span>
+        <span class="cnk-head-main" style="font-size:86px">保温杯<span class="cnk-hl">为什么</span>能保温？</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      CNK.headline(tl, '#fx-head', 0.05, { compactAt: 2.35, compactScale: 0.56, compactY: -64, hideAt: 17.7 });
+      tl.set({}, {}, 20.6);
+      window.__timelines['fx'] = tl;
+    })();
+  </script>
+</template>

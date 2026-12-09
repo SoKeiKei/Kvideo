@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  镜头配方样片：四个配方首尾相接，做成一条 21.5 秒的产品宣传片（1920×1080，120 BPM，一拍 0.5 秒）。
+  看它怎么接：每个配方的结尾状态 = 下一个配方的开头状态，所以切换处看不出缝。
+    hook  0–4 秒（type-beat）：四句，每句两拍，最后一句镂空透出视频
+    ui    4–8.5 秒（ui-push）：真实剪辑台截图摆在右边、左边一句话；第 9 拍成片从预览窗里长成画面正中满高的一块
+    wall  8.5–17 秒（reel-wall）：从“正中满高”拉开成一排成片 → 第 9 拍起逐拍跳切 7 次
+    end   17–21.5 秒（end-card）：落版，最后一行停约 2 秒
+
+  每一镜用这样的命令生成（在 Kvideo 目录里运行，<工程> 换成工程或临时开发目录）：
+    python3 tools/recipe.py add type-beat <工程> --as hook --set "phrases=做一条片|要多久|可能只要/[一杯咖啡]|说清楚/你要什么" --set layouts=fill,stack,invert,knock --set plate=assets/video/plate.mp4
+    python3 tools/recipe.py add ui-push   <工程> --as ui   --set ui=assets/images/ui.png --set video=assets/video/inset.mp4 --set pushAt=0 --set worldAt=9 --set "kicker=Kvideo 剪辑台" --set "title=你说/它做"
+    python3 tools/recipe.py add reel-wall <工程> --as wall --set v1=assets/video/reel1.mp4 --set v2=assets/video/reel2.mp4 … --set v8=assets/video/reel8.mp4 --set "kicker=同一个助手" --set "title=五种风格 随手换" --set montageAt=9 --set montageCount=7
+    python3 tools/recipe.py add end-card  <工程> --as end  --set icon=assets/images/logo-icon.svg --set word=assets/images/logo-word.svg --set "tagline=你说清楚 片子它来做" --set "cta=风格包 · 剪辑台 · 配音 · 配乐"
+  （横竖片混在成片墙里时再加 --set aspects=9:16,16:9,…，每条一个）
+
+  素材（自己准备，放进工程 assets/ 下）：
+    assets/images/ui.png             真实界面截图（2 倍分辨率）
+    assets/video/inset.mp4           在剪辑台预览窗里播放的成片
+    assets/video/reel1.mp4…reel8.mp4 成片墙的 8 条，每条至少 11 秒；reel1 = inset.mp4 从 4.5 秒剪开的副本（接上预览窗里播到的位置）
+    assets/video/plate.mp4           镂空大字里透出的视频（和底色反差大的画面）
+    assets/images/logo-icon.svg、logo-word.svg  品牌图标、字标
+    assets/audio/music.m4a           配乐（从小节头剪开，片中 0 秒 = 第一拍）
+-->
+<html><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script>
+<style>#main{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F2EFE9}</style></head>
+<body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="21.5" data-width="1920" data-height="1080" data-fps="30">
+  <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="ui" data-composition-id="ui" data-composition-src="compositions/ui.html" data-start="4" data-duration="4.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="wall" data-composition-id="wall" data-composition-src="compositions/wall.html" data-start="8.5" data-duration="8.5" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="17" data-duration="4.5" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <audio id="music" class="clip" src="assets/audio/music.m4a" data-start="0" data-duration="21.5" data-track-index="9" data-volume="0.6" data-fade-out="1.2"></audio>
+</div>
+<script>window.__timelines=window.__timelines||{};window.__timelines["main"]=gsap.timeline({paused:true});</script>
+</body></html>

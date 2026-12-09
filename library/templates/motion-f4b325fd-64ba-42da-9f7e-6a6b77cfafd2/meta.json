@@ -1,0 +1,17 @@
+{
+ "id": "motion-f4b325fd-64ba-42da-9f7e-6a6b77cfafd2",
+ "name": "季度业绩｜2026 Q1 数据海报",
+ "summary": "用高密度色块与巨型数字制作季度快报。一屏只讲一个指标，底部信息条始终提供名称和注释。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Milestones and results",
+ "tags": [
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Figma — Q1 2026",
+  "summary": "Pack oversized lettering of different widths tightly with color blocks, using cropped edges to create density; keep the bottom information strip fixed."
+ },
+ "width": 720,
+ "height": 900,
+ "editable": false
+}

@@ -1,0 +1,18 @@
+{
+ "id": "motion-orbit-launch",
+ "name": "Orbit Launch — motion specification",
+ "summary": "Announce one product idea in six seconds. Replace the headline, supporting line and lime accent while preserving the sequence: moving signal, settled marker, headline, supporting line, final hold.",
+ "style": "Deep blue-black canvas, lime signal, concentric orbit lines and a clear two-line headline.",
+ "uses": "Product launches",
+ "tags": [
+  "Text animation, Graphic animation",
+  "Text animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Orbit Launch",
+  "summary": "A six-second original launch title: an orbiting signal settles, reveals a two-line headline and holds the final message."
+ },
+ "width": 960,
+ "height": 540,
+ "editable": false
+}

@@ -1,0 +1,138 @@
+<html data-composition-variables='[
+  {"id":"label","type":"string","label":"价格前的小字","default":"到手价"},
+  {"id":"price","type":"string","label":"价格数字（只写数字，可带小数）","default":"129"},
+  {"id":"unit","type":"string","label":"货币符号","default":"¥"},
+  {"id":"was","type":"string","label":"原价那一行（会被划掉，可空），如：日常价 ¥259","default":"日常价 ¥259"},
+  {"id":"badge","type":"string","label":"斜着盖上去的小印章（2–4 字，可空）","default":"限时"},
+  {"id":"cta","type":"string","label":"下面的行动条（可空），如：点击左下角 立即抢","default":"点左下角 小黄车下单"},
+  {"id":"look","type":"string","label":"样子：red 红黄促销（大众带货）/ pink 粉白（美妆、女装）/ black 黑金（高客单、轻奢）","default":"red"},
+  {"id":"y","type":"number","label":"卡片中心在画面多高（0–1）","default":0.66},
+  {"id":"at","type":"number","label":"第几秒出现（对着口播说到“价格”的那一下）","default":0.15},
+  {"id":"outAt","type":"number","label":"第几秒收走（0 = 结尾前 0.25 秒；-1 = 不收）","default":0},
+  {"id":"video","type":"string","label":"背景视频（只给样片用；平时留空，叠在口播轨上）","default":""}
+]'>
+<body>
+<template>
+<style>
+  @font-face { font-family:'KVHeavy'; src:url('assets/fonts/kv-heavy.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'KVEn'; src:url('assets/fonts/kv-en.woff2') format('woff2'); font-display:block; }
+  #root { position:absolute; inset:0; overflow:hidden; }
+  #root .pt-full { position:absolute; inset:0; }
+  #root .pt-full video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #root .pt-card { position:absolute; left:50%; box-sizing:border-box; text-align:center; }
+  #root .pt-row { display:flex; align-items:baseline; justify-content:center; white-space:nowrap; }
+  #root .pt-lab { font-family:'KVHeavy'; }
+  #root .pt-unit { font-family:'KVEn'; }
+  #root .pt-num { font-family:'KVEn'; line-height:1; font-variant-numeric:tabular-nums; }
+  #root .pt-was { font-family:'KVHeavy'; position:relative; display:inline-block; white-space:nowrap; }
+  #root .pt-was i { position:absolute; left:-4%; right:-4%; top:52%; transform-origin:0 50%; }
+  #root .pt-badge { position:absolute; font-family:'KVHeavy'; display:flex; align-items:center; justify-content:center; border-radius:50%; white-space:nowrap; }
+  #root .pt-cta { position:absolute; left:50%; font-family:'KVHeavy'; white-space:nowrap; display:flex; align-items:center; gap:.4em; }
+  #root .pt-hand { display:inline-block; }
+</style>
+<div id="root" data-composition-id="price-tag" data-width="1920" data-height="1080">
+  <div class="pt-full" id="pt-bg">
+    <video id="pt-video" class="clip" src="" data-var-src="video" muted playsinline data-start="0" data-track-index="1"></video>
+  </div>
+  <div class="pt-full" id="pt-layer"></div>
+</div>
+<script>
+(function () {
+  // 配方：价格卡（见同目录 README）。说到“价格”的那一下：卡片砸下来，数字从 0 滚到价格，
+  // 原价被一笔划掉，“限时”印章斜着盖上去，下面的下单条一直轻轻跳、手指点着。
+  const V = window.__hyperframes.getVariables();
+  const root = document.querySelector('[data-composition-id="price-tag"]');
+  const W = +root.getAttribute('data-width') || 1920, H = +root.getAttribute('data-height') || 1080;
+  const portrait = H > W;
+  const $ = (s) => root.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const M = KV.motion(tl, { bpm: 120, root });
+  const D = +(root.closest('[data-duration]') || root).getAttribute('data-duration') || 4;
+  const vid = $('#pt-video'); if (vid && !V.video) vid.remove();
+  const look = ['red', 'pink', 'black'].includes(String(V.look).trim()) ? String(V.look).trim() : 'red';
+  const U = portrait ? W : H * 0.62;
+  const t0 = Math.max(0, +V.at || 0);
+  const tOut = +V.outAt === -1 ? null : (+V.outAt > 0 ? +V.outAt : Math.max(t0 + 1.5, D - 0.25));
+  const S = {
+    red:   { card: 'linear-gradient(180deg,#FF4A2E 0%,#E01212 100%)', bd: '#FFE27A', lab: '#FFF4C2', num: 'linear-gradient(180deg,#FFFFFF 0%,#FFF2A8 55%,#FFD23C 100%)', numStroke: '#9A0A00', was: 'rgba(255,244,194,.85)', strike: '#FFE27A', badge: '#FFE14D', badgeTxt: '#C40F0F', cta: '#FFE14D', ctaTxt: '#B30C0C' },
+    pink:  { card: 'linear-gradient(180deg,#FFFFFF 0%,#FFF0F4 100%)', bd: '#FF8FAE', lab: '#E0507A', num: 'linear-gradient(180deg,#FF7A9C 0%,#F23D6E 100%)', numStroke: '#FFFFFF', was: '#B88A96', strike: '#F23D6E', badge: '#F23D6E', badgeTxt: '#FFFFFF', cta: '#F23D6E', ctaTxt: '#FFFFFF' },
+    black: { card: 'linear-gradient(180deg,#2A1A10 0%,#0B0604 100%)', bd: '#E1A549', lab: '#E8C890', num: 'linear-gradient(180deg,#FFF3CF 0%,#F5CF7A 50%,#C8862E 100%)', numStroke: '#1A0A00', was: 'rgba(232,200,144,.7)', strike: '#E1A549', badge: '#E1A549', badgeTxt: '#1A0A00', cta: '#E1A549', ctaTxt: '#1A0A00' },
+  }[look];
+
+  const fs = Math.round(U * 0.2);              // 价格数字的字号：竖屏画宽 20%
+  const layer = $('#pt-layer');
+  const card = document.createElement('div'); card.className = 'pt-card';
+  Object.assign(card.style, { padding: `${fs * 0.2}px ${fs * 0.42}px ${fs * 0.22}px`, background: S.card, border: `${Math.max(3, fs * 0.035)}px solid ${S.bd}`, borderRadius: fs * 0.16 + 'px', boxShadow: `0 ${fs * 0.1}px ${fs * 0.4}px rgba(0,0,0,.4)` });
+  const row = document.createElement('div'); row.className = 'pt-row';
+  const lab = document.createElement('span'); lab.className = 'pt-lab'; lab.textContent = V.label || '';
+  Object.assign(lab.style, { fontSize: fs * 0.26 + 'px', color: S.lab, marginRight: fs * 0.1 + 'px' });
+  const unit = document.createElement('span'); unit.className = 'pt-unit'; unit.textContent = V.unit || '';
+  const price = String(V.price || '0');
+  const dec = (price.split('.')[1] || '').length;
+  const target = parseFloat(price) || 0;
+  const num = document.createElement('span'); num.className = 'pt-num'; num.textContent = price;
+  const paint = { backgroundImage: S.num, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' };
+  Object.assign(unit.style, { fontSize: fs * 0.5 + 'px', marginRight: fs * 0.04 + 'px' }, paint);
+  Object.assign(num.style, { fontSize: fs + 'px' }, paint);
+  const numWrap = document.createElement('span');
+  numWrap.style.filter = `drop-shadow(0 ${fs * 0.03}px 0 ${S.numStroke}) drop-shadow(0 ${-fs * 0.015}px 0 ${S.numStroke}) drop-shadow(${fs * 0.02}px 0 0 ${S.numStroke}) drop-shadow(${-fs * 0.02}px 0 0 ${S.numStroke})`;
+  numWrap.appendChild(unit); numWrap.appendChild(num);
+  row.appendChild(lab); row.appendChild(numWrap); card.appendChild(row);
+  // 数字滚动时宽度会变：先按最终价格量好宽度再固定住
+  let was = null, strike = null;
+  if (V.was) {
+    was = document.createElement('div'); was.className = 'pt-was'; was.textContent = V.was;
+    Object.assign(was.style, { fontSize: fs * 0.2 + 'px', color: S.was, marginTop: fs * 0.04 + 'px' });
+    strike = document.createElement('i'); Object.assign(strike.style, { height: Math.max(3, fs * 0.025) + 'px', background: S.strike, borderRadius: '2px' });
+    was.appendChild(strike);
+    card.appendChild(was);
+  }
+  layer.appendChild(card);
+  num.style.display = 'inline-block'; num.style.minWidth = num.offsetWidth + 'px'; num.style.textAlign = 'left';
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  const cy = (isNaN(+V.y) ? 0.66 : +V.y) * H;
+  Object.assign(card.style, { top: (cy - ch / 2) + 'px', marginLeft: -cw / 2 + 'px' });
+
+  let badge = null;
+  if (V.badge) {
+    badge = document.createElement('div'); badge.className = 'pt-badge'; badge.textContent = V.badge;
+    const bs = fs * 0.62;
+    Object.assign(badge.style, { width: bs + 'px', height: bs + 'px', fontSize: bs * 0.3 + 'px', background: S.badge, color: S.badgeTxt, border: `${bs * 0.05}px dashed ${S.badgeTxt}`, boxShadow: '0 4px 12px rgba(0,0,0,.35)', left: (W / 2 + cw / 2 - bs * 0.62) + 'px', top: (cy - ch / 2 - bs * 0.42) + 'px' });
+    layer.appendChild(badge);
+  }
+  let cta = null, hand = null;
+  if (V.cta) {
+    cta = document.createElement('div'); cta.className = 'pt-cta';
+    const cs = fs * 0.2;
+    Object.assign(cta.style, { fontSize: cs + 'px', color: S.ctaTxt, background: S.cta, padding: `${cs * 0.45}px ${cs * 1}px`, borderRadius: cs * 2 + 'px', boxShadow: '0 6px 18px rgba(0,0,0,.35)', top: (cy + ch / 2 + fs * 0.12) + 'px' });
+    const t = document.createElement('span'); t.textContent = V.cta; cta.appendChild(t);
+    hand = document.createElement('span'); hand.className = 'pt-hand'; hand.textContent = '👆'; hand.style.fontSize = cs * 1.3 + 'px';
+    cta.appendChild(hand);
+    layer.appendChild(cta);
+    cta.style.marginLeft = -cta.offsetWidth / 2 + 'px';
+  }
+
+  // ── 动
+  gsap.set(card, { opacity: 0 });
+  tl.fromTo(card, { opacity: 0, y: -H * 0.08, scale: 1.25, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.32, ease: 'back.out(2.2)', immediateRender: false }, t0);
+  // 数字从 0 滚到价格（0.55 秒，先快后慢）
+  const cnt = { v: 0 };
+  tl.fromTo(cnt, { v: 0 }, { v: target, duration: 0.55, ease: 'power3.out', immediateRender: false, onUpdate: () => { num.textContent = cnt.v.toFixed(dec); } }, t0 + 0.1);
+  tl.fromTo(numWrap, { scale: 1.18 }, { scale: 1, duration: 0.25, ease: 'power3.out', immediateRender: false }, t0 + 0.62);
+  if (strike) { gsap.set(strike, { scaleX: 0 }); tl.fromTo(strike, { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: 'power2.inOut', immediateRender: false }, t0 + 0.7); }
+  if (badge) { gsap.set(badge, { opacity: 0 }); tl.fromTo(badge, { opacity: 0, scale: 2.4, rotation: -40 }, { opacity: 1, scale: 1, rotation: -14, duration: 0.24, ease: 'power4.in', immediateRender: false }, t0 + 0.85); tl.fromTo(card, { x: 0 }, { x: fs * 0.03, duration: 0.04, yoyo: true, repeat: 3, ease: 'none', immediateRender: false }, t0 + 1.09); }
+  if (cta) {
+    gsap.set(cta, { opacity: 0 });
+    tl.fromTo(cta, { opacity: 0, y: fs * 0.2 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out', immediateRender: false }, t0 + 1.0);
+    const reps = Math.max(0, Math.floor((D - t0 - 1.4) / 0.5));
+    tl.fromTo(cta, { scale: 1 }, { scale: 1.06, duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: reps, data: 'constant', immediateRender: false }, t0 + 1.3);
+    tl.fromTo(hand, { y: 0 }, { y: -fs * 0.06, duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: reps, data: 'constant', immediateRender: false }, t0 + 1.3);
+  }
+  if (tOut !== null) tl.to([card, badge, cta].filter(Boolean), { opacity: 0, scale: 0.9, duration: 0.2, ease: 'power2.in' }, tOut - 0.05);
+
+  M.done('price-tag');
+})();
+</script>
+</template>
+</body>
+</html>

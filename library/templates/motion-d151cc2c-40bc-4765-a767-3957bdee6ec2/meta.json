@@ -1,0 +1,17 @@
+{
+ "id": "motion-d151cc2c-40bc-4765-a767-3957bdee6ec2",
+ "name": "watsonx｜平台发布",
+ "summary": "同一细丝材质在近景与整体之间切换，产品后缀和能力词跟随不同形态分组展开。",
+ "style": "Small sans-serif product name, with left-aligned suffixes and capability words added line by line",
+ "uses": "Brand promotion",
+ "tags": [
+  "Interface animation, Text animation, Graphic animation, 3D animation"
+ ],
+ "en": {
+  "name": "IBM — watsonx",
+  "summary": "Alternate close-ups and full forms of the same filament material, unfolding product suffixes and capability words in groups that follow each shape."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-e3fe6179-acf0-4e3f-a8fe-27efd50a6d1d",
+ "name": "几何图案循环 · 10.0 秒",
+ "summary": "四组满幅几何纹样依次变化：折角的硬节奏转为柔软波浪，再落到不同大小的圆点。",
+ "style": "Full-frame graphics without text, contrasting sharp corners with soft waves",
+ "uses": "Brand promotion",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "Full-frame pattern cycles",
+  "summary": "Transform four full-frame geometric patterns in sequence, shifting from the hard rhythm of folded corners to soft waves, then dots of varying sizes."
+ },
+ "width": 400,
+ "height": 400,
+ "editable": false
+}

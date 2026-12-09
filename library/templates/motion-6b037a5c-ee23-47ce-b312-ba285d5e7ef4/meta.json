@@ -1,0 +1,17 @@
+{
+ "id": "motion-6b037a5c-ee23-47ce-b312-ba285d5e7ef4",
+ "name": "Krea Nodes 多人协作",
+ "summary": "多支彩色光标描出字母曲线，黑色节点端点留在字形上。完整标题随后收成单张空白节点，把图形隐喻接入真实操作。",
+ "style": "Light dotted canvas, black node lines and pink, blue, purple and orange multiplayer cursors.",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "A collaborative graph writes its own title",
+  "summary": "Multiple colored cursors trace letter curves, leaving black node endpoints on the glyphs. Collapse the completed heading into one empty node to connect the visual metaphor to actual interaction."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-594cffdc-980f-4c79-a85b-3d01b60e871e",
+ "name": "Rive CLI — build Rive files with your agent",
+ "summary": "用一连串真正发生状态变化的作品说明交互能力：游戏、控件、设计系统和音序器各演示一个清楚动作。",
+ "style": "Compact sans-serif game headings and monospace status figures; each work keeps its own fonts on a black outer stage",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Rive — Interactive motion",
+  "summary": "Demonstrate interaction through works that genuinely change state, with games, controls, design systems and a sequencer each showing one clear action."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

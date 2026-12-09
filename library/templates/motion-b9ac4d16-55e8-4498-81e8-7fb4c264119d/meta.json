@@ -1,0 +1,17 @@
+{
+ "id": "motion-b9ac4d16-55e8-4498-81e8-7fb4c264119d",
+ "name": "Linear — merge queue status in diffs",
+ "summary": "一条稳定的排队状态，用悬停补充更详细的等待信息。整个动作只需要局部出现与消失。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Linear — Queued",
+  "summary": "This short clip contains only a local hover interaction: the main status stays unchanged, hovering reveals the elapsed waiting time, and moving away hides it."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

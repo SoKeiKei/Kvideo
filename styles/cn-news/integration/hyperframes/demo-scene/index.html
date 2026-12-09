@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/cn-news/cn-news.css" />
+    <script src="assets/cn-news/cn-news.js"></script>
+    <script src="assets/subs.js"></script>
+    <style>
+      @font-face { font-family: "CNW Heavy"; src: url("assets/cn-news/fonts/SourceHanSansCN-Heavy.woff2") format("woff2"); font-weight: 900; }
+      @font-face { font-family: "CNW Bold"; src: url("assets/cn-news/fonts/SourceHanSansCN-Bold.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "CNW Num"; src: url("assets/cn-news/fonts/BarlowCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "CNW Num"; src: url("assets/cn-news/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); font-weight: 600; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0A0E15; }
+      #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--cnw-bg); }
+      .layer { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .cam > video, .cam > img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .host-win { left: 30px; top: 474px; width: 1020px; height: 1500px; }
+      .over { position: absolute; inset: 0; pointer-events: none; }
+      /* 卡片台镜头内容往下铺，下半屏不空 */
+      #tl1 .cnw-tl-hd { margin-bottom: 64px; }
+      #tl1 .cnw-tl-item { margin-bottom: 110px; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="21.0" data-width="1080" data-height="1920" data-fps="30" data-cnw-palette="night">
+
+      <!-- S1 钩子：全屏示意画面 + 大标题（在 fx 里）+ 大数字 -->
+      <div id="s1" class="layer" style="z-index:1">
+        <div id="cam1" class="cam">
+          <video id="v1" class="clip" src="assets/video/broll_dc.mp4" data-start="0" data-media-start="0.2" data-duration="3.80" data-track-index="1" muted playsinline></video>
+        </div>
+        <div class="cnw-shade grid"></div>
+        <span class="cnw-mark on-media" style="right:40px;top:262px">示意画面</span>
+        <div id="big1" class="cnw-big" style="top:800px">
+          <div class="cnw-big-row"><span class="cnw-big-num">+38</span><span class="cnw-big-unit">%</span><span class="cnw-arrow"></span></div>
+          <div class="cnw-big-rule"></div>
+          <div class="cnw-big-cap">某地数据中心用电 同比 <span class="cnw-mark" style="color:#C9D0DA">示范数据</span></div>
+        </div>
+      </div>
+
+      <!-- S2 主播窗：编辑部底 + 主播画面（贴顶取景，整个头都在画里）；主播原声在下面的 vo1 -->
+      <div id="s2" class="layer" style="z-index:2">
+        <div id="cam2" class="cam">
+          <div class="cnw-desk" id="desk2"><div class="cnw-grid" data-layout-ignore></div><div class="cnw-glow"></div><div class="cnw-sweep" data-layout-ignore></div></div>
+          <div id="win2" class="cnw-frame host host-win">
+            <div class="cnw-frame-media">
+              <video id="v2" class="clip" src="assets/video/host.mp4" data-start="3.40" data-media-start="0" data-duration="4.50" data-track-index="2" muted playsinline></video>
+            </div>
+            <i></i><i></i><i></i><i></i>
+            <span class="cnw-frame-tag"><b>●</b>热点解读</span>
+            <span class="cnw-mark on-media" style="right:20px;top:20px">AI 生成人物</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- S3 来源引用卡（主播在下方小窗里接着说） -->
+      <div id="s3" class="layer" style="z-index:3">
+        <div id="cam3" class="cam">
+          <div class="cnw-desk" id="desk3"><div class="cnw-grid" data-layout-ignore></div><div class="cnw-glow"></div><div class="cnw-sweep" data-layout-ignore></div></div>
+          <div id="src1" class="cnw-src" style="top:470px" data-layout-allow-overlap>
+            <div class="cnw-src-paper">
+              <div class="cnw-src-mast"><b>示例财经</b><span>2026-11-18 08:12</span></div>
+              <div class="cnw-src-title">数据中心用电量持续走高 多地加快电网扩容</div>
+              <div class="cnw-src-body">
+                <p>记者从多地电网企业了解到，</p>
+                <p><mark>电力供应正在成为算力扩张的硬约束</mark>，部分项目因配套电网未到位而推迟投产。</p>
+                <p class="cnw-src-note">（示意报道，媒体名和内容均为虚构）</p>
+              </div>
+            </div>
+            <div class="cnw-src-cite">来源｜示例财经 · 报道截图 <span class="cnw-mark">示意</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S4 数据对比（往下铺满到 1500） -->
+      <div id="s4" class="layer" style="z-index:4">
+        <div id="cam4" class="cam">
+          <div class="cnw-desk" id="desk4"><div class="cnw-grid" data-layout-ignore></div><div class="cnw-glow"></div><div class="cnw-sweep" data-layout-ignore></div></div>
+          <div id="chart1" class="cnw-chart" style="top:520px;height:980px">
+            <div class="cnw-chart-hd"><b>数据中心年用电量</b><span>单位：亿千瓦时</span><span class="cnw-mark">示范数据</span></div>
+            <div class="cnw-chart-plot">
+              <div class="cnw-bars">
+                <div class="cnw-bar" data-v="31" data-label="2023"></div>
+                <div class="cnw-bar" data-v="44" data-label="2024"></div>
+                <div class="cnw-bar" data-v="63" data-label="2025"></div>
+                <div class="cnw-bar hi" data-v="88" data-label="2026"></div>
+              </div>
+              <svg class="cnw-line" data-layout-ignore></svg>
+            </div>
+            <div class="cnw-chart-note" style="left:0;right:auto;top:200px">三年 <b>×2.8</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S5 时间线（示意画面做底，往下铺满） -->
+      <div id="s5" class="layer" style="z-index:5">
+        <div id="cam5" class="cam">
+          <div class="cnw-desk"><div class="cnw-glow"></div></div>
+          <div id="i5w" class="cam" style="opacity:.32"><img id="i5" class="clip" src="assets/img/servers.jpg" data-start="14.10" data-duration="2.50" data-track-index="5" alt="" /></div>
+          <div class="cnw-shade"></div>
+          <span class="cnw-mark on-media" style="right:40px;top:1560px">示意画面</span>
+          <div id="tl1" class="cnw-tl" style="top:540px">
+            <div class="cnw-tl-hd">事件脉络 <span class="cnw-mark">示范内容</span></div>
+            <div class="cnw-tl-list">
+              <div class="cnw-tl-spine"><i></i></div>
+              <div class="cnw-tl-item"><span class="cnw-tl-date">2024</span><span class="cnw-tl-text"><span>大模型训练潮 带火算力需求</span></span></div>
+              <div class="cnw-tl-item"><span class="cnw-tl-date">2025</span><span class="cnw-tl-text"><span>多地数据中心 集中开工</span></span></div>
+              <div class="cnw-tl-item now"><i class="cnw-tl-ring"></i><span class="cnw-tl-date">2026 · 现在</span><span class="cnw-tl-text"><span>用电缺口 被摆上台面</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S6 我的看法：示意画面压暗做底 + 观点卡（放在画面中部偏下） -->
+      <div id="s6" class="layer" style="z-index:6">
+        <div id="cam6" class="cam">
+          <video id="v6" class="clip" src="assets/video/broll_dc.mp4" data-start="16.60" data-media-start="3.0" data-duration="2.20" data-track-index="3" muted playsinline style="opacity:.45"></video>
+          <div class="cnw-shade grid"></div>
+          <span class="cnw-mark on-media" style="right:40px;top:1560px">示意画面</span>
+          <div id="take1" class="cnw-take" style="top:780px">
+            <div class="cnw-take-card">
+              <span class="cnw-take-tag">我的看法</span>
+              <span class="cnw-take-q">“</span>
+              <div class="cnw-take-line"><span>缺的不是芯片</span></div>
+              <div class="cnw-take-line"><span><em>是电</em></span></div>
+              <div class="cnw-take-sub">算力竞争的下半场，拼的是能源账</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S7 结尾：示意画面压暗做底，内容往下铺 -->
+      <div id="s7" class="layer" style="z-index:7">
+        <div class="cnw-desk" id="desk7"><div class="cnw-grid" data-layout-ignore></div><div class="cnw-glow"></div><div class="cnw-sweep" data-layout-ignore></div></div>
+        <div id="cam7" class="cam"><video id="v7" class="clip" src="assets/video/broll_dc.mp4" data-start="18.80" data-media-start="5.2" data-duration="2.20" data-track-index="3" muted playsinline style="opacity:.28"></video></div>
+        <div class="cnw-shade"></div>
+        <div id="end1" class="cnw-end" style="--cnw-end-top:620px;--cnw-end-input-top:1230px;--cnw-end-follow-top:1380px">
+          <div class="cnw-end-q">
+            <div class="cnw-end-line"><span>你站</span></div>
+            <div class="cnw-end-line"><span><em>哪一边</em>？</span></div>
+            <div class="cnw-end-opts">
+              <div class="cnw-end-opt"><b>A</b>先保民生用电</div>
+              <div class="cnw-end-opt alt"><b>B</b>先保算力发展</div>
+            </div>
+          </div>
+          <div class="cnw-end-input">说说你的看法<i class="cnw-caret"></i><span class="cnw-end-send">发送</span></div>
+          <div class="cnw-end-follow"><i class="cnw-dot"></i>关注 · 持续追踪这件事</div>
+        </div>
+      </div>
+
+      <!-- 主播小窗：来源卡镜头里挂在下半屏，主播接着说；压在转场遮罩上面 -->
+      <div id="pipL" class="layer" style="z-index:45;overflow:visible">
+        <div id="pip1" class="cnw-frame cnw-pip">
+          <div class="cnw-frame-media">
+            <video id="p1" class="clip" src="assets/video/host.mp4" data-start="7.90" data-media-start="4.50" data-duration="3.40" data-track-index="4" muted playsinline></video>
+          </div>
+          <i></i><i></i><i></i><i></i>
+          <span class="cnw-frame-tag"><b>●</b>主播</span>
+          <span class="cnw-mark on-media" style="right:14px;top:14px">AI 生成人物</span>
+        </div>
+      </div>
+
+      <!-- 转场遮罩（压在频道条和标题下面：包装常驻，内容在底下换） -->
+      <div class="over" id="over" style="z-index:40">
+        <div class="cnw-bars" id="bars" data-layout-ignore><i></i><i></i><i></i><i></i></div>
+        <div class="cnw-glitch" id="glitch" data-layout-ignore><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cnw-scanline" id="scanline" data-layout-ignore></div>
+        <div class="cnw-slit" id="slit" data-layout-ignore></div>
+        <div class="cnw-dip" id="dip"></div>
+      </div>
+
+      <!-- 常驻包装：频道条、热点标题、名条 -->
+      <div id="fx" class="clip" style="z-index:50" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="21.0" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- 主字幕（双语：中文译文 + 主播说的英文原话） -->
+      <div id="caps" class="clip" style="z-index:60" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="21.0" data-track-index="9" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <!-- 声音：主播原声（AI 生成视频自带的英文口播）+ 配乐（说话时压低，已做进 bgm_v3.mp3）+ 音效 -->
+      <audio id="vo1" class="clip" src="assets/audio/host1.wav" data-start="3.40" data-media-start="0" data-duration="7.90" data-track-index="20" data-volume="1"></audio>
+      <audio id="bgm" class="clip" src="assets/bgm_v3.mp3" data-start="0" data-duration="21.0" data-track-index="22" data-volume="0.75" data-fade-out="0.6"></audio>
+      <audio id="s-alert" class="clip" src="assets/sfx/alert.wav" data-start="0" data-media-start="0.071" data-duration="0.9" data-track-index="30" data-volume="0.55"></audio>
+      <audio id="s-snip" class="clip" src="assets/sfx/snip.wav" data-start="0.133" data-media-start="0.179" data-duration="0.6" data-track-index="31" data-volume="0.35"></audio>
+      <audio id="s-data" class="clip" src="assets/sfx/data.wav" data-start="1.02" data-media-start="0" data-duration="0.85" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="s-hit-num" class="clip" src="assets/sfx/hit1.wav" data-start="1.393" data-media-start="0.118" data-duration="1.4" data-track-index="31" data-volume="0.75"></audio>
+      <audio id="s-open" class="clip" src="assets/sfx/open.wav" data-start="3.373" data-media-start="0.236" data-duration="0.56" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="s-name" class="clip" src="assets/sfx/click.wav" data-start="3.773" data-media-start="0.096" data-duration="0.41" data-track-index="31" data-volume="0.3"></audio>
+      <audio id="s-wipe" class="clip" src="assets/sfx/wipe.wav" data-start="7.873" data-media-start="0.173" data-duration="0.9" data-track-index="30" data-volume="0.4"></audio>
+      <audio id="s-marker" class="clip" src="assets/sfx/marker.wav" data-start="9.05" data-media-start="1.6" data-duration="0.6" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="s-zoom" class="clip" src="assets/sfx/zoom.wav" data-start="9.723" data-media-start="0.252" data-duration="0.5" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="s-scan" class="clip" src="assets/sfx/scan.wav" data-start="11.373" data-media-start="0.127" data-duration="0.9" data-track-index="30" data-volume="0.6"></audio>
+      <audio id="s-b1" class="clip" src="assets/sfx/beep1.wav" data-start="11.77" data-media-start="0" data-duration="0.3" data-track-index="31" data-volume="0.4"></audio>
+      <audio id="s-b2" class="clip" src="assets/sfx/beep1.wav" data-start="11.93" data-media-start="0" data-duration="0.3" data-track-index="32" data-volume="0.4"></audio>
+      <audio id="s-b3" class="clip" src="assets/sfx/beep1.wav" data-start="12.09" data-media-start="0" data-duration="0.3" data-track-index="31" data-volume="0.5"></audio>
+      <audio id="s-hit-bar" class="clip" src="assets/sfx/hit2.wav" data-start="12.673" data-media-start="0.208" data-duration="1.2" data-track-index="30" data-volume="0.6"></audio>
+      <audio id="s-push" class="clip" src="assets/sfx/push.wav" data-start="14.073" data-media-start="0.283" data-duration="0.8" data-track-index="30" data-volume="0.6"></audio>
+      <audio id="s-n1" class="clip" src="assets/sfx/beep2.wav" data-start="14.397" data-media-start="0" data-duration="0.2" data-track-index="31" data-volume="0.45"></audio>
+      <audio id="s-n2" class="clip" src="assets/sfx/beep2.wav" data-start="14.847" data-media-start="0" data-duration="0.2" data-track-index="31" data-volume="0.45"></audio>
+      <audio id="s-n3" class="clip" src="assets/sfx/beep2.wav" data-start="15.297" data-media-start="0" data-duration="0.2" data-track-index="30" data-volume="0.55"></audio>
+      <audio id="s-glitch" class="clip" src="assets/sfx/glitch.wav" data-start="16.573" data-media-start="0.456" data-duration="0.66" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="s-hit-take" class="clip" src="assets/sfx/hit2.wav" data-start="17.473" data-media-start="0.208" data-duration="1.4" data-track-index="30" data-volume="0.7"></audio>
+      <audio id="s-dip" class="clip" src="assets/sfx/dip.wav" data-start="18.773" data-media-start="0.431" data-duration="0.62" data-track-index="31" data-volume="0.45"></audio>
+      <audio id="s-alert2" class="clip" src="assets/sfx/alert2.wav" data-start="18.923" data-media-start="0.129" data-duration="0.9" data-track-index="30" data-volume="0.45"></audio>
+      <audio id="s-key" class="clip" src="assets/sfx/key.wav" data-start="19.579" data-media-start="0" data-duration="0.15" data-track-index="31" data-volume="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var T = CNW.tr, END = 21.0;
+        function show(id, a, b) { tl.set('#' + id, { visibility: 'visible' }, a); tl.set('#' + id, { visibility: 'hidden' }, b); }
+        show('s1', 0, 3.80); show('s2', 3.40, 7.90); show('s3', 7.90, 11.85); show('s4', 11.40, 14.55);
+        show('s5', 14.10, 16.60); show('s6', 16.60, 18.80); show('s7', 18.80, END + 1); show('pipL', 7.90, 11.55);
+        tl.set('#s1', { visibility: 'visible' }, 0);
+
+        // S1 钩子：示意画面慢推，大数字 1.0 秒起跑
+        CNW.drift(tl, '#cam1', 0, 3.8, { from: 1.04, to: 1.14, y: -40 });
+        CNW.big(tl, '#big1', 1.0, { from: 0, to: 38, prefix: '+', dur: 0.7 });
+        tl.to('#big1', { opacity: 0, y: -40, duration: 0.2, ease: 'power2.in' }, 3.2);
+
+        // 3.40 开合 → 主播窗。不推近：推近会让头顶顶到窗口上沿（头不裁的规矩）
+        T.open(tl, '#s2', '#slit', 3.40, { dur: 0.38 });
+        CNW.desk(tl, '#desk2', 3.40, 7.90);
+        CNW.frame(tl, '#win2', 3.46);
+
+        // 7.90 条带切换 → 来源卡 + 主播小窗；9.05 荧光笔扫；9.75 推到那句话
+        T.bars(tl, '#bars', 7.90, { dur: 0.5 });
+        CNW.pip(tl, '#pip1', 7.92, { out: 11.32 });
+        CNW.desk(tl, '#desk3', 7.90, 11.85);
+        CNW.source(tl, '#src1', 7.92, { hlAt: 9.05, hlDur: 0.55, citeAt: 8.45 });
+        T.zoomTo(tl, '#cam3', 9.75, { origin: '50% 50%', scale: 1.12, dur: 0.6 });
+
+        // 11.40 扫描切入 → 数据对比
+        T.scan(tl, '#s4', '#scanline', 11.40, { dur: 0.45 });
+        CNW.desk(tl, '#desk4', 11.40, 14.55);
+        CNW.chart(tl, '#chart1', 11.52, { stagger: 0.16, dur: 0.6 });
+        CNW.shake(tl, '#chart1', 12.70, { amp: 5 });
+
+        // 14.10 上推 → 时间线
+        T.push(tl, '#s4', '#s5', 14.10, { dur: 0.42 });
+        CNW.drift(tl, '#i5w', 14.1, 16.6, { from: 1.05, to: 1.15 });
+        CNW.timeline(tl, '#tl1', 14.22, { gap: 0.45, end: 16.6 });
+
+        // 16.60 信号干扰 → 我的看法
+        T.glitch(tl, '#glitch', '#cam6', 16.60, { seed: 9 });
+        CNW.take(tl, '#take1', 16.70);
+        CNW.shake(tl, '#take1', 17.50, { amp: 7, seed: 3 });
+
+        // 18.80 压暗切 → 结尾，最后一帧光标、直播点、快讯条都在动
+        T.dip(tl, '#dip', 18.80);
+        CNW.desk(tl, '#desk7', 18.65, END);
+        CNW.ending(tl, '#end1', 18.90, { end: END });
+
+        tl.set({}, {}, END);
+        window.__timelines['main'] = tl;
+      })();
+    </script>
+  </body>
+</html>

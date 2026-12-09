@@ -1,0 +1,17 @@
+{
+ "id": "motion-13466eb7-e76a-4f7c-8c4a-cdaa1bac24d8",
+ "name": "OKX AI — AI agents can already work, create, and earn.",
+ "summary": "从一个人扩展到一组代理，再进入服务选择和履约过程。紫色块贯穿人物、目录与选中状态，保持同一个行动主线。",
+ "style": "Alternating short monospace phrases and bold sans-serif slogans, with clear small workflow-status labels",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Agent service marketplace",
+  "summary": "Expand from one person to a group of agents, then enter service selection and fulfillment. Carry purple blocks through people, directory and selected states to preserve one action thread."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}

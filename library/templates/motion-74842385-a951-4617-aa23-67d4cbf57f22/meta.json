@@ -1,0 +1,17 @@
+{
+ "id": "motion-74842385-a951-4617-aa23-67d4cbf57f22",
+ "name": "Perplexity｜Windows 本地计算",
+ "summary": "用一次安装和一次云协作，把“在本机运行，再按需扩展”的产品路径讲清楚。",
+ "style": "Serif message headings with sans-serif interface text, ample negative space and thin borders",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation, Graphic animation"
+ ],
+ "en": {
+  "name": "Perplexity — Portable Computer",
+  "summary": "Complete installation progress before showing the local tool network; require confirmation before cloud escalation."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "motion-d9104b0c-a3cb-4745-9a7e-33230c129e9b",
+ "name": "Grok Bot can talk now.",
+ "summary": "让一次讲话最终变成可见的工作成果。语音、处理中和文档各占一个独立状态。",
+ "style": "White phone, purple-green voice waveform and surrounding warm glow",
+ "uses": "Product demo",
+ "tags": [
+  "Interface animation"
+ ],
+ "en": {
+  "name": "Speech leads to an artifact",
+  "summary": "Attach the voice overlay to the phone, then move from the response to a specific task and document."
+ },
+ "width": 1920,
+ "height": 1080,
+ "editable": false
+}

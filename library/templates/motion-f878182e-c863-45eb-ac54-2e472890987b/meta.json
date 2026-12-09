@@ -1,0 +1,17 @@
+{
+ "id": "motion-f878182e-c863-45eb-ac54-2e472890987b",
+ "name": "活动预热｜10 万美元 Make-a-thon",
+ "summary": "用参与者的回应引出联合活动。双品牌建立关系，周边气泡制造参与感，最后回到简洁的合作落版。",
+ "style": "Medium-bold sans-serif headlines; fine-bordered interface and small functional text",
+ "uses": "Event promotion",
+ "tags": [
+  "Graphic animation"
+ ],
+ "en": {
+  "name": "Figma — Make-a-thon",
+  "summary": "Center the two brands as participant bubbles enter from the edges; collective responses lead into the event announcement."
+ },
+ "width": 1280,
+ "height": 720,
+ "editable": false
+}

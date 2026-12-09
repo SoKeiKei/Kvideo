@@ -1,0 +1,17 @@
+{
+ "id": "motion-1f1a40cc-f473-46f7-badb-953b2fb140c2",
+ "name": "Glass.",
+ "summary": "玻璃本身固定，手和容器从后方经过；细密方格把轮廓分成错位的小段。全景交代框架，近景让纹理与失真关系清楚可见。",
+ "style": "Neutral gray-white photographic space and finely embossed glass; brown skin serves only as a moving reference behind the glass.",
+ "uses": "Brand promotion",
+ "tags": [
+  "Live-action editing"
+ ],
+ "en": {
+  "name": "Movement reveals patterned glass",
+  "summary": "Keep the glass fixed as hands and containers pass behind it; the fine grid splits contours into offset segments. Wide shots establish the frame, while close-ups clarify the relationship between texture and distortion."
+ },
+ "width": 720,
+ "height": 720,
+ "editable": false
+}
