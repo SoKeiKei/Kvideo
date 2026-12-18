@@ -25,6 +25,7 @@ description: Kvideo 总入口：用 AI 助手做视频的全流程（立项、�
 | 4 配音 | `kvideo-voice` | `docs/阶段/4-配音.md` |
 | 5 制作（含配乐） | `kvideo-produce`（只选配乐：`kvideo-music`） | `docs/阶段/5-制作.md`（配乐细节 `docs/配乐.md`） |
 | 6 审改、封面与导出 | `kvideo-review-export`（只做封面：`kvideo-cover`） | `docs/阶段/6-审改与导出.md`（封面细节 `docs/封面.md`） |
+| 一堆自己拍的素材剪成几条片（“剪三五七条”“能出几条”） | `kvideo-project`（建集前先盘点、出拆条方案） | `docs/多素材出片.md` |
 | 下载视频链接 / 抖音搜素材 / 取字幕（任何阶段） | `kvideo-download` | `tools/media/README.md` |
 | 导出 FCP / 达芬奇时间线（XML 粗剪工程，任何阶段） | `kvideo-review-export` | `docs/导出时间线.md` |
 | 新建/检查自己的风格包 | `kvideo-style` | `docs/风格包规范.md` |

@@ -50,7 +50,7 @@
 | `episodes/单条影片/<YYYYMMDD-题目>/` | 不属于任何系列的单条影片（和频道目录同级；“单条影片”是保留名，频道 id 不能叫它） | 结构同上；不读任何频道档案，设定记在集卡“本片设置” |
 | `templates/episode/` | 通用集模板（另有 `templates/声线档案/` 新建声线档案用；`templates/配方/` 是镜头配方，第 5 阶段用，见 [画面资源](docs/画面资源.md)） | 频道可在档案里指定自己的集模板 |
 | `voices/<名字>/` | 单条影片用的声线档案（系列片的放 `channels/<id>/voice/` 或自己的风格包里，见 [声线档案](docs/声线档案.md)） | 用户自己的内容，更新不动 |
-| `tools/` | 命令行小工具：`kv.py` 初始化与导航、`voice/` 配音、`audio/` 配乐试听和节拍、`media/` 下载和抽帧、`check.py` 成片检查、`check_draft.py` 草稿体检（底座要求：动作、画面、引擎检查一条命令，第 5 阶段交片前必须过）、`floor_check.py` 画面底线检查、`fonts.py` 字体库（见 [字体](docs/字体.md)）、`nle_export.py` 导出 FCP / 达芬奇时间线（经 `kv.py project xml`）、`recipe.py` 镜头配方和动作库查装（`setup` 装底座，`scene` 生成起手镜头）、`parts.py` 现成零件查装（见 [零件库](docs/零件库.md)）、`project.py` 工程命令（经 `kv.py project`）、`template.py` 模板库 | `voice/`、`audio/`、`media/` 有 README；其余脚本的用法写在用到它的 `docs/` 文档里，也可以 `--help` |
+| `tools/` | 命令行小工具：`kv.py` 初始化与导航、`voice/` 配音、`audio/` 配乐试听和节拍、`media/` 下载、抽帧和素材盘点、`check.py` 成片检查、`check_draft.py` 草稿体检（底座要求：动作、画面、引擎检查一条命令，第 5 阶段交片前必须过）、`floor_check.py` 画面底线检查、`fonts.py` 字体库（见 [字体](docs/字体.md)）、`nle_export.py` 导出 FCP / 达芬奇时间线（经 `kv.py project xml`）、`recipe.py` 镜头配方和动作库查装（`setup` 装底座，`scene` 生成起手镜头）、`parts.py` 现成零件查装（见 [零件库](docs/零件库.md)）、`project.py` 工程命令（经 `kv.py project`）、`template.py` 模板库 | `voice/`、`audio/`、`media/` 有 README；其余脚本的用法写在用到它的 `docs/` 文档里，也可以 `--help` |
 | `local/` | 本机层：路径配置、默认频道、参考音、接入的配音引擎和生成服务（`voice_engines/`、`gen_services/`）及`接入记录.md`（见 [接入指引](docs/接入指引.md)）、`用户偏好.md`（用户口味，`init` 时从 `templates/用户偏好.md` 复制，已有不覆盖） | **不随项目分发**，由 `tools/kv.py init` 生成 |
 
 ## 特殊任务入口
@@ -60,8 +60,9 @@
 | 问“有什么风格 / 模板 / 现成效果”，或想换个画面感觉 | [docs/画面资源.md](docs/画面资源.md)：我们的风格包、动效零件库、剪辑台模板库、参考视频的区别和用法 |
 | 给了参考视频：拆解 / 照着做 / 学这个风格 | [docs/参考视频.md](docs/参考视频.md)，任何阶段都适用 |
 | 给了服务码 / 服务凭证，说“查更新”“看公告”，`status` 报“作者有新公告”，问 VIP 到期、换电脑，或装包时报“需要有效的服务凭证”“没开 VIP” | [docs/服务码.md](docs/服务码.md)：`python3 tools/kv.py service …`；只管 VIP 升级包、定制包和答疑，通用更新不需要，不影响已装功能，不要绕过检查 |
-| 说“反馈给作者”“提个需求 / 建议”“报个 bug”，问作者回复了没有，或提了要改程序才能做到的需求 | [docs/反馈.md](docs/反馈.md)：整理成一段话，先 `kv.py feedback send … --dry-run` 给用户看，同意了再发；`kv.py feedback list` 看回复 |
+| 说“反馈给作者”“提个需求 / 建议”“报个 bug”，问作者回复了没有，或提了要改程序才能做到的需求；想买 VIP、定制服务，或付费客户有只有作者能处理的事 | [docs/反馈.md](docs/反馈.md)：整理成一段话，先 `kv.py feedback send … --dry-run` 给用户看，同意了再发；`kv.py feedback list` 看回复。要找作者本人的看“找作者本人”：先问要不要加微信，不直接给 |
 | 说“导出到 FCP / 达芬奇 / 时间线 / XML / 粗剪工程”，要给专业剪辑软件看整条片的结构 | [docs/导出时间线.md](docs/导出时间线.md)：`python3 tools/kv.py project xml <集>`；镜头链回原片、不调色；做实拍片时中间件要 `project source` 登记来源 |
+| 丢来一大堆自己拍的素材，说“剪几条 / 三五七条出来”“这些素材能出几条片” | [docs/多素材出片.md](docs/多素材出片.md)：先 `tools/media/inventory.py` 一次盘点出素材日志和接触表，再出拆条方案给用户定，定了一次建好几集，先做一条定口味 |
 | 给了视频或抖音图文（一组图）链接要下载 / 去抖音搜素材 / 取字幕 | [tools/media/README.md](tools/media/README.md)：`python3 tools/media/download.py <链接>` 或 `--search "<关键词>"`，任何阶段都适用（skill：`kvideo-download`） |
 
 ## 做一集新片：按阶段走，一次只读当前阶段的文档
