@@ -14,7 +14,7 @@
                       尺寸/帧率/时长与预期不符、整段（≥90%）黑屏/静音/定格；
   提醒项（不改变退出码）：局部黑帧（≥0.5 秒）、静音（≥2 秒，约 -50 dB 以下）、定格（≥2 秒）、
                       响度低于 -20 或高于 -12 LUFS、真峰值高于 -1 dBTP、没有音轨。
-注意：量出来的是数字，不是“好不好听”；声音没人听过就如实说没听过。
+注意：量出来的是数字，不是“好不好听”；真听过才说听过，没听过就如实说没听过（docs/看和听.md）。
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -178,7 +178,7 @@ def main():
         print((f"，画面 {w}x{h} {res.get('fps')}fps {res.get('codec')}，{res['frames']} 帧" if res.get('frames') is not None else f"，画面 {w}x{h} {res.get('fps')}fps {res.get('codec')}") if v else '，没有画面')
         print('完整解码：' + ('通过' if res['decodeOk'] else '失败'))
         if au:
-            print(f"声音：{au.get('codec_name')} {au.get('sample_rate')}Hz {au.get('channels')}声道；整体响度 {res.get('lufs', '?')} LUFS，真峰值 {res.get('truePeak', '?')} dBTP（没听过，只是数字）")
+            print(f"声音：{au.get('codec_name')} {au.get('sample_rate')}Hz {au.get('channels')}声道；整体响度 {res.get('lufs', '?')} LUFS，真峰值 {res.get('truePeak', '?')} dBTP（只是数字，不等于听过）")
         else:
             print('声音：没有音轨')
         for k in segs:

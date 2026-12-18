@@ -24,7 +24,7 @@
 - music_edit.json：算好的每段（入点、出点、对齐情况、调和速度）；
 - music_cues.json：给 mix.sh mixdown --cues 用的 music 列表（可以并进已有 cues 出试听）；
 - music_tracks.html：时间线上的 <audio> 片段（相邻两段放在两条轨上，交叉淡化能重叠）；给了 --duck 时每段带上切好的压低包络。
-助手听不到声音：这里只按节拍网格和响度算，接得顺不顺要用户听。
+这里只按节拍网格和响度算；接得顺不顺，能听音频的助手自己听，不能的要用户听（docs/看和听.md）。
 """
 import argparse
 import json

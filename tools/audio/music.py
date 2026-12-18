@@ -17,7 +17,7 @@
 情绪（--mood）：律动（讲解默认）、欢快、推进、悬疑、史诗、温情、抒情。只有“抒情”允许安静、没鼓点的曲子；
 其余都要求节拍清楚、一直有动静、没有长段安静。
 
-助手听不到声音：这里只按节拍、响度、起音密度算，“好不好听、情绪对不对”最后由用户听。
+这里只按节拍、响度、起音密度算；能原生听音频的助手自己再听（docs/看和听.md），不能的写“没听过”。好不好听最后由用户定。
 """
 import argparse
 import hashlib
@@ -758,7 +758,7 @@ def cmd_fit(a):
     print(f'已写 {out / "配乐结构.json"}、{out / "music_tracks.html"}（贴进 index.html，src 换成导入后的路径）')
     if not duck:
         print('  没给 --duck：有口播的片子要先用 episode_tracks.py 生成全片 duck.json 再跑一次，说话时才会压低')
-    print('助手听不到声音：接缝和收尾按小节和响度算的，请用户听一遍')
+    print('接缝和收尾是按小节和响度算的：能听音频的助手自己听一遍，不能的请用户听（docs/看和听.md）')
 
 
 def main(argv=None):

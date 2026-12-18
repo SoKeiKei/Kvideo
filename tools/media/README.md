@@ -125,6 +125,15 @@ python3 $KV/tools/media/inventory.py <素材目录或文件…> --out <批次目
 - 再跑一次只补新文件：旧编号、旧接触表不变，`素材日志.md` 里已填的内容保留，新行补在表格末尾；汇总每次重算。
 - 没做的：不识别画面内容、不判断有没有人说话（只看音量）、不检测重复镜头。
 
+## 看听自测：senses.py（助手能不能真的听音频、看视频）
+
+```bash
+python3 $KV/tools/media/senses.py make [--out <目录>] [--no-tts]
+python3 $KV/tools/media/senses.py check --dir <目录> --audio <口令> --colors <颜色,…> --video-audio <口令> [--who <模型名>]
+```
+
+出一道随机小题（系统朗读念的数字口令音频、几段纯色加另一串口令的视频；没有系统朗读时退回数“嘀”声），助手用自己的音频、视频输入答，答对才算这次会话有这项能力；答案只存哈希，文件名和元数据里没有。`--who` 把结果记进 `local/助手能力.json`。用法和规矩见 [docs/看和听.md](../../docs/看和听.md)。
+
 ## 视频体检：probe.py（下载和 AI 生成的视频入库前必跑）
 
 ```bash
